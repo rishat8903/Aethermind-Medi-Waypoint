@@ -18,7 +18,6 @@ import { cn } from "../../lib/cn";
 import { HandoverTracker } from "../HandoverTracker/HandoverTracker";
 import { StatusBadge } from "../StatusBadge/StatusBadge";
 import { Mark } from "../shell/Mark";
-import { ConsentPreview } from "./Client";
 
 export interface PhoneMockupProps {
   locale: Locale;
@@ -144,7 +143,7 @@ export function PhoneMockup({
               </span>
             </div>
 
-            <div className="min-h-[388px] bg-paper px-3 py-3">
+            <div className="h-[388px] overflow-hidden bg-paper px-3 py-2.5">
               <AnimatePresence mode="wait" initial={false}>
                 {screen === "handover" && (
                   <motion.div
@@ -153,9 +152,9 @@ export function PhoneMockup({
                     animate={{ opacity: 1, y: 0 }}
                     exit={prefersReduced ? undefined : { opacity: 0, y: -6 }}
                     transition={{ duration: 0.2 }}
-                    className="flex flex-col gap-2.5"
+                    className="flex flex-col gap-2"
                   >
-                    <div className="rounded-panel border border-line bg-surface p-3 [&_p.font-serif]:mb-2 [&_p.font-serif]:text-subheading [&_p.font-serif]:leading-snug [&_ol>li]:px-2.5 [&_ol>li]:py-1.5">
+                    <div className="rounded-panel border border-line bg-surface p-2.5 [&_p.font-serif]:mb-1.5 [&_p.font-serif]:text-[15px] [&_p.font-serif]:leading-snug [&_ol>li]:px-2.5 [&_ol>li]:py-1 [&_li]:text-[12px] [&_li]:leading-snug [&_p.text-caption]:text-[11px] [&_p.text-caption]:leading-snug">
                       <HandoverTracker
                         entity="appointment"
                         currentState="REQUESTED"
@@ -164,15 +163,38 @@ export function PhoneMockup({
                         holderName={doctor}
                       />
                     </div>
-                    <div className="[&_section]:gap-2.5 [&_section]:rounded-panel [&_section]:p-3 [&_h2]:font-sans [&_h2]:text-dense [&_h2]:font-semibold [&_dl]:gap-x-3 [&_dl]:gap-y-1 [&_dl]:text-caption [&_p]:text-caption [&_p]:leading-snug [&_div.grid]:grid-cols-2 [&_div.grid]:gap-2 [&_button]:h-9 [&_button]:px-2 [&_button]:text-caption">
-                      <ConsentPreview
-                        locale={locale}
-                        doctor={doctor}
-                        facility={facility}
-                        purpose={purpose}
-                        categories={categories}
-                      />
-                    </div>
+                    <section className="flex flex-col gap-1.5 rounded-panel border border-line bg-surface p-2.5 text-ink">
+                      <h2 className="m-0 font-sans text-[13px] leading-snug font-semibold text-ink">
+                        {locale === "bn" ? "চিকিৎসা তথ্য শেয়ারের অনুমতি" : "Permission to share record"}
+                      </h2>
+                      <div className="flex flex-col gap-0.5 text-[11.5px] leading-snug">
+                        <p className="m-0 truncate text-ink">
+                          <span className="text-ink-muted">{locale === "bn" ? "যিনি পাবেন: " : "Recipient: "}</span>
+                          <span className="font-medium">{doctor}</span>
+                        </p>
+                        <p className="m-0 truncate text-ink-muted">
+                          {facility} ({purpose})
+                        </p>
+                      </div>
+                      <div className="flex flex-wrap gap-1 pt-0.5">
+                        {categories.map((cat) => (
+                          <span
+                            key={cat}
+                            className="rounded-pill bg-sunken px-2 py-0.5 text-[11px] leading-snug font-medium text-ink"
+                          >
+                            {cat}
+                          </span>
+                        ))}
+                      </div>
+                      <div className="mt-1 grid grid-cols-2 gap-1.5">
+                        <span className="inline-flex h-8 items-center justify-center rounded-pill border border-solid border-line-strong bg-surface px-2 text-center text-[11.5px] font-semibold text-ink">
+                          {locale === "bn" ? "শেয়ার করবেন না" : "Don't share"}
+                        </span>
+                        <span className="inline-flex h-8 items-center justify-center rounded-pill border border-solid border-indigo bg-indigo px-2 text-center text-[11.5px] font-semibold text-surface">
+                          {locale === "bn" ? "অনুমতি দিন" : "Allow sharing"}
+                        </span>
+                      </div>
+                    </section>
                   </motion.div>
                 )}
 
