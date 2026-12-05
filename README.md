@@ -1,11 +1,10 @@
-# Medi-Waypoint (Round 1 Static Frontend Mockup)
+# Medi-Waypoint (Frontend Mockup)
 
-**Team Aethermind** - Department of CSE, International Islamic University Chittagong (IIUC)  
+Department of CSE, International Islamic University Chittagong (IIUC)  
 Mushfiqur Rahman | Shahriar Ahmed | Khondaker Ashiqur Rahman
 
 Medi-Waypoint is a bilingual (Bangla and English) patient navigation and closed-loop referral web platform for Bangladesh. It guides patients at first contact to a suitable nearby doctor and carries records, reports, consent, and referral outcomes across clinics and hospitals.
 
-> **Round 1 Scope Notice:** Per the competition rules (Section 3.2), this repository contains **only the static Round 1 frontend UI mockup and project documentation**. No backend server, database, or AI code is included prior to December 11 at 12:00 PM. All screens run on local static sample data in the browser.
 
 ## What You Can Explore in This Prototype
 
@@ -45,8 +44,3 @@ npm run start
 
 Deploy directly to Vercel or Netlify as a standard Next.js frontend project with zero environment variables required.
 
-## Project Documentation
-
-- [Idea Report](docs/IDEA_REPORT.md)
-- [7-Slide Lean Canvas and Pitch Deck Contents](docs/PITCH_DECK.md)
-- [3-Minute Video Pitch Script](docs/VIDEO_SCRIPT.md)
