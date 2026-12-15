@@ -2,6 +2,12 @@ from django.contrib import admin
 from django.urls import path, include
 from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
 from apps.common.views import HealthCheckView
+from apps.scheduling.views import (
+    PractitionerSlotsView,
+    AppointmentListCreateView,
+    AppointmentDetailView,
+    AppointmentActionView,
+)
 from apps.organizations.views import (
     DeviceEnrollView,
     DeviceRevokeView,
@@ -26,6 +32,10 @@ urlpatterns = [
     path("api/v1/health", HealthCheckView.as_view(), name="health-check"),
     path("api/v1/schema/", SpectacularAPIView.as_view(), name="schema"),
     path("api/v1/schema/swagger-ui/", SpectacularSwaggerView.as_view(url_name="schema"), name="swagger-ui"),
+    path("api/v1/practitioners/<uuid:practitioner_id>/slots", PractitionerSlotsView.as_view(), name="canonical-practitioner-slots"),
+    path("api/v1/appointments", AppointmentListCreateView.as_view(), name="canonical-appointment-list-create"),
+    path("api/v1/appointments/<uuid:public_id>", AppointmentDetailView.as_view(), name="canonical-appointment-detail"),
+    path("api/v1/appointments/<uuid:public_id>/actions/<str:action>", AppointmentActionView.as_view(), name="canonical-appointment-action"),
     path("api/v1/devices/enroll", DeviceEnrollView.as_view(), name="device-enroll"),
     path("api/v1/devices/<uuid:public_id>/revoke", DeviceRevokeView.as_view(), name="device-revoke"),
     path("api/v1/admin/facilities", AdminFacilitiesView.as_view(), name="admin-facilities"),
@@ -44,5 +54,7 @@ urlpatterns = [
     path("api/v1/auth/", include("apps.accounts.urls")),
     path("api/v1/patients/", include("apps.identity.urls")),
     path("api/v1/directory/", include("apps.directory.urls")),
+    path("api/v1/scheduling/", include("apps.scheduling.urls")),
+    path("api/v1/notifications/", include("apps.notifications.urls")),
     path("api/v1/audit/", include("apps.audit.urls")),
 ]

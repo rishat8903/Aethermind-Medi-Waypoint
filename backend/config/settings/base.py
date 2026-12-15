@@ -81,11 +81,14 @@ THIRD_PARTY_APPS = [
 
 LOCAL_APPS = [
     "apps.common",
+    "apps.workflow",
     "apps.audit",
     "apps.accounts",
     "apps.identity",
     "apps.organizations",
     "apps.directory",
+    "apps.scheduling",
+    "apps.notifications",
 ]
 
 INSTALLED_APPS = DJANGO_APPS + THIRD_PARTY_APPS + LOCAL_APPS
@@ -220,7 +223,10 @@ REFERRAL_REMINDER_MINUTES = env.int("REFERRAL_REMINDER_MINUTES", default=0)
 TRIAGE_IDLE_TIMEOUT_MINUTES = env.int("TRIAGE_IDLE_TIMEOUT_MINUTES", default=0)
 APPOINTMENT_REQUEST_EXPIRY_HOURS = env.int("APPOINTMENT_REQUEST_EXPIRY_HOURS", default=0)
 
-CELERY_BEAT_SCHEDULE = {}
+CELERY_BEAT_SCHEDULE = {
+    "dispatch-outbox": {"task": "apps.workflow.tasks.dispatch_outbox_events", "schedule": 2.0},
+    "expire-appointment-requests": {"task": "apps.workflow.tasks.expire_appointment_requests", "schedule": 300.0},
+}
 
 # Model spend guard (apps/ai/usage.py). Budget 0 = no limit. Prices are USD per million tokens (third-party listing for
 # qwen-3.8-27b on Cerebras; check your provider's own page and override).
