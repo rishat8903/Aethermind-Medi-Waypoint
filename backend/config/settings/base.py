@@ -93,8 +93,11 @@ LOCAL_APPS = [
     "apps.notifications",
     "apps.records",
     "apps.documents",
+    "apps.triage",
     "apps.fhir",
+    "apps.ai",
     "apps.emergency_dept",
+    "apps.knowledge",
 ]
 
 INSTALLED_APPS = DJANGO_APPS + THIRD_PARTY_APPS + LOCAL_APPS
@@ -233,6 +236,7 @@ CELERY_BEAT_SCHEDULE = {
     "dispatch-outbox": {"task": "apps.workflow.tasks.dispatch_outbox_events", "schedule": 2.0},
     "escalate-unacknowledged-referrals": {"task": "apps.workflow.tasks.escalate_unacknowledged_referrals", "schedule": 60.0},
     "remind-unacknowledged-referrals": {"task": "apps.workflow.tasks.remind_unacknowledged_referrals", "schedule": 900.0},
+    "abandon-idle-triage-sessions": {"task": "apps.workflow.tasks.abandon_idle_triage_sessions", "schedule": 60.0},
     "expire-appointment-requests": {"task": "apps.workflow.tasks.expire_appointment_requests", "schedule": 300.0},
 }
 

@@ -66,6 +66,7 @@ urlpatterns = [
     path("api/v1/admin/practitioners", AdminPractitionersView.as_view(), name="admin-practitioners"),
     path("api/v1/admin/schedules", AdminSchedulesView.as_view(), name="admin-schedules"),
     path("api/v1/admin/capacity-reports", AdminCapacityReportsView.as_view(), name="admin-capacity-reports"),
+    path("api/v1/admin/knowledge/", include("apps.knowledge.urls")),
     path("api/v1/admin/permissions", AdminPermissionsView.as_view(), name="admin-permissions"),
     path("api/v1/admin/staff", AdminStaffView.as_view(), name="admin-staff"),
     path("api/v1/admin/staff/<uuid:public_id>", AdminStaffDetailView.as_view(), name="admin-staff-detail"),
@@ -85,5 +86,6 @@ urlpatterns = [
     path("api/v1/notifications/", include("apps.notifications.urls")),
     path("api/v1/records/", include("apps.records.urls")),
     path("api/v1/documents/", include("apps.documents.urls")),
+    path("api/v1/triage/", include("apps.triage.urls")),
     path("api/v1/audit/", include("apps.audit.urls")),
 ]
