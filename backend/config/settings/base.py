@@ -88,7 +88,11 @@ LOCAL_APPS = [
     "apps.organizations",
     "apps.directory",
     "apps.scheduling",
+    "apps.referrals",
+    "apps.consent",
     "apps.notifications",
+    "apps.records",
+    "apps.fhir",
 ]
 
 INSTALLED_APPS = DJANGO_APPS + THIRD_PARTY_APPS + LOCAL_APPS
@@ -225,6 +229,8 @@ APPOINTMENT_REQUEST_EXPIRY_HOURS = env.int("APPOINTMENT_REQUEST_EXPIRY_HOURS", d
 
 CELERY_BEAT_SCHEDULE = {
     "dispatch-outbox": {"task": "apps.workflow.tasks.dispatch_outbox_events", "schedule": 2.0},
+    "escalate-unacknowledged-referrals": {"task": "apps.workflow.tasks.escalate_unacknowledged_referrals", "schedule": 60.0},
+    "remind-unacknowledged-referrals": {"task": "apps.workflow.tasks.remind_unacknowledged_referrals", "schedule": 900.0},
     "expire-appointment-requests": {"task": "apps.workflow.tasks.expire_appointment_requests", "schedule": 300.0},
 }
 

@@ -8,6 +8,18 @@ from apps.scheduling.views import (
     AppointmentDetailView,
     AppointmentActionView,
 )
+from apps.records.views import (
+    PatientChartView,
+    PatientEncounterListCreateView,
+    EncounterDetailView,
+    EncounterObservationCreateView,
+    EncounterOrderListCreateView,
+)
+from apps.consent.views import (
+    ConsentRequestDetailView,
+    GrantConsentRequestView,
+    RefuseConsentRequestView,
+)
 from apps.organizations.views import (
     DeviceEnrollView,
     DeviceRevokeView,
@@ -32,10 +44,20 @@ urlpatterns = [
     path("api/v1/health", HealthCheckView.as_view(), name="health-check"),
     path("api/v1/schema/", SpectacularAPIView.as_view(), name="schema"),
     path("api/v1/schema/swagger-ui/", SpectacularSwaggerView.as_view(url_name="schema"), name="swagger-ui"),
+    path("api/v1/patients/<uuid:patient_id>/chart", PatientChartView.as_view(), name="canonical-patient-chart"),
+    path("api/v1/patients/<uuid:patient_id>/encounters", PatientEncounterListCreateView.as_view(), name="canonical-patient-encounters"),
+    path("api/v1/encounters/<uuid:public_id>", EncounterDetailView.as_view(), name="canonical-encounter-detail"),
+    path("api/v1/encounters/<uuid:public_id>/observations", EncounterObservationCreateView.as_view(), name="canonical-encounter-observations"),
+    path("api/v1/encounters/<uuid:public_id>/allergies", EncounterObservationCreateView.as_view(), name="canonical-encounter-allergies"),
+    path("api/v1/encounters/<uuid:public_id>/medications", EncounterObservationCreateView.as_view(), name="canonical-encounter-medications"),
+    path("api/v1/encounters/<uuid:public_id>/orders", EncounterOrderListCreateView.as_view(), name="canonical-encounter-orders"),
     path("api/v1/practitioners/<uuid:practitioner_id>/slots", PractitionerSlotsView.as_view(), name="canonical-practitioner-slots"),
     path("api/v1/appointments", AppointmentListCreateView.as_view(), name="canonical-appointment-list-create"),
     path("api/v1/appointments/<uuid:public_id>", AppointmentDetailView.as_view(), name="canonical-appointment-detail"),
     path("api/v1/appointments/<uuid:public_id>/actions/<str:action>", AppointmentActionView.as_view(), name="canonical-appointment-action"),
+    path("api/v1/consent-requests/<uuid:public_id>", ConsentRequestDetailView.as_view(), name="canonical-consent-request-detail"),
+    path("api/v1/consent-requests/<uuid:public_id>/grant", GrantConsentRequestView.as_view(), name="canonical-consent-request-grant"),
+    path("api/v1/consent-requests/<uuid:public_id>/refuse", RefuseConsentRequestView.as_view(), name="canonical-consent-request-refuse"),
     path("api/v1/devices/enroll", DeviceEnrollView.as_view(), name="device-enroll"),
     path("api/v1/devices/<uuid:public_id>/revoke", DeviceRevokeView.as_view(), name="device-revoke"),
     path("api/v1/admin/facilities", AdminFacilitiesView.as_view(), name="admin-facilities"),
@@ -55,6 +77,9 @@ urlpatterns = [
     path("api/v1/patients/", include("apps.identity.urls")),
     path("api/v1/directory/", include("apps.directory.urls")),
     path("api/v1/scheduling/", include("apps.scheduling.urls")),
+    path("api/v1/referrals/", include("apps.referrals.urls")),
+    path("api/v1/consents/", include("apps.consent.urls")),
     path("api/v1/notifications/", include("apps.notifications.urls")),
+    path("api/v1/records/", include("apps.records.urls")),
     path("api/v1/audit/", include("apps.audit.urls")),
 ]
