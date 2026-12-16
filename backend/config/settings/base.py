@@ -92,7 +92,9 @@ LOCAL_APPS = [
     "apps.consent",
     "apps.notifications",
     "apps.records",
+    "apps.documents",
     "apps.fhir",
+    "apps.emergency_dept",
 ]
 
 INSTALLED_APPS = DJANGO_APPS + THIRD_PARTY_APPS + LOCAL_APPS

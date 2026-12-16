@@ -15,6 +15,7 @@ from apps.records.views import (
     EncounterObservationCreateView,
     EncounterOrderListCreateView,
 )
+from apps.documents.views import PatientPriorResultsView
 from apps.consent.views import (
     ConsentRequestDetailView,
     GrantConsentRequestView,
@@ -46,6 +47,7 @@ urlpatterns = [
     path("api/v1/schema/swagger-ui/", SpectacularSwaggerView.as_view(url_name="schema"), name="swagger-ui"),
     path("api/v1/patients/<uuid:patient_id>/chart", PatientChartView.as_view(), name="canonical-patient-chart"),
     path("api/v1/patients/<uuid:patient_id>/encounters", PatientEncounterListCreateView.as_view(), name="canonical-patient-encounters"),
+    path("api/v1/patients/<uuid:patient_id>/results", PatientPriorResultsView.as_view(), name="canonical-patient-results"),
     path("api/v1/encounters/<uuid:public_id>", EncounterDetailView.as_view(), name="canonical-encounter-detail"),
     path("api/v1/encounters/<uuid:public_id>/observations", EncounterObservationCreateView.as_view(), name="canonical-encounter-observations"),
     path("api/v1/encounters/<uuid:public_id>/allergies", EncounterObservationCreateView.as_view(), name="canonical-encounter-allergies"),
@@ -72,6 +74,7 @@ urlpatterns = [
     path("api/v1/admin/access-requests", AdminAccessRequestListView.as_view(), name="admin-access-requests-list"),
     path("api/v1/admin/access-requests/<uuid:public_id>/approve", AdminAccessRequestApproveView.as_view(), name="admin-access-requests-approve"),
     path("api/v1/admin/access-requests/<uuid:public_id>/reject", AdminAccessRequestRejectView.as_view(), name="admin-access-requests-reject"),
+    path("api/v1/", include("apps.emergency_dept.urls")),
     path("api/v1/integrations/fhir/<path:resource_path>", FhirIntegrationBoundaryView.as_view(), name="fhir-boundary"),
     path("api/v1/auth/", include("apps.accounts.urls")),
     path("api/v1/patients/", include("apps.identity.urls")),
@@ -81,5 +84,6 @@ urlpatterns = [
     path("api/v1/consents/", include("apps.consent.urls")),
     path("api/v1/notifications/", include("apps.notifications.urls")),
     path("api/v1/records/", include("apps.records.urls")),
+    path("api/v1/documents/", include("apps.documents.urls")),
     path("api/v1/audit/", include("apps.audit.urls")),
 ]
