@@ -1,0 +1,17 @@
+.git
+.env
+.env.*
+!.env.example
+node_modules
+.next
+out
+.vercel
+backend/.venv
+.venv
+**/__pycache__
+*.pyc
+.pytest_cache
+backend/media
+backend/staticfiles
+*.log
+*.tsbuildinfo

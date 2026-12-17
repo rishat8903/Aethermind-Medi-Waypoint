@@ -1,46 +1,79 @@
-# Medi-Waypoint (Frontend Mockup)
+# Medi-Waypoint
 
-Department of CSE, International Islamic University Chittagong (IIUC)  
+**Team Aethermind** - Department of CSE, International Islamic University Chittagong (IIUC)  
 Mushfiqur Rahman | Shahriar Ahmed | Khondaker Ashiqur Rahman
 
-Medi-Waypoint is a bilingual (Bangla and English) patient navigation and closed-loop referral web platform for Bangladesh. It guides patients at first contact to a suitable nearby doctor and carries records, reports, consent, and referral outcomes across clinics and hospitals.
+Medi-Waypoint is a bilingual (Bangla and English) patient navigation, clinical triage, and closed-loop referral platform built for Bangladesh. It connects first-contact voice and text triage to right-tier doctor booking, verified OCR lab history, explicit patient-consented referrals, Emergency Department handoffs, and encrypted offline emergency workflows.
 
+## Architecture Overview
 
-## What You Can Explore in This Prototype
+- **Frontend (Root - Next.js 15, React 19, TypeScript, Tailwind CSS v4):**
+  - Bilingual Bangla (`bn`) and English (`en`) portals for Patients, Clinicians, Receiving ER, Community Health Workers (CHWs), and Facility/Platform Admins
+  - Type-safe OpenAPI API client (`openapi-fetch`), Django session cookies with CSRF protection, idempotency keys, and live WebSocket updates
+  - Live voice and text triage interface (Vapi / WebRTC / text fallback) with fixed clinician red-flag safety escalation
+  - Offline emergency mode backed by WebCrypto AES-GCM 256 encryption, IndexedDB sync queue (`idb`), and printable zero-PII QR referral slips (`MW-REF`)
+- **Backend (`backend/` - Django 5, DRF, Channels, Celery):**
+  - Modular monolith with 18 domain apps (`accounts`, `identity`, `organizations`, `directory`, `scheduling`, `records`, `consent`, `referrals`, `emergency_dept`, `documents`, `triage`, `knowledge`, `ai`, `fhir`, `notifications`, `workflow`, `audit`, `common`)
+  - PostgreSQL 16 with `pgvector` (1,024-dim HNSW + GIN hybrid clinical guideline RAG)
+  - Outbox event dispatcher, Celery async workers (OCR, AI drafting, clinical PDF ingestion), and HL7 FHIR R4 integration boundary
+  - Automated test suite under `backend/tests/` covering API contracts, RBAC isolation, triage escalation, OCR/RAG, referral lifecycles, and end-to-end journeys
+- **Infrastructure:**
+  - `docker-compose.yml` (Nginx edge proxy, Next.js web, Django ASGI API, Celery default/ocr/ai/beat workers, PostgreSQL 16 pgvector, Redis, MinIO)
+  - `docker-compose.dev.yml` (local PostgreSQL 16 + pgvector database)
 
-Use the top **Round 1 Static UI Prototype** switcher bar to jump straight into any portal without a backend login:
+## Local Development Setup
 
-- **Landing Page (`/bn` or `/en`):** Bilingual overview of the problem, 4-step handover workflow, safety principles, and audience views.
-- **Patient Portal (`/bn/home`, `/bn/triage`, `/bn/doctors`, `/bn/appointments`, `/bn/reports`, `/bn/consents`):**
-  - Static Bangla/English voice and text triage UI preview (including sample emergency alert view and reviewable summary)
-  - Right-tier doctor search by area and specialty with slot request preview
-  - Active appointment Handover Tracker, lab report wallet, and explicit sharing consent cards
-- **Doctor and Receiving Hospital Portal (`/en/dashboard`, `/en/patients`, `/en/referrals`, `/en/ed`):**
-  - Clinician queue for pending appointments, incoming referrals, and outgoing referrals
-  - Patient chart with prior lab timeline and side-by-side OCR report verification preview
-  - 8-state closed-loop referral tracking from sent to outcome returned
-  - Hospital Emergency Department arrival and triage board
-- **CHW / Staff Intake and Emergency Mode (`/en/patients/new`, `/en/referrals/new`, `/en/emergency`):**
-  - Phone-less patient registration preview (`MWP-XXXXXXXX`) and assisted consent UI
-  - 5-field emergency referral form with printable zero-PII QR referral slip (`MW-REF`)
-- **Facility Admin (`/en/facility`, `/en/schedules`, `/en/capacity`, `/en/staff`):**
-  - Facility directory, schedules, dated capacity reports, and staff overview
+### 1. Configure Environment Variables
 
-## Local Development
+Copy `.env.example` to `.env` at the repository root and set any optional API keys (`GEMINI_API_KEY`, `CEREBRAS_API_KEY`, `VAPI_*`, or `ELEVENLABS_*`):
+
+```bash
+cp .env.example .env
+```
+
+### 2. Start Local PostgreSQL (pgvector)
+
+```bash
+docker compose -f docker-compose.dev.yml up -d
+```
+
+### 3. Run Django Backend
+
+```bash
+cd backend
+uv sync --extra dev
+uv run python manage.py migrate
+uv run python manage.py seed_bangladesh
+uv run python manage.py runserver 0.0.0.0:8000
+```
+
+### 4. Run Next.js Frontend
+
+From the repository root:
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open `http://localhost:3000` (redirects automatically to `/bn`; switch between Bangla and English anytime using the language toggle).
+Open `http://localhost:3000` (proxies `/api/*` directly to `http://127.0.0.1:8000`).
 
-## Static Build & Deployment
+### 5. Run Full Stack via Docker Compose
 
 ```bash
-npm run build
-npm run start
+docker compose up --build
 ```
 
-Deploy directly to Vercel or Netlify as a standard Next.js frontend project with zero environment variables required.
+The edge proxy serves the full application on `http://localhost:80`.
 
+## Verification & Tests
+
+- **Backend system check:** `cd backend && uv run python manage.py check`
+- **Backend tests:** `cd backend && uv run pytest`
+- **Frontend typecheck & build:** `npm run typecheck && npm run build`
+
+## Project Documentation
+
+- [Idea Report](docs/IDEA_REPORT.md)
+- [7-Slide Lean Canvas and Pitch Deck Contents](docs/PITCH_DECK.md)
+- [3-Minute Video Pitch Script](docs/VIDEO_SCRIPT.md)
