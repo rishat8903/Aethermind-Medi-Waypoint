@@ -19,6 +19,12 @@ export interface TextClientOptions {
   sendTurn: (text: string, lang: Locale) => Promise<TurnResponsePayload>;
 }
 
+/**
+ * FRONTEND §8.2 & Review Focus #4:
+ * TextClient implements the exact VoiceClient interface over POST /triage/sessions/{id}/turns
+ * so the UI has one code path. Immediately stops active MediaStreamTracks and enters
+ * "emergency" state when EMERGENCY_PATHWAY is triggered.
+ */
 export class TextClient implements VoiceClient {
   private readonly opts: TextClientOptions;
   private lang: Locale;

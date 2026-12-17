@@ -1,3 +1,4 @@
+/** Short double-beep generated with Web Audio, so there is no audio file to ship. Returns a stop function. */
 export function startRingtone(): () => void {
   if (typeof window === "undefined" || typeof AudioContext === "undefined") return () => undefined;
   let ctx: AudioContext;

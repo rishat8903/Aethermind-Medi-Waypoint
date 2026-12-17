@@ -51,6 +51,12 @@ function formatCallDuration(totalSeconds = 0): string {
   return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
 }
 
+/**
+ * UIUX §6.2 & FRONTEND §8:
+ * - Explicit disclosure confirmation before starting either voice or text triage (MASTERPLAN §6.3).
+ * - Clean Vapi voice-agent placeholder notice when voice mode is active, paired with live text triage.
+ * - Live level meter driven by microphone amplitude (no orb), always-on captions, and recovery steps.
+ */
 export function VoicePanel({
   phase,
   language,
@@ -62,7 +68,7 @@ export function VoicePanel({
   errorMessage = null,
   interimText = "",
   callSeconds = 0,
-  providerConfig = { provider: "static_preview", speakerEnabled: true },
+  providerConfig = { provider: "vapi_placeholder", speakerEnabled: true },
   audioDevices = [],
   onUpdateProvider,
   onLanguageChange,
@@ -236,7 +242,7 @@ export function VoicePanel({
 
   return (
     <section className="flex flex-col overflow-hidden rounded-[28px] border border-line/80 bg-surface">
-
+      {/* Consultation Top Header */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line/80 bg-paper/60 px-4 py-3.5 sm:px-6">
         <div className="flex flex-wrap items-center gap-2.5">
           <button type="button" className={BTN.quiet} onClick={onEnd}>
@@ -259,6 +265,7 @@ export function VoicePanel({
         <LanguageSwitch locale={language} onChange={onLanguageChange} skipNavigation />
       </div>
 
+      {/* Notices & Alerts */}
       {(phase === "unsupported_browser" || (!textMode && voicePlaceholderActive) || errorMessage) && (
         <div className="flex flex-col gap-3 border-b border-line/70 px-4 py-3.5 sm:px-6">
           {phase === "unsupported_browser" && <Alert tone="info" title={T("micUnsupported")} />}
@@ -280,6 +287,7 @@ export function VoicePanel({
         </div>
       )}
 
+      {/* Doctor-Style Live Q&A Conversation Stream */}
       <div
         role="log"
         aria-live="polite"
@@ -382,6 +390,7 @@ export function VoicePanel({
         <div ref={endRef} />
       </div>
 
+      {/* Live Status + Audio Meter + Quick Replies + Pill Composer */}
       <div className="flex flex-col gap-4 border-t border-line/80 bg-surface px-4 py-4 sm:px-6">
         <div className="flex flex-col gap-2">
           <div className="flex items-center justify-between gap-3">
@@ -412,6 +421,7 @@ export function VoicePanel({
           )}
         </div>
 
+        {/* Interactive Quick-Reply Symptom Chips */}
         <div className="flex flex-col gap-2">
           <span className="text-caption font-medium text-ink-muted">{T("commonSymptoms")}</span>
           <div className="flex flex-wrap gap-2">
@@ -433,6 +443,7 @@ export function VoicePanel({
           </div>
         </div>
 
+        {/* Modern Pill Composer */}
         <form className="flex items-center gap-2" onSubmit={handleTextSubmit}>
           <input
             type="text"

@@ -7,9 +7,12 @@ export type NavIcon =
 
 export interface NavItem {
   id: string;
+  /** i18n key under `nav.` */
   labelKey: string;
+  /** Path without the locale prefix. */
   href: string;
   icon: NavIcon;
+  /** Set apart below a divider in the sidebar (the emergency entry). */
   set_apart?: boolean;
   visible?: (me: UserMe) => boolean;
 }
@@ -63,9 +66,12 @@ const NAV: Record<Area, NavItem[]> = {
     { id: "schedules", labelKey: "nav.schedules", href: "/schedules", icon: "clock" },
     { id: "capacity", labelKey: "nav.capacity", href: "/capacity", icon: "gauge" },
     { id: "staff", labelKey: "nav.staff", href: "/staff", icon: "badge" },
+    // Reference books for triage (D-29): platform admins only.
+    { id: "knowledge", labelKey: "nav.knowledge", href: "/knowledge", icon: "book", visible: (me) => hasRole(me, "platform_admin") },
   ],
 };
 
+/** Navigation items this user may see in an area (AUTH_RBAC §5.3). Empty when the user cannot enter the area. */
 export function visibleNav(me: UserMe | null | undefined, area: Area): NavItem[] {
   if (!me || !canEnter(me, area)) return [];
   return NAV[area].filter((item) => !item.visible || item.visible(me));
