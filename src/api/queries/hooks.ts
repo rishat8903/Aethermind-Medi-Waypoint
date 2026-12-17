@@ -34,6 +34,7 @@ import type {
 } from "./types";
 export type { AccessRequestItem, EDVisitItem, NewEDVisit, PatientResultsResponse, ClinicalOrderItem, NewClinicalOrder, OrderCreateResponse } from "./types";
 
+/** Builds `?a=1&b=2`, skipping undefined and empty values. */
 export function withQuery(path: string, params?: QueryFilters): string {
   const search = new URLSearchParams();
   for (const [k, v] of Object.entries(params ?? {})) if (v) search.set(k, v);
@@ -55,11 +56,13 @@ export interface DirectoryArea {
   code: string;
 }
 
+/** The directory list endpoints return a bare array today, not the paged envelope in MASTERPLAN §6.1. Accept both. */
 export function asList<T>(data: Page<T> | T[] | undefined): T[] {
   if (!data) return [];
   return Array.isArray(data) ? data : data.results;
 }
 
+/** Areas of one level, optionally under a parent (division → district → upazila). */
 export function useAreaList(level: DirectoryArea["level"], parent?: string, enabled = true) {
   const api = useApi();
   return useQuery({
@@ -78,7 +81,7 @@ export function useSpecialties() {
     staleTime: 10 * 60_000,
   });
 }
-
+/** Doctor discovery, loaded a cursor page at a time (`next_cursor`). */
 export function usePractitioners(filters?: QueryFilters) {
   const api = useApi();
   return useInfiniteQuery({
@@ -90,6 +93,7 @@ export function usePractitioners(filters?: QueryFilters) {
   });
 }
 
+/** Facilities with their latest dated capacity report (INV-14). */
 export function useFacilityDirectory() {
   const api = useApi();
   return useQuery({
@@ -99,6 +103,7 @@ export function useFacilityDirectory() {
   });
 }
 
+/** Open slots of one practitioner. The endpoint returns a bare array today (audit A-15 family). */
 export function usePractitionerSlots(practitionerId: string, facilityId?: string, enabled = true) {
   const api = useApi();
   return useQuery({
@@ -117,6 +122,8 @@ export const useReferrals = (direction?: "incoming" | "outgoing", state?: string
   useGet<Page<Referral>>(queryKeys.referrals(direction, state), withQuery("/referrals/", { direction, state, limit: "100" }));
 export const useReferral = (id: string) => useGet<Referral>(queryKeys.referral(id), `/referrals/${id}`);
 
+// Collection roots (`/consents/`, `/referrals/`, `/patients/`, `/documents/`, `/notifications/`) are served with a trailing
+// slash (audit A-21). Django cannot redirect a POST, so the slash must be in the request; next.config keeps it.
 export const useConsents = (enabled = true) => useGet<ConsentsResponse>(queryKeys.consents, "/consents/?patient=me", enabled);
 export const useConsentRequest = (id: string) => useGet<ConsentRequest>(queryKeys.consentRequest(id), `/consent-requests/${id}`);
 export const useNotifications = (enabled = true) => useGet<Page<NotificationItem>>(queryKeys.notifications, "/notifications/", enabled);
@@ -133,13 +140,18 @@ export function useMarkNotificationRead() {
 export interface TransitionVariables {
   id: string;
   action: string;
-
+  /** Object version, sent as If-Match. */
   version: number;
-
+  /** One key per button press (createIntentIdempotencyKey), reused if the request is retried. */
   idempotencyKey: string;
   body?: Record<string, unknown>;
 }
 
+/**
+ * POST /{entity}/{id}/actions/{action} (MASTERPLAN §6.3). The server decides
+ * whether the action is allowed; the UI only offers `allowed_actions`.
+ * A 202 means the transition is pending a FHIR write: callers must not show it as done.
+ */
 export function useTransition(entity: "appointments" | "referrals") {
   const api = useApi();
   const qc = useQueryClient();
@@ -156,6 +168,8 @@ export function useTransition(entity: "appointments" | "referrals") {
   });
 }
 
+
+/** Patient asks for a slot (`POST /appointments`). A `409 slot_unavailable` means someone else took it: the caller refetches slots. */
 export function useRequestAppointment() {
   const api = useApi();
   const qc = useQueryClient();
@@ -166,6 +180,7 @@ export function useRequestAppointment() {
   });
 }
 
+/** Patient decision on a consent request, and revocation of an active consent. Equal weight: INV-10. */
 export function useConsentAction() {
   const api = useApi();
   const qc = useQueryClient();
@@ -178,10 +193,14 @@ export function useConsentAction() {
   });
 }
 
+
+// ---- Clinical ----
+
 export const usePatient = (id: string, enabled = true) => useGet<Patient>(["records", "patient", id], `/patients/${id}`, enabled);
 export const useChart = (id: string, enabled = true) =>
   useGet<Chart>(queryKeys.patientChart(id), `/patients/${id}/chart`, Boolean(id) && enabled);
 
+/** Names for the queue rows, fetched in parallel for the patients the user can see. Missing names stay undefined. */
 export function usePatientNames(ids: string[]): Map<string, Patient> {
   const api = useApi();
   const unique = [...new Set(ids)];
@@ -193,6 +212,7 @@ export function usePatientNames(ids: string[]): Map<string, Patient> {
   return map;
 }
 
+/** `GET /patients/?q=`. The backend serves this list with a trailing slash (audit A-21). */
 export function usePatientSearch(q: string, listWhenEmpty = false) {
   const api = useApi();
   return useQuery({
@@ -202,6 +222,7 @@ export function usePatientSearch(q: string, listWhenEmpty = false) {
   });
 }
 
+/** While the report is being drafted in the background (`report_status` pending) the session is refetched every 2 s. */
 export const useTriageSession = (id: string | null | undefined) => {
   const api = useApi();
   return useQuery({
@@ -324,6 +345,7 @@ export function useRequestVoiceCredentials() {
   });
 }
 
+/** Emergency facilities for EmergencyScreen (falls back to all facilities if none carry the emergency service code). */
 export function useEmergencyFacilities(enabled = false) {
   const api = useApi();
   return useQuery({
@@ -342,6 +364,7 @@ export function useEmergencyFacilities(enabled = false) {
   });
 }
 
+/** Audited short-lived download link for a patient document (`POST /documents/{id}/download-link`). */
 export function useDocumentDownloadLink() {
   const api = useApi();
   return useMutation({
@@ -357,6 +380,7 @@ export function useDocumentDownloadLink() {
 
 const PROCESSING = ["UPLOADED", "OCR_QUEUED", "OCR_RUNNING"];
 
+/** Document metadata; polls every 3 seconds while OCR is still running. */
 export function useDocument(id: string) {
   const api = useApi();
   return useQuery({
@@ -375,6 +399,7 @@ export function useExtraction(id: string, enabled: boolean) {
   });
 }
 
+/** Verify, reject or retry OCR. Verification is FHIR-gated: a 202 means "saving", never "done" (INV-12). */
 export function useDocumentAction(id: string) {
   const api = useApi();
   const qc = useQueryClient();
@@ -405,6 +430,7 @@ export function useCreateReferral() {
   });
 }
 
+/** Edit draft content (DRAFT only) and ask the server to queue an AI draft summary. */
 export function useReferralDraft(id: string) {
   const api = useApi();
   const qc = useQueryClient();
@@ -431,9 +457,11 @@ export function useCreateEncounter(patientId: string) {
   });
 }
 
+
 export interface PriorResult { id: string; code: string; display_name: string; value: string; unit: string; observed_date: string | null; lab: string }
 export interface DuplicateCandidate { id: string; patient_a_id: string; patient_b_id: string; score: number; reasons: unknown; status: string }
 
+/** Earlier verified results with date and lab (INV-15). */
 export function usePriorResults(patientId: string) {
   const api = useApi();
   return useQuery({
@@ -450,6 +478,7 @@ export function useDuplicateCandidates(patientId: string) {
   });
 }
 
+/** A human decision on a possible duplicate. Nothing merges automatically, and the browser never picks (INV-13). */
 export function useResolveDuplicate(patientId: string) {
   const api = useApi();
   const qc = useQueryClient();
@@ -460,6 +489,7 @@ export function useResolveDuplicate(patientId: string) {
   });
 }
 
+/** Report upload (multipart). The server runs OCR + AI + RAG analysis; invalidates chart and documents queries. */
 export function useUploadDocument() {
   const api = useApi();
   const qc = useQueryClient();
@@ -477,6 +507,8 @@ export function useUploadDocument() {
     },
   });
 }
+
+// ---- Administration (Phase 7 / G-5) ----
 
 export interface AdminFacility {
   id: string;
@@ -572,6 +604,9 @@ export function useAccessRequestActions() {
   return { approve, reject };
 }
 
+
+// ---- Admin access control (MASTERPLAN D-16) ----
+
 export interface PermissionEntry { code: string; description: string }
 export const usePermissionCatalogue = () => useGet<Page<PermissionEntry>>(["admin", "permissions"], "/admin/permissions");
 
@@ -584,7 +619,7 @@ export interface NewStaff {
   permissions: string[];
   registration_number?: string;
 }
-
+/** Returned once by create, reset-password and reset-mfa. They are never stored or fetched again. */
 export interface OneTimeSecrets { temporary_password?: string; totp_uri?: string }
 
 export function useStaffAccess() {
@@ -608,6 +643,8 @@ export function useStaffAccess() {
   });
   return { create, update, action };
 }
+
+// ---- Emergency Department Intake & Disposition (MASTERPLAN §5.9) ----
 
 export const useEDVisits = (state?: string) =>
   useGet<Page<EDVisitItem> | EDVisitItem[]>(
@@ -683,3 +720,73 @@ export function useRecordClinicalEntry(encounterId: string) {
   });
 }
 
+
+// ---- Knowledge base administration (MASTERPLAN D-29, platform admin only) ----
+
+export interface KnowledgeDocument {
+  id: string;
+  title: string;
+  publisher: string;
+  version: string;
+  language: string;
+  rights_statement: string;
+  status: "PROCESSING" | "READY" | "FAILED";
+  error: string;
+  size: number;
+  page_count: number;
+  chunk_count: number;
+  embedded_count: number;
+  approved: boolean;
+  approved_by_name: string | null;
+  reviewer_name: string;
+  approved_at: string | null;
+  retired_at: string | null;
+  created_at: string;
+}
+export interface KnowledgeHit { document_name: string; page_number: number; relevant_information: string; score: number }
+
+/** The list refreshes every 3 s while any book is still being processed. */
+export function useKnowledgeDocuments() {
+  const api = useApi();
+  return useQuery({
+    queryKey: ["admin", "knowledge"],
+    queryFn: async () => (await api.get<{ results: KnowledgeDocument[] }>("/admin/knowledge/documents")).data.results,
+    refetchInterval: (q) => (q.state.data?.some((d) => d.status === "PROCESSING") ? 3000 : false),
+  });
+}
+
+export function useKnowledgeActions() {
+  const api = useApi();
+  const qc = useQueryClient();
+  const done = () => qc.invalidateQueries({ queryKey: ["admin", "knowledge"] });
+  const key = () => createIntentIdempotencyKey();
+  const approve = useMutation({
+    mutationFn: async (v: { id: string; reviewer_name: string; rights_confirmed: boolean }) =>
+      (await api.post<KnowledgeDocument>(`/admin/knowledge/documents/${v.id}/approve`, { body: { reviewer_name: v.reviewer_name, rights_confirmed: v.rights_confirmed }, idempotencyKey: key() })).data,
+    onSuccess: done,
+  });
+  const retire = useMutation({
+    mutationFn: async (id: string) => (await api.post<KnowledgeDocument>(`/admin/knowledge/documents/${id}/retire`, { body: {}, idempotencyKey: key() })).data,
+    onSuccess: done,
+  });
+  const retry = useMutation({
+    mutationFn: async (id: string) => (await api.post<KnowledgeDocument>(`/admin/knowledge/documents/${id}/retry`, { body: {}, idempotencyKey: key() })).data,
+    onSuccess: done,
+  });
+  const remove = useMutation({
+    mutationFn: async (id: string) => { await api.delete(`/admin/knowledge/documents/${id}`, { idempotencyKey: key() }); },
+    onSuccess: done,
+  });
+  return { approve, retire, retry, remove };
+}
+
+export function useKnowledgeSearch() {
+  const api = useApi();
+  return useMutation({
+    mutationFn: async (v: { q: string; document?: string }) => {
+      const params = new URLSearchParams({ q: v.q });
+      if (v.document) params.set("document", v.document);
+      return (await api.get<{ results: KnowledgeHit[] }>(`/admin/knowledge/search?${params}`)).data.results;
+    },
+  });
+}

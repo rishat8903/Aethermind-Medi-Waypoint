@@ -3,7 +3,6 @@ import { Hind_Siliguri, Tiro_Bangla } from "next/font/google";
 import "../globals.css";
 import { Toaster } from "../../components/Toast/Toast";
 import { AppProviders } from "../../api/queries/provider";
-import { PreviewRoleBar } from "../../components/shell/PreviewRoleBar";
 import { resolveSyncLocale, type LocaleLayoutProps } from "../resolveLocale";
 
 const hindSiliguri = Hind_Siliguri({
@@ -39,7 +38,6 @@ export default async function LocaleRootLayout({
       <body suppressHydrationWarning>
         <AppProviders>
           <Toaster>
-            <PreviewRoleBar />
             {children}
           </Toaster>
         </AppProviders>

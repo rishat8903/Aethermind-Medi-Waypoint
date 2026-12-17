@@ -1,7 +1,14 @@
 "use client";
 
 import React, { createContext, useContext } from "react";
+import { ApiError } from "../api/client";
 
+/**
+ * PROPOSED, NOT IN CONTRACT (AUTH_RBAC §6). Each flow has a typed adapter so screens can be built
+ * and tested before the backend decides the endpoints (Q-14 to Q-17). No endpoint is named
+ * here or added to MASTERPLAN §6.3. The default binding rejects every call, so a flag turned on
+ * early shows an honest error rather than a fake success. Mocks are used in tests and Storybook only.
+ */
 export interface PasswordResetAdapter {
   request(identifier: string): Promise<void>;
   complete(token: string, newPassword: string): Promise<"done" | "expired">;
@@ -46,49 +53,42 @@ export interface Adapters {
   emailVerification: EmailVerificationAdapter;
 }
 
-let accessReqSeq = 408;
-
 export const defaultAccessRequestAdapter: AccessRequestAdapter = {
-  submit: async (_req: AccessRequest) => {
-    accessReqSeq += 1;
-    return { reference: `MWP-ACCESS-${accessReqSeq}` };
+  submit: async (req: AccessRequest) => {
+    const res = await fetch("/api/v1/access-requests", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(req),
+    });
+    if (!res.ok) {
+      let errBody: unknown = null;
+      try { errBody = await res.json(); } catch { /* ignore */ }
+      const errObj = (errBody && typeof errBody === "object" && "error" in errBody) ? (errBody as { error: Record<string, unknown> }).error : null;
+      throw new ApiError({
+        status: res.status,
+        code: typeof errObj?.code === "string" ? errObj.code : "generic",
+        message: typeof errObj?.message === "string" ? errObj.message : `Failed to submit access request (${res.status})`,
+        fieldErrors: (errObj?.field_errors && typeof errObj.field_errors === "object") ? (errObj.field_errors as Record<string, string[]>) : {},
+      });
+    }
+    return (await res.json()) as { reference?: string };
   },
 };
 
-export const previewAdapters: Adapters = {
-  passwordReset: {
-    request: async () => undefined,
-    complete: async (token: string) => (token === "expired" ? "expired" : "done"),
-  },
-  patientProfile: {
-    submit: async () => ({ duplicate: false }),
-  },
+const unavailable = (): Promise<never> =>
+  Promise.reject(new ApiError({ status: 501, code: "provider_unavailable", message: "No backend contract for this flow yet." }));
+
+export const unavailableAdapters: Adapters = {
+  passwordReset: { request: unavailable, complete: unavailable },
+  patientProfile: { submit: unavailable },
   accessRequest: defaultAccessRequestAdapter,
-  emailVerification: {
-    confirm: async (token: string) => {
-      if (token === "expired") return "expired";
-      if (token === "used") return "used";
-      return "success";
-    },
-  },
+  emailVerification: { confirm: unavailable },
 };
 
-export const unavailableAdapters: Adapters = previewAdapters;
+const AdaptersContext = createContext<Adapters>(unavailableAdapters);
 
-const AdaptersContext = createContext<Adapters>(previewAdapters);
-
-export function AdaptersProvider({
-  adapters,
-  children,
-}: {
-  adapters: Partial<Adapters>;
-  children: React.ReactNode;
-}) {
-  return (
-    <AdaptersContext.Provider value={{ ...previewAdapters, ...adapters }}>
-      {children}
-    </AdaptersContext.Provider>
-  );
+export function AdaptersProvider({ adapters, children }: { adapters: Partial<Adapters>; children: React.ReactNode }) {
+  return <AdaptersContext.Provider value={{ ...unavailableAdapters, ...adapters }}>{children}</AdaptersContext.Provider>;
 }
 
 export const useAdapters = () => useContext(AdaptersContext);

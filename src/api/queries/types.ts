@@ -1,3 +1,5 @@
+/** Minimum shapes from MASTERPLAN §7. The OpenAPI schema stays authoritative for full detail. */
+
 export interface Page<T> {
   results: T[];
   next_cursor: string | null;
@@ -30,6 +32,10 @@ export interface HistoryEntry {
   reason?: string;
 }
 
+/**
+ * What the backend returns today (scheduling/serializers.py). MASTERPLAN §7 shows nested
+ * `practitioner` and `facility` objects; the API returns flat ids and names (audit A-18).
+ */
 export interface Appointment extends Stateful {
   patient_id: string;
   practitioner_id: string;
@@ -39,7 +45,7 @@ export interface Appointment extends Stateful {
   slot: SlotRef & { state?: string };
   original_slot?: (SlotRef & { state?: string }) | null;
   triage_session_id?: string | null;
-
+  /** AI triage level snapshot taken when the request was made (D-30). An AI draft; null = not assessed. */
   triage_level?: "LOW" | "MODERATE" | "HIGH" | "EMERGENCY" | null;
   decline_reason?: string;
   expires_at?: string | null;
@@ -79,6 +85,10 @@ export interface DirectoryFacilityEntry {
   latest_capacity: FacilityCapacity | null;
 }
 
+/**
+ * Referral as the backend returns it (referrals/serializers.py). Flat ids and names, unlike the
+ * nested objects in MASTERPLAN §7 (audit A-18). `patient_name` is the given name only (audit A-23).
+ */
 export interface Referral extends Stateful {
   reference_code: string;
   provisional_code?: string | null;
@@ -102,7 +112,7 @@ export interface Referral extends Stateful {
   receiver_facility_id: string;
   receiver_facility_name: string;
   receiver_practitioner_id?: string | null;
-
+  /** Draft summary: sections of statements, each with source references (ai/adapters.py). */
   summary: { sections?: { name: string; statements: { text: string; source_refs: string[] }[] }[]; [k: string]: unknown };
   report_history?: PatientReportHistory | null;
   summary_origin?: string;
@@ -297,6 +307,7 @@ export interface ExtractionResponse {
   ai_report?: DocumentAiReport | null;
 }
 
+/** `POST /triage/sessions/{id}/turns` reply: the assistant turn plus the session state, so the client knows when the interview closed. */
 export interface TriageTurnReply extends TriageTurn {
   session_state?: string;
 }
@@ -317,6 +328,7 @@ export interface TriageGuidanceSource {
   version?: string;
 }
 
+/** AI consultation report stored by the backend at finish (D-25). A draft for the patient; never a diagnosis. */
 export interface ConsultationReport {
   conversation_summary: {
     overview: string;
@@ -354,7 +366,7 @@ export interface TriageSummaryData {
     suggested_specialty_bn?: string;
     guidance_sources?: TriageGuidanceSource[];
     report?: ConsultationReport;
-
+    /** pending while the report is being drafted in the background, then ready or unavailable (D-27). */
     report_status?: "pending" | "ready" | "unavailable";
     triage_level?: "LOW" | "MODERATE" | "HIGH" | "EMERGENCY" | null;
     [k: string]: unknown;
@@ -373,7 +385,7 @@ export interface TriageSessionDetail {
   mode?: "voice" | "text" | string;
   triage_disclosure_version?: string;
   ruleset_version?: string;
-
+  /** Interview length: aim for `target` answers, never more than `max` (D-27). */
   interview?: { target: number; max: number };
   turns?: TriageTurn[];
   summary?: TriageSummaryData | null;
@@ -381,6 +393,7 @@ export interface TriageSessionDetail {
   ended_at?: string | null;
 }
 
+/** `POST /triage/sessions/{id}/translate` (D-22). `text` is null when translation is unavailable. */
 export interface CaptionTranslation {
   text: string | null;
   lang: "bn" | "en";
@@ -396,6 +409,7 @@ export interface VoiceCredentialsResponse {
   status?: "placeholder" | "ready" | string;
 }
 
+/** Consent request as returned by `GET /consent-requests/{id}`. Wording comes from the backend, not message files. */
 export interface ConsentRequest {
   id: string;
   patient_id: string;
@@ -424,6 +438,7 @@ export interface ConsentRecord {
   created_at: string;
 }
 
+/** `GET /consents?patient=me` returns this object, not the paged envelope in MASTERPLAN §6.1 (audit A-19). */
 export interface ConsentsResponse {
   consents: ConsentRecord[];
   pending_requests: ConsentRequest[];

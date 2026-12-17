@@ -1,4 +1,4 @@
-import { ApiError, type MockApiClient } from "../api/client";
+import { ApiError, type createApiClient } from "../api/client";
 import type { EmergencyMinimumPayload } from "./queue";
 import type {
   DecryptedUnifiedItem,
@@ -9,7 +9,7 @@ import type {
   UnifiedTransportResponse,
 } from "./unifiedQueue";
 
-export type ApiClientLike = Pick<MockApiClient, "get" | "post">;
+export type ApiClientLike = Pick<ReturnType<typeof createApiClient>, "get" | "post">;
 
 function asRecord(value: unknown): Record<string, unknown> {
   return value && typeof value === "object" && !Array.isArray(value)
