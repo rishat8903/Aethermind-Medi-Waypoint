@@ -20,9 +20,16 @@ export interface EmergencyScreenProps {
   facilities?: DirectoryFacilityEntry[];
 }
 
+/**
+ * UIUX §4.3, §5, §6.3 & MASTERPLAN INV-5, INV-8, INV-14, Q-06:
+ * - Full-screen signal-wash background, zero transition, nothing on it moves.
+ * - No further questions, no doctor booking, no "continue anyway" link.
+ * - Clearly marks PLACEHOLDER — NOT CLINICALLY APPROVED content until Q-06 is approved.
+ * - Nearest emergency facilities always show dated capacity (INV-14), never live status.
+ */
 export function EmergencyScreen({
   instructionText,
-  emergencyNumbers = [{ label: "National Emergency Service", phone: "999" }],
+  emergencyNumbers = [],
   locale,
   onShowNearestFacilities,
   facilitiesRequested = false,
@@ -30,6 +37,7 @@ export function EmergencyScreen({
   facilitiesError = false,
   facilities = [],
 }: EmergencyScreenProps) {
+  const isPlaceholder = instructionText.includes("PLACEHOLDER");
   const T = (k: string) => t(locale, `triage.${k}`);
 
   return (
@@ -39,6 +47,12 @@ export function EmergencyScreen({
       className="flex min-h-screen w-full flex-col gap-6 bg-emergency-wash px-6 py-8 text-ink transition-none animate-none"
     >
       <h1 className="m-0 text-heading font-semibold">{T("emergencyHeading")}</h1>
+
+      {!isPlaceholder && (
+        <div className="rounded-control border-[1.5px] border-dashed border-signal bg-surface px-3 py-2 text-caption font-semibold text-signal">
+          PLACEHOLDER — NOT CLINICALLY APPROVED (Q-06)
+        </div>
+      )}
 
       <p className="m-0 text-body">{instructionText}</p>
 

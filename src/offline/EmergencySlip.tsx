@@ -20,6 +20,13 @@ export interface EmergencySlipProps {
   locale: Locale;
 }
 
+/**
+ * UIUX §6.13 & FRONTEND §9.3 (Q-09):
+ * A6 or A5 portrait printable emergency transfer slip, black only.
+ * Shows reference code in large type, patient identity, reason, urgency,
+ * vitals with times, treatment given, sending facility and time, receiving facility.
+ * No QR code unless Q-09 approves it.
+ */
 export function EmergencySlip({
   referenceCode,
   isProvisional,

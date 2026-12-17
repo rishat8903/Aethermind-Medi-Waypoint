@@ -1,3 +1,8 @@
+/**
+ * FRONTEND §9.3 & MASTERPLAN §7, §8.2 (Q-09):
+ * Provisional reference code generator for offline emergency referral slips.
+ * Proposed format pending Q-09: facility short code + 4-digit sequence + MMDD (e.g. UHC12-0045-1123).
+ */
 export function generateProvisionalCode(
   facilityShortCode: string,
   sequenceNumber: number,
