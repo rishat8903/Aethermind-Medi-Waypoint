@@ -24,4 +24,4 @@ RUN python manage.py collectstatic --noinput --settings=config.settings.producti
 
 EXPOSE 8000
 
-CMD ["sh", "-c", "python manage.py migrate --noinput && uvicorn config.asgi:application --host 0.0.0.0 --port ${PORT:-8000} --workers 2"]
+CMD ["sh", "-c", "echo '==> Running migrations...' && python -u manage.py migrate --noinput && echo \"==> Starting uvicorn on port ${PORT:-8000} with ${WEB_CONCURRENCY:-1} worker(s)...\" && exec uvicorn config.asgi:application --host 0.0.0.0 --port ${PORT:-8000} --workers ${WEB_CONCURRENCY:-1}"]
