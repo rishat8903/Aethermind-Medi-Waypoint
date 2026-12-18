@@ -14,7 +14,12 @@ export type LandingClaims = { -readonly [K in keyof typeof CLAIMS]: boolean };
 export function LandingPage({ locale, claims = CLAIMS }: { locale: Locale; claims?: LandingClaims }) {
   return (
     <>
-      <a href="#main" className="sr-only focus:not-sr-only focus:p-3">{t(locale, "landing.skip")}</a>
+      <a
+        href="#main"
+        className="sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:left-3 focus-visible:top-3 focus-visible:z-50 focus-visible:rounded-control focus-visible:bg-surface focus-visible:px-3 focus-visible:py-2 focus-visible:text-dense focus-visible:font-medium focus-visible:text-ink focus-visible:no-underline focus-visible:shadow-float"
+      >
+        {t(locale, "landing.skip")}
+      </a>
       <main id="main">
         <Hero locale={locale} claims={claims} />
         <BlurFade delay={0.05}><Problem locale={locale} /></BlurFade>

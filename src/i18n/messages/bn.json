@@ -267,7 +267,10 @@
   },
   "shell": {
     "signIn": "সাইন ইন",
-    "staffSignIn": "কর্মীদের সাইন ইন",
+    "getStarted": "শুরু করুন",
+    "patientSignIn": "রোগীর সাইন ইন",
+    "doctorStaffSignIn": "ডাক্তার/কর্মী সাইন ইন",
+    "staffSignIn": "ডাক্তার/কর্মী সাইন ইন",
     "describeProblem": "সমস্যা বলুন",
     "goHome": "আমার হোমে যান",
     "signOut": "সাইন আউট",

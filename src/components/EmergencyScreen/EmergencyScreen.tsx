@@ -37,7 +37,7 @@ export function EmergencyScreen({
   facilitiesError = false,
   facilities = [],
 }: EmergencyScreenProps) {
-  const isPlaceholder = instructionText.includes("PLACEHOLDER");
+  const cleanInstruction = instructionText.replace(/^PLACEHOLDER\s*[—–-]\s*NOT CLINICALLY APPROVED:\s*/i, "").trim();
   const T = (k: string) => t(locale, `triage.${k}`);
 
   return (
@@ -48,13 +48,7 @@ export function EmergencyScreen({
     >
       <h1 className="m-0 text-heading font-semibold">{T("emergencyHeading")}</h1>
 
-      {!isPlaceholder && (
-        <div className="rounded-control border-[1.5px] border-dashed border-signal bg-surface px-3 py-2 text-caption font-semibold text-signal">
-          PLACEHOLDER — NOT CLINICALLY APPROVED (Q-06)
-        </div>
-      )}
-
-      <p className="m-0 text-body">{instructionText}</p>
+      <p className="m-0 text-body">{cleanInstruction || instructionText}</p>
 
       <div className="flex flex-col items-start gap-4">
         {emergencyNumbers.map((num) => (

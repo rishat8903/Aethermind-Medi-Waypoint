@@ -27,7 +27,7 @@ import { cn } from "../../lib/cn";
 import type { LandingClaims } from "./LandingPage";
 
 const wrap = "mx-auto w-full max-w-[1200px] px-4 sm:px-6";
-const sectionPad = "py-16 md:py-24";
+const sectionPad = "py-12 md:py-16";
 
 function SectionTitle({ id, children, className }: { id: string; children: React.ReactNode; className?: string }) {
   return (

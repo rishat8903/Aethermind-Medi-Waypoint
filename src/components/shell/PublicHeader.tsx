@@ -5,13 +5,14 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
-import { Menu } from "lucide-react";
+import { ChevronDown, Menu, Stethoscope, User } from "lucide-react";
 import { usePageLocale } from "../../app/usePageLocale";
 import { t } from "../../i18n/format";
 import { landingFor } from "../../auth/access";
 import { useMe } from "../../auth/me";
 import { cn } from "../../lib/cn";
 import { buttonVariants } from "../ui/button";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "../ui/overlays";
 import { LanguageSwitch } from "../LanguageSwitch/LanguageSwitch";
 import { Wordmark } from "./Mark";
 
@@ -119,17 +120,39 @@ export function PublicHeader() {
               </Link>
             ) : (
               <>
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <button
+                      type="button"
+                      className={cn(
+                        buttonVariants({ variant: "quiet" }),
+                        "hidden appearance-none border-0 md:inline-flex",
+                      )}
+                    >
+                      <span>{t(locale, "shell.signIn")}</span>
+                      <ChevronDown aria-hidden className="size-4" />
+                    </button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="end">
+                    <DropdownMenuItem asChild>
+                      <Link href={`/${locale}/login`} className="font-medium text-ink no-underline">
+                        <User aria-hidden className="size-4 text-indigo" />
+                        <span>{t(locale, "shell.patientSignIn")}</span>
+                      </Link>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem asChild>
+                      <Link href={`/${locale}/login/staff`} className="font-medium text-ink no-underline">
+                        <Stethoscope aria-hidden className="size-4 text-indigo" />
+                        <span>{t(locale, "shell.doctorStaffSignIn")}</span>
+                      </Link>
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
                 <Link
-                  href={`/${locale}/login/staff`}
-                  className={cn(buttonVariants({ variant: "quiet" }), "hidden md:inline-flex")}
+                  href={`/${locale}/register`}
+                  className={cn(buttonVariants({ variant: "primary" }), "hidden md:inline-flex")}
                 >
-                  {t(locale, "shell.staffSignIn")}
-                </Link>
-                <Link
-                  href={`/${locale}/triage`}
-                  className={cn(buttonVariants({ variant: isLanding ? "secondary" : "primary" }), "hidden md:inline-flex")}
-                >
-                  {t(locale, "shell.describeProblem")}
+                  {t(locale, "shell.getStarted")}
                 </Link>
               </>
             )}

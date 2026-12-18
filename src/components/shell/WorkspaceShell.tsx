@@ -112,7 +112,12 @@ export function WorkspaceShell({ me, area, children }: { me: UserMe; area: Works
 
   return (
     <div data-route-group={area === "clinical" ? "clinician" : "admin"} className="min-h-dvh bg-paper lg:grid lg:grid-cols-[248px_1fr]">
-      <a href="#main" className="sr-only focus:not-sr-only focus:p-3">{t(locale, "shell.skipToContent")}</a>
+      <a
+        href="#main"
+        className="sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:left-3 focus-visible:top-3 focus-visible:z-50 focus-visible:rounded-control focus-visible:bg-surface focus-visible:px-3 focus-visible:py-2 focus-visible:text-dense focus-visible:font-medium focus-visible:text-ink focus-visible:no-underline focus-visible:shadow-float"
+      >
+        {t(locale, "shell.skipToContent")}
+      </a>
       <aside className="sticky top-0 hidden h-dvh lg:block">
         <SidebarContent me={me} locale={locale} area={area} />
       </aside>

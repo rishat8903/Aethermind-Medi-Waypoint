@@ -104,7 +104,7 @@ export function useTriageSessionController(initialLocale: Locale = "bn", resumeS
     if (data.state !== "EMERGENCY_PATHWAY") return false;
     const emTurn = [...(data.turns ?? [])].reverse().find((t) => t.response_policy === "emergency");
     setEmergencyInstruction(
-      emTurn?.text ?? "PLACEHOLDER — NOT CLINICALLY APPROVED: Go to the nearest emergency hospital immediately.",
+      emTurn?.text ?? "Go to the nearest emergency hospital immediately.",
     );
     setPhase("emergency");
     storeActiveSessionId(null);
@@ -425,7 +425,7 @@ export function useTriageSessionController(initialLocale: Locale = "bn", resumeS
           setSessionState("EMERGENCY_PATHWAY");
           setEmergencyInstruction(
             reply.text ||
-              "PLACEHOLDER — NOT CLINICALLY APPROVED: Go to the nearest emergency hospital immediately.",
+              "Go to the nearest emergency hospital immediately.",
           );
           setPhase("emergency");
           return;

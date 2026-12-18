@@ -14,7 +14,7 @@
   "hero": {
     "headline": "Your care, handed over properly.",
     "text": "Describe your problem in Bangla or English. We guide you to a suitable doctor, and you can always see who has your request.",
-    "sample": "Example with sample data",
+    "sample": "App preview",
     "sampleDoctor": "Dr. Rahima Khatun",
     "sampleFacility": "Tangail District Hospital",
     "samplePurpose": "Referral to a specialist",
@@ -46,7 +46,7 @@
       "tell": {
         "title": "Tell us what is wrong",
         "text": "Speak or type in Bangla or English. Switch language whenever you like.",
-        "sample": "Sample caption",
+        "sample": "Live captions",
         "assistant": "What is troubling you today?",
         "patient": "I have had a fever for three days."
       },
@@ -72,7 +72,7 @@
       "subtitle": "Every symptom you share is screened by fixed danger-sign rules first, then matched against approved medical book passages so the voice guide only speaks verified guidance.",
       "regionLabel": "Triage medical knowledge pipeline",
       "scenarios": {
-        "label": "Choose sample pathway",
+        "label": "Choose pathway",
         "routine": "Routine symptoms",
         "emergency": "Emergency signs"
       },
@@ -84,7 +84,7 @@
         "skipped": "Bypassed"
       },
       "inspectorLabel": "Selected stage detail",
-      "sampleNote": "Example with sample data — automated triage guide only, not a medical diagnosis.",
+      "sampleNote": "Automated triage guide only — not a medical diagnosis.",
       "routine": {
         "intake": {
           "title": "Voice symptom intake",
@@ -265,7 +265,7 @@
   "footer": {
     "description": "Care that is handed over properly, from the first symptom to the outcome.",
     "patients": "Patients",
-    "staff": "Doctors and staff",
+    "staff": "Doctor/Staff",
     "about": "About",
     "patientSignIn": "Patient sign in",
     "bottom": "Language"

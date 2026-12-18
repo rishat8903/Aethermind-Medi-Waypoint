@@ -32,18 +32,18 @@ export function MobileMenu({ locale, signedIn, sections }: { locale: Locale; sig
               <hr className="my-3 border-0 border-t border-line" />
               <div className="flex flex-col gap-2.5 pt-1">
                 <a
-                  href={`/${locale}/triage`}
+                  href={`/${locale}/register`}
                   onClick={() => setOpen(false)}
                   className={buttonVariants({ size: "lg", className: "w-full" })}
                 >
-                  {t(locale, "shell.describeProblem")}
+                  {t(locale, "shell.getStarted")}
                 </a>
                 <a className={link} href={`/${locale}/login`} onClick={() => setOpen(false)}>
-                  <span>{t(locale, "landing.footer.patientSignIn")}</span>
+                  <span>{t(locale, "shell.patientSignIn")}</span>
                   <ChevronRight aria-hidden className="size-4 text-ink-muted" />
                 </a>
                 <a className={link} href={`/${locale}/login/staff`} onClick={() => setOpen(false)}>
-                  <span>{t(locale, "shell.staffSignIn")}</span>
+                  <span>{t(locale, "shell.doctorStaffSignIn")}</span>
                   <ChevronRight aria-hidden className="size-4 text-ink-muted" />
                 </a>
               </div>

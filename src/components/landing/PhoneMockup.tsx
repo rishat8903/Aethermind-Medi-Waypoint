@@ -294,8 +294,6 @@ export function PhoneMockup({
           </div>
         </div>
       </motion.div>
-
-      <p className="m-0 mt-4 text-center text-caption text-ink-muted">{sampleCaption}</p>
     </div>
   );
 }

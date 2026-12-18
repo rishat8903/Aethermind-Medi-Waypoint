@@ -267,7 +267,10 @@
   },
   "shell": {
     "signIn": "Sign in",
-    "staffSignIn": "Staff sign in",
+    "getStarted": "Get started",
+    "patientSignIn": "Patient sign in",
+    "doctorStaffSignIn": "Doctor/Staff sign in",
+    "staffSignIn": "Doctor/Staff sign in",
     "describeProblem": "Describe your problem",
     "goHome": "Go to my home",
     "signOut": "Sign out",

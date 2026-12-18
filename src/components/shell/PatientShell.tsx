@@ -41,7 +41,12 @@ export function PatientShell({ children }: { children: React.ReactNode }) {
     const exitHref = `/${locale}${me ? "/home" : ""}`;
     return (
       <div data-route-group="patient" data-shell="focus" className="flex min-h-dvh flex-col bg-paper">
-        <a href="#main" className="sr-only focus:not-sr-only focus:p-3">{t(locale, "shell.skipToContent")}</a>
+        <a
+          href="#main"
+          className="sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:left-3 focus-visible:top-3 focus-visible:z-50 focus-visible:rounded-control focus-visible:bg-surface focus-visible:px-3 focus-visible:py-2 focus-visible:text-dense focus-visible:font-medium focus-visible:text-ink focus-visible:no-underline focus-visible:shadow-float"
+        >
+          {t(locale, "shell.skipToContent")}
+        </a>
         <header className="sticky top-0 z-30 bg-paper/95 backdrop-blur-sm">
           <div className="mx-auto flex w-full max-w-[1040px] items-center justify-between gap-3 border-b border-line px-4 py-3 sm:px-6">
             <Link href={exitHref} className="no-underline transition-opacity hover:opacity-80" aria-label="Medi Waypoint">
@@ -59,7 +64,7 @@ export function PatientShell({ children }: { children: React.ReactNode }) {
             </div>
           </div>
         </header>
-        <main id="main" className="mx-auto w-full max-w-[1040px] flex-1 px-4 py-6 sm:px-6 lg:py-8">
+        <main id="main" className="mx-auto w-full max-w-[1040px] flex-1 px-4 pt-4 pb-6 sm:px-6 lg:pt-5 lg:pb-8">
           {children}
         </main>
       </div>
@@ -68,7 +73,12 @@ export function PatientShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div data-route-group="patient" className="flex min-h-dvh flex-col bg-paper">
-      <a href="#main" className="sr-only focus:not-sr-only focus:p-3">{t(locale, "shell.skipToContent")}</a>
+      <a
+        href="#main"
+        className="sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:left-3 focus-visible:top-3 focus-visible:z-50 focus-visible:rounded-control focus-visible:bg-surface focus-visible:px-3 focus-visible:py-2 focus-visible:text-dense focus-visible:font-medium focus-visible:text-ink focus-visible:no-underline focus-visible:shadow-float"
+      >
+        {t(locale, "shell.skipToContent")}
+      </a>
       <header className="sticky top-0 z-30 bg-paper/95 backdrop-blur-sm">
         <div className="mx-auto flex w-full max-w-[1040px] items-center justify-between gap-3 border-b border-line px-4 py-3 sm:px-6">
           <Link href={`/${locale}${me ? "/home" : ""}`} className="no-underline transition-opacity hover:opacity-80" aria-label="Medi Waypoint">
@@ -129,7 +139,7 @@ export function PatientShell({ children }: { children: React.ReactNode }) {
         </div>
       </header>
 
-      <main id="main" className={cn("mx-auto w-full max-w-[1040px] flex-1 px-4 py-8 sm:px-6", items.length > 0 && "pb-24 lg:pb-10")}>
+      <main id="main" className={cn("mx-auto w-full max-w-[1040px] flex-1 px-4 pt-5 pb-8 sm:px-6", items.length > 0 && "pb-24 lg:pb-10")}>
         {children}
       </main>
 

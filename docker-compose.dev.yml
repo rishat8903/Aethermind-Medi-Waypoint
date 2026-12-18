@@ -10,7 +10,7 @@ services:
       POSTGRES_USER: medi
       POSTGRES_PASSWORD: medi_secret
     ports:
-      - "127.0.0.1:5432:5432"
+      - "127.0.0.1:${POSTGRES_HOST_PORT:-5432}:5432"
     volumes:
       - postgres_dev:/var/lib/postgresql/data
     healthcheck:

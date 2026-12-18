@@ -23,7 +23,7 @@ export function Hero({ locale, claims }: { locale: Locale; claims: LandingClaims
       aria-labelledby="hero-title"
       className="relative overflow-x-clip bg-paper"
     >
-      <div className="mx-auto grid max-w-[1200px] items-center gap-12 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:py-24">
+      <div className="mx-auto grid max-w-[1200px] items-center gap-10 px-4 pt-5 pb-12 sm:px-6 sm:pt-6 sm:pb-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:pt-8 lg:pb-16">
         <div className="flex flex-col gap-6">
           <h1
             id="hero-title"
