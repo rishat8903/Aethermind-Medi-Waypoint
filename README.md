@@ -1,7 +1,7 @@
 # Medi-Waypoint
 
-**Team Aethermind** - Department of CSE, International Islamic University Chittagong (IIUC)  
-Mushfiqur Rahman | Shahriar Ahmed | Khondaker Ashiqur Rahman
+**Team 3zeros** - Department of CSE, International Islamic University Chittagong (IIUC)  
+Mushfiqur Rahman | Khondaker Ashiqur Rahman | Shahriar Ahmed
 
 Medi-Waypoint is a bilingual (Bangla and English) patient navigation, clinical triage, and closed-loop referral platform built for Bangladesh. It connects first-contact voice and text triage to right-tier doctor booking, verified OCR lab history, explicit patient-consented referrals, Emergency Department handoffs, and encrypted offline emergency workflows.
 
