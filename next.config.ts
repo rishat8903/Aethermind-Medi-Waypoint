@@ -51,11 +51,22 @@ const nextConfig: NextConfig = {
   },
   async rewrites() {
     const apiOrigin = process.env.BACKEND_INTERNAL_URL ?? "http://127.0.0.1:8000";
+    // Django collection roots that require a trailing slash; all other /api/v1/* endpoints omit it.
+    const trailingSlashPaths = [
+      "/api/v1/patients",
+      "/api/v1/referrals",
+      "/api/v1/documents",
+      "/api/v1/consents",
+      "/api/v1/notifications",
+      "/api/v1/audit/events",
+      "/api/v1/schema",
+      "/api/v1/schema/swagger-ui",
+    ];
     return [
-      {
-        source: "/api/:path*/",
-        destination: `${apiOrigin}/api/:path*/`,
-      },
+      ...trailingSlashPaths.map((p) => ({
+        source: p,
+        destination: `${apiOrigin}${p}/`,
+      })),
       {
         source: "/api/:path*",
         destination: `${apiOrigin}/api/:path*`,
