@@ -71,9 +71,3 @@ The edge proxy serves the full application on `http://localhost:80`.
 - **Backend system check:** `cd backend && uv run python manage.py check`
 - **Backend tests:** `cd backend && uv run pytest`
 - **Frontend typecheck & build:** `npm run typecheck && npm run build`
-
-## Project Documentation
-
-- [Idea Report](docs/IDEA_REPORT.md)
-- [7-Slide Lean Canvas and Pitch Deck Contents](docs/PITCH_DECK.md)
-- [3-Minute Video Pitch Script](docs/VIDEO_SCRIPT.md)
