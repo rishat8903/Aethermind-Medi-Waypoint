@@ -20,8 +20,9 @@
     text-underline-offset: 3px;
   }
 
-  section[id] {
-    scroll-margin-top: 4.75rem;
+  section[id],
+  main[id] {
+    scroll-margin-top: 5rem;
   }
 
   ::-webkit-scrollbar {
