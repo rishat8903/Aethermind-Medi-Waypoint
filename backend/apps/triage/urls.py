@@ -3,6 +3,7 @@ from .admin_views import (
     AdminAgentSettingsView,
     AdminCallActionView,
     AdminCallDetailView,
+    AdminCallRecordingView,
     AdminCallsListView,
     AdminOverviewView,
     PublicAgentSettingsView,
@@ -38,5 +39,6 @@ urlpatterns = [
     path("admin/overview", AdminOverviewView.as_view(), name="admin-overview"),
     path("admin/calls", AdminCallsListView.as_view(), name="admin-calls-list"),
     path("admin/calls/<uuid:public_id>", AdminCallDetailView.as_view(), name="admin-call-detail"),
+    path("admin/calls/<uuid:public_id>/recording", AdminCallRecordingView.as_view(), name="admin-call-recording"),
     path("admin/calls/<uuid:public_id>/<str:action>", AdminCallActionView.as_view(), name="admin-call-action"),
 ]

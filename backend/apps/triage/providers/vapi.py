@@ -30,6 +30,27 @@ API_BASE = "https://api.vapi.ai"
 CONTROL_TTL = 60 * 60
 
 
+def build_vapi_assistant_config(
+    *,
+    server_url: str,
+    webhook_secret: str,
+    stt_provider: str = "11labs",
+    stt_model: str = "scribe_v2_live",
+    tts_provider: str = "cartesia",
+    tts_model: str = "sonic-3",
+    tts_voice_id: str = "",
+    recording_enabled_default: bool = False,
+) -> dict:
+    """Build verified Vapi assistant configuration with recording off by default (Plan D Task 7)."""
+    return {
+        "server": {"url": server_url, "secret": webhook_secret},
+        "transcriber": {"provider": stt_provider, "model": stt_model, "language": "bn"},
+        "voice": {"provider": tts_provider, "model": tts_model, "voiceId": tts_voice_id},
+        "monitorPlan": {"controlEnabled": True},
+        "artifactPlan": {"recordingEnabled": bool(recording_enabled_default)},
+    }
+
+
 def _control_key(session_ref: str) -> str:
     return f"vapi:control:{session_ref}"
 

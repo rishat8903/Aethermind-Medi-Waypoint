@@ -1,6 +1,11 @@
+import os
+import re
 from datetime import timedelta
+from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from django.conf import settings
+from django.http import HttpResponse
 from django.utils import timezone
 from rest_framework import serializers, status
 from rest_framework.permissions import AllowAny, IsAuthenticated
@@ -280,3 +285,68 @@ class AdminCallActionView(APIView):
             raise ValidationError("Unsupported action. Use claim, release, or resolve.")
 
         return Response(_serialize_call_row(session, restricted=False))
+
+
+_RANGE_RE = re.compile(r"^bytes=(\d*)-(\d*)$")
+
+
+class AdminCallRecordingView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request, public_id):
+        is_plat, fac_ids = _call_scope(request.user)
+        session = TriageSession.objects.prefetch_related("facility_links").filter(public_id=public_id).first()
+        if not session:
+            raise NotFoundError("Call not found.")
+        if not is_plat and not _has_care_link(session, fac_ids):
+            raise PermissionDeniedError("Care link required to access call recording.")
+        if not session.recording_consent or not session.recording_key:
+            raise NotFoundError("Recording not available.")
+
+        base_dir = Path(getattr(settings, "CALL_RECORDINGS_DIR", Path(settings.BASE_DIR) / "var" / "recordings")).resolve()
+        target = (base_dir / session.recording_key).resolve()
+        if not str(target).startswith(str(base_dir)) or not target.is_file():
+            raise NotFoundError("Recording file not found.")
+
+        record_audit_event(
+            actor_user=request.user,
+            action="download",
+            object_type="triage_session_recording",
+            object_id=str(session.public_id),
+        )
+
+        size = os.path.getsize(target)
+        ext = target.suffix.lower()
+        content_type = "audio/wav" if ext == ".wav" else "audio/mpeg" if ext == ".mp3" else "audio/ogg"
+        range_header = request.headers.get("Range", "").strip()
+
+        if range_header:
+            m = _RANGE_RE.match(range_header)
+            if not m:
+                resp = HttpResponse(status=416)
+                resp["Content-Range"] = f"bytes */{size}"
+                resp["Cache-Control"] = "private, no-store"
+                return resp
+            start_s, end_s = m.groups()
+            start = int(start_s) if start_s else 0
+            end = int(end_s) if end_s else size - 1
+            if start >= size or end < start or end >= size:
+                resp = HttpResponse(status=416)
+                resp["Content-Range"] = f"bytes */{size}"
+                resp["Cache-Control"] = "private, no-store"
+                return resp
+            with open(target, "rb") as f:
+                f.seek(start)
+                chunk = f.read(end - start + 1)
+            resp = HttpResponse(chunk, status=206, content_type=content_type)
+            resp["Content-Range"] = f"bytes {start}-{end}/{size}"
+            resp["Content-Length"] = str(len(chunk))
+        else:
+            with open(target, "rb") as f:
+                data = f.read()
+            resp = HttpResponse(data, status=200, content_type=content_type)
+            resp["Content-Length"] = str(size)
+
+        resp["Accept-Ranges"] = "bytes"
+        resp["Cache-Control"] = "private, no-store"
+        return resp

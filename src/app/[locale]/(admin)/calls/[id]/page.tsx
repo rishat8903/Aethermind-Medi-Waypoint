@@ -131,9 +131,25 @@ export default function AdminCallDetailPage() {
 
           <section className="rounded-2xl border border-line bg-surface p-4 space-y-2">
             <h2 className="text-sm font-semibold">Recording</h2>
-            <p className="text-sm text-ink-muted">
-              {call.recording ? `Consented recording stored (${call.recording.seconds ?? "—"}s)` : "Not recorded (no caller consent or unavailable)."}
-            </p>
+            {call.recording ? (
+              <div className="space-y-2">
+                <audio
+                  controls
+                  preload="metadata"
+                  src={`/api/v1/triage/admin/calls/${call.id}/recording`}
+                  className="w-full"
+                />
+                <a
+                  href={`/api/v1/triage/admin/calls/${call.id}/recording`}
+                  download={`call-${call.id.slice(0, 8)}.wav`}
+                  className="inline-block text-xs font-medium text-indigo underline"
+                >
+                  Download recording
+                </a>
+              </div>
+            ) : (
+              <p className="text-sm text-ink-muted">Not recorded (no caller consent or unavailable).</p>
+            )}
           </section>
 
           <section className="rounded-2xl border border-line bg-surface p-4 space-y-3">
