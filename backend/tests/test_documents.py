@@ -17,11 +17,19 @@ def api_client():
 
 @pytest.fixture
 def doc_setup(db):
+    from django.utils import timezone
+    from apps.records.models import Encounter
+
     user = User.objects.create_user(email="staff@clinic.com", password="password")
-    Membership.objects.create(
-        user=user, facility=Facility.objects.create(name="Clinic", type="private_clinic"), role="clinician"
-    )
+    facility = Facility.objects.create(name="Clinic", type="private_clinic")
+    Membership.objects.create(user=user, facility=facility, role="clinician")
     patient = Patient.objects.create(given_name="Shakib", family_name="Al Hasan")
+    Encounter.objects.create(
+        patient=patient,
+        facility=facility,
+        period_start=timezone.now(),
+        reason="Lab report upload",
+    )
     return {"user": user, "patient": patient}
 
 

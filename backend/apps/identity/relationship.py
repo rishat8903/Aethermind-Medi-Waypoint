@@ -10,7 +10,7 @@ INACTIVE_APPOINTMENT_STATES = ("DECLINED", "CANCELLED", "EXPIRED")
 def has_care_relationship(patient, facility_ids: Iterable[int]) -> bool:
     from django.db.models import Q
     from apps.records.models import Encounter
-    from apps.referrals.models import Referral
+    from apps.referrals.models import POST_CONSENT_STATES, Referral
     from apps.scheduling.models import Appointment
 
     ids = list(facility_ids)
@@ -19,5 +19,7 @@ def has_care_relationship(patient, facility_ids: Iterable[int]) -> bool:
     return (
         Appointment.objects.filter(patient=patient, facility_id__in=ids).exclude(state__in=INACTIVE_APPOINTMENT_STATES).exists()
         or Encounter.objects.filter(patient=patient, facility_id__in=ids).exists()
-        or Referral.objects.filter(patient=patient).filter(Q(sender_facility_id__in=ids) | Q(receiver_facility_id__in=ids)).exists()
+        or Referral.objects.filter(patient=patient).filter(
+            Q(sender_facility_id__in=ids) | Q(receiver_facility_id__in=ids, state__in=POST_CONSENT_STATES)
+        ).exists()
     )
