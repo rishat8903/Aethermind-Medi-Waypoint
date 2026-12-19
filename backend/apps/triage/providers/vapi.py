@@ -59,8 +59,8 @@ class VapiVoiceProvider:
     provider_name = "vapi"
 
     def create_session(self, session_ref: str, language: str) -> ProviderCredentials:
-        # Without the webhook secret every transcript is rejected, so a call would record nothing. Offer text instead.
-        if not settings.VAPI_WEBHOOK_SECRET:
+        # Without the webhook secret, public key, or assistant ID a web call cannot work. Offer text instead.
+        if not settings.VAPI_WEBHOOK_SECRET or not settings.VAPI_PUBLIC_KEY or not settings.VAPI_ASSISTANT_ID:
             raise ProviderUnavailableError("Voice calls are not available right now. You can type your answers instead.")
         # Vapi web calls use the public key (safe to expose, restricted by allowed origins in Vapi).
         return ProviderCredentials(
