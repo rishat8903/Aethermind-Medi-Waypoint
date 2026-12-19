@@ -139,12 +139,20 @@ class Appointment(TimeStamped):
         ("app", "App"),
         ("voice", "Voice"),
         ("desk", "Desk"),
+        ("referral", "Referral"),
     ]
 
     patient = models.ForeignKey("identity.Patient", on_delete=models.CASCADE, related_name="appointments")
     practitioner = models.ForeignKey("organizations.Practitioner", on_delete=models.CASCADE, related_name="appointments")
     facility = models.ForeignKey("organizations.Facility", on_delete=models.CASCADE, related_name="appointments")
     slot = models.ForeignKey(Slot, on_delete=models.PROTECT, related_name="appointments")
+    referral = models.ForeignKey(
+        "referrals.Referral",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="appointments",
+    )
     original_slot = models.ForeignKey(
         Slot,
         on_delete=models.SET_NULL,
@@ -174,7 +182,12 @@ class Appointment(TimeStamped):
                 fields=["slot"],
                 condition=models.Q(state__in=["REQUESTED", "ALTERNATE_SLOT_PROPOSED", "PATIENT_ACCEPTED", "CONFIRMED"]),
                 name="unique_active_appointment_per_slot",
-            )
+            ),
+            models.UniqueConstraint(
+                fields=["referral"],
+                condition=models.Q(referral__isnull=False) & ~models.Q(state__in=["DECLINED", "CANCELLED", "EXPIRED"]),
+                name="one_active_appointment_per_referral",
+            ),
         ]
 
     def __str__(self):

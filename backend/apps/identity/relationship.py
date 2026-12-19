@@ -17,7 +17,12 @@ def has_care_relationship(patient, facility_ids: Iterable[int]) -> bool:
     if not ids:
         return False
     return (
-        Appointment.objects.filter(patient=patient, facility_id__in=ids).exclude(state__in=INACTIVE_APPOINTMENT_STATES).exists()
+        Appointment.objects.filter(patient=patient, facility_id__in=ids)
+        .filter(
+            Q(referral__isnull=True) & ~Q(state__in=INACTIVE_APPOINTMENT_STATES)
+            | Q(referral__isnull=False, state__in=("CHECKED_IN", "IN_PROGRESS", "COMPLETED"))
+        )
+        .exists()
         or Encounter.objects.filter(patient=patient, facility_id__in=ids).exists()
         or Referral.objects.filter(patient=patient).filter(
             Q(sender_facility_id__in=ids) | Q(receiver_facility_id__in=ids, state__in=POST_CONSENT_STATES)
