@@ -1,0 +1,117 @@
+"use client";
+
+import React, { useEffect, useState } from "react";
+
+interface SerialRow {
+  id: string;
+  serial_number: number;
+  slot_date: string;
+  estimated_time: string;
+  doctor_name: string;
+  doctor_name_bn: string;
+  patient_name: string;
+  phone: string;
+  booking_code: string | null;
+  source: string;
+  state: string;
+}
+
+function getCsrfToken(): string {
+  if (typeof document === "undefined") return "";
+  const m = document.cookie.match(/csrftoken=([^;]+)/);
+  return m ? decodeURIComponent(m[1]) : "";
+}
+
+export default function AdminSerialsPage() {
+  const [date, setDate] = useState(() => new Date().toISOString().slice(0, 10));
+  const [rows, setRows] = useState<SerialRow[]>([]);
+
+  const load = async () => {
+    const res = await fetch(`/api/v1/scheduling/admin/serials?date=${encodeURIComponent(date)}`, {
+      credentials: "same-origin",
+    });
+    if (res.ok) {
+      const json = (await res.json()) as { results: SerialRow[] };
+      setRows(json.results || []);
+    }
+  };
+
+  useEffect(() => {
+    load();
+  }, [date]);
+
+  const act = async (id: string, action: "seen" | "no_show" | "cancel") => {
+    await fetch(`/api/v1/scheduling/admin/serials/${id}/${action}`, {
+      method: "POST",
+      credentials: "same-origin",
+      headers: { "X-CSRFToken": getCsrfToken() },
+    });
+    await load();
+  };
+
+  return (
+    <main className="mx-auto max-w-5xl space-y-5 px-4 py-6 text-ink">
+      <header className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h1 className="text-2xl font-semibold">Serials</h1>
+          <p className="text-sm text-ink-muted">Voice, desk, and app appointments in serial order</p>
+        </div>
+        <input
+          type="date"
+          value={date}
+          onChange={(e) => setDate(e.target.value)}
+          className="min-h-12 rounded-xl border border-line bg-surface px-3 text-base"
+        />
+      </header>
+
+      <section className="space-y-3">
+        {rows.length === 0 && (
+          <div className="rounded-2xl border border-line bg-surface p-6 text-sm text-ink-muted">
+            No serials booked for {date}.
+          </div>
+        )}
+        {rows.map((r) => (
+          <div key={r.id} className="rounded-2xl border border-line bg-surface p-4 space-y-3">
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <p className="text-base font-semibold">
+                  Serial #{r.serial_number} · {r.patient_name}
+                </p>
+                <p className="text-sm text-ink-muted">
+                  Dr. {r.doctor_name_bn || r.doctor_name} · {new Date(r.estimated_time).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
+                </p>
+                <p className="text-xs text-ink-muted">
+                  Phone: {r.phone} · Code: {r.booking_code || "—"} · Source: {r.source}
+                </p>
+              </div>
+              <span className="rounded-full border border-line px-2.5 py-1 text-xs font-medium">{r.state}</span>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => act(r.id, "seen")}
+                className="min-h-11 rounded-xl bg-indigo px-3 text-xs font-medium text-white"
+              >
+                Seen
+              </button>
+              <button
+                type="button"
+                onClick={() => act(r.id, "no_show")}
+                className="min-h-11 rounded-xl border border-line px-3 text-xs font-medium"
+              >
+                No-show
+              </button>
+              <button
+                type="button"
+                onClick={() => act(r.id, "cancel")}
+                className="min-h-11 rounded-xl border border-line px-3 text-xs font-medium"
+              >
+                Cancel
+              </button>
+            </div>
+          </div>
+        ))}
+      </section>
+    </main>
+  );
+}
