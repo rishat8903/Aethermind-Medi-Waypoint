@@ -47,6 +47,7 @@ class TriageSession(TimeStamped):
     provider_session_ref = models.CharField(max_length=100, default=uuid.uuid4)
     started_at = models.DateTimeField(auto_now_add=True)
     ended_at = models.DateTimeField(null=True, blank=True)
+    booking_state = models.JSONField(default=dict, blank=True)
 
     class Meta:
         ordering = ["-started_at"]
@@ -63,6 +64,7 @@ class Turn(TimeStamped):
     red_flag_hits = models.JSONField(default=list, blank=True)
     passage_ids = models.JSONField(default=list, blank=True)  # knowledge passages shown to the model for this reply (BACKEND §4.5)
     response_policy = models.CharField(max_length=30, default="question")  # grounded | declined | emergency | question
+    provider_event_id = models.CharField(max_length=120, null=True, blank=True, unique=True)
     at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
