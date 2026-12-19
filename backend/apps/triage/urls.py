@@ -1,4 +1,12 @@
 from django.urls import path
+from .admin_views import (
+    AdminAgentSettingsView,
+    AdminCallActionView,
+    AdminCallDetailView,
+    AdminCallsListView,
+    AdminOverviewView,
+    PublicAgentSettingsView,
+)
 from .views import (
     TriageSessionCreateView,
     TriageSessionDetailView,
@@ -25,4 +33,10 @@ urlpatterns = [
     path("sessions/<uuid:public_id>/end", TriageEndView.as_view(), name="triage-end"),
     path("sessions/<uuid:public_id>/translate", TriageCaptionTranslateView.as_view(), name="triage-caption-translate"),
     path("provider-events", TriageProviderEventsView.as_view(), name="triage-provider-events"),
+    path("agent-settings/public", PublicAgentSettingsView.as_view(), name="agent-settings-public"),
+    path("admin/agent-settings", AdminAgentSettingsView.as_view(), name="admin-agent-settings"),
+    path("admin/overview", AdminOverviewView.as_view(), name="admin-overview"),
+    path("admin/calls", AdminCallsListView.as_view(), name="admin-calls-list"),
+    path("admin/calls/<uuid:public_id>", AdminCallDetailView.as_view(), name="admin-call-detail"),
+    path("admin/calls/<uuid:public_id>/<str:action>", AdminCallActionView.as_view(), name="admin-call-action"),
 ]
