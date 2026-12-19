@@ -53,9 +53,19 @@ class Practitioner(TimeStamped):
     """
     Practitioner per BACKEND §4.3.
     """
+    TIER_CHOICES = [
+        ("medical_officer", "Medical officer (MBBS)"),
+        ("specialist", "Specialist / consultant"),
+        ("senior", "Senior consultant / associate professor"),
+        ("professor", "Professor"),
+    ]
+
     registration_number = models.CharField(max_length=100, unique=True, db_index=True)  # BMDC ID
     name = models.CharField(max_length=255)
     name_bn = models.CharField(max_length=255, blank=True)
+    designation = models.CharField(max_length=255, blank=True)
+    qualifications = models.CharField(max_length=255, blank=True)
+    tier = models.CharField(max_length=20, choices=TIER_CHOICES, default="specialist", db_index=True)
     user = models.OneToOneField(
         settings.AUTH_USER_MODEL,
         on_delete=models.SET_NULL,
@@ -81,9 +91,18 @@ class PractitionerRole(TimeStamped):
         related_name="practitioner_roles",
     )
     active = models.BooleanField(default=True)
+    consultation_fee = models.PositiveIntegerField(null=True, blank=True)
+    minutes_per_patient = models.PositiveSmallIntegerField(default=10)
+    taking_serials = models.BooleanField(default=True)
 
     class Meta:
         unique_together = ("practitioner", "facility", "specialty")
+        constraints = [
+            models.CheckConstraint(
+                condition=models.Q(minutes_per_patient__gte=5, minutes_per_patient__lte=60),
+                name="practitioner_role_minutes_between_5_and_60",
+            )
+        ]
 
     def __str__(self):
         return f"{self.practitioner.name} @ {self.facility.name} ({self.specialty.name_en})"
