@@ -1,7 +1,7 @@
 from django.db.models import Q
 from apps.accounts.selectors import active_memberships
 from .models import Patient, DuplicateCandidate
-from .relationship import INACTIVE_APPOINTMENT_STATES
+from .relationship import INACTIVE_APPOINTMENT_STATES, has_care_relationship
 from apps.common.exceptions import NotFoundError
 
 
@@ -25,6 +25,12 @@ def get_patient_by_public_id(user, public_id):
     if not _has_clinical_staff_access(user):
         raise NotFoundError("Patient not found.")
 
+    user_facility_ids = list(
+        active_memberships(user).filter(role__in=["clinician", "facility_staff"]).values_list("facility_id", flat=True)
+    )
+    if not has_care_relationship(patient, user_facility_ids):
+        raise NotFoundError("Patient not found.")
+
     return patient
 
 
@@ -39,6 +45,7 @@ def search_patients(user, query_str=None):
     queryset = Patient.objects.prefetch_related("identifiers").all()
     if not query_str:
         # No search text: the clinician's own patients, i.e. those with a care relationship at their facilities (INV-9).
+        from apps.referrals.models import POST_CONSENT_STATES
         from apps.scheduling.models import Appointment
 
         live = [k for k, _ in Appointment.STATE_CHOICES if k not in INACTIVE_APPOINTMENT_STATES]
@@ -47,7 +54,7 @@ def search_patients(user, query_str=None):
             Q(appointments__facility_id__in=facility_ids, appointments__state__in=live)
             | Q(encounters__facility_id__in=facility_ids)
             | Q(referrals__sender_facility_id__in=facility_ids)
-            | Q(referrals__receiver_facility_id__in=facility_ids)
+            | Q(referrals__receiver_facility_id__in=facility_ids, referrals__state__in=POST_CONSENT_STATES)
         ).distinct()
     if query_str:
         queryset = queryset.filter(

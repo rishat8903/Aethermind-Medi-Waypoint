@@ -82,6 +82,7 @@ urlpatterns = [
     path("api/v1/directory/", include("apps.directory.urls")),
     path("api/v1/scheduling/", include("apps.scheduling.urls")),
     path("api/v1/referrals/", include("apps.referrals.urls")),
+    path("api/v1/reputation/", include("apps.reputation.urls")),
     path("api/v1/consents/", include("apps.consent.urls")),
     path("api/v1/notifications/", include("apps.notifications.urls")),
     path("api/v1/records/", include("apps.records.urls")),

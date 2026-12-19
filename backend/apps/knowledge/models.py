@@ -64,3 +64,32 @@ class KnowledgeChunk(models.Model):
             HnswIndex(name="kb_chunk_embedding_hnsw", fields=["embedding"], m=16, ef_construction=64, opclasses=["vector_cosine_ops"]),
             GinIndex(name="kb_chunk_search_gin", fields=["search_vector"]),
         ]
+
+
+class KnowledgeArticle(models.Model):
+    """Hospital-scoped FAQ article (directions, visiting hours, policies). Never stores doctor fees or medicines."""
+    CATEGORY_CHOICES = [
+        ("directions", "Directions & Location"),
+        ("hours", "Visiting Hours"),
+        ("tests", "Test Preparation"),
+        ("billing", "Payment & Billing"),
+        ("policy", "Hospital Policy"),
+        ("general", "General"),
+    ]
+
+    public_id = models.UUIDField(default=uuid.uuid4, unique=True, db_index=True, editable=False)
+    facility = models.ForeignKey("organizations.Facility", on_delete=models.CASCADE, related_name="knowledge_articles")
+    title = models.CharField(max_length=200)
+    answer = models.TextField()
+    category = models.CharField(max_length=30, choices=CATEGORY_CHOICES, default="general", db_index=True)
+    language = models.CharField(max_length=5, default="bn")
+    enabled = models.BooleanField(default=True, db_index=True)
+    content_hash = models.CharField(max_length=64, blank=True, default="")
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["-updated_at"]
+
+    def __str__(self):
+        return f"KnowledgeArticle({self.facility_id}: {self.title})"

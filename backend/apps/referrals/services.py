@@ -235,7 +235,8 @@ def create_referral_draft(user, validated_data, request_id="", idempotency_key=N
             registration_number=f"CHW-{user.id}",
         )
 
-    content_hash = compute_content_hash(summary)
+    record_refs = list(validated_data.get("record_refs") or [])
+    content_hash = compute_content_hash(summary, record_refs)
     provisional_code = normalize_provisional_code(validated_data.get("provisional_code")) or None
 
     # Deterministic reconciliation with any existing partial intake for (receiver_facility, provisional_code)
@@ -273,6 +274,7 @@ def create_referral_draft(user, validated_data, request_id="", idempotency_key=N
                 reason=reason,
                 state="DRAFT",
                 summary=summary,
+                record_refs=record_refs,
                 content_hash=content_hash,
                 summary_origin=summary_origin,
                 provisional_code=provisional_code,
@@ -352,7 +354,7 @@ def update_referral_draft(user, referral_public_id, validated_data, request_id="
             referral.urgency = validated_data["urgency"]
         if "summary" in validated_data:
             referral.summary = validated_data["summary"]
-            referral.content_hash = compute_content_hash(referral.summary)
+            referral.content_hash = compute_content_hash(referral.summary, referral.record_refs)
 
             # Record draft version
             next_version = referral.draft_versions.count() + 1

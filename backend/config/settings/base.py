@@ -20,11 +20,15 @@ env = environ.Env(
     FHIR_SYNC_MODE=(str, "live"),
 )
 
-# Read single root .env (or backend/.env fallback) if present
-for candidate_env in (BASE_DIR.parent / ".env", BASE_DIR / ".env"):
+# Read root .env.local / .env (or backend/ fallbacks) if present; OS env vars always take precedence.
+for candidate_env in (
+    BASE_DIR.parent / ".env.local",
+    BASE_DIR.parent / ".env",
+    BASE_DIR / ".env.local",
+    BASE_DIR / ".env",
+):
     if candidate_env.exists():
         environ.Env.read_env(str(candidate_env))
-        break
 
 SECRET_KEY = env("SECRET_KEY")
 DEBUG = env("DEBUG")
@@ -98,6 +102,7 @@ LOCAL_APPS = [
     "apps.ai",
     "apps.emergency_dept",
     "apps.knowledge",
+    "apps.reputation",
 ]
 
 INSTALLED_APPS = DJANGO_APPS + THIRD_PARTY_APPS + LOCAL_APPS

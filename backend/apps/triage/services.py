@@ -76,12 +76,12 @@ def _clinician_has_appointment_relationship(user, session: TriageSession) -> boo
     ).exists():
         return True
 
-    from apps.referrals.models import Referral
+    from apps.referrals.models import POST_CONSENT_STATES, Referral
     from django.db.models import Q
     if Referral.objects.filter(
         triage_session_id=session.public_id,
     ).filter(
-        Q(sender_facility_id__in=facility_ids) | Q(receiver_facility_id__in=facility_ids)
+        Q(sender_facility_id__in=facility_ids) | Q(receiver_facility_id__in=facility_ids, state__in=POST_CONSENT_STATES)
     ).exists():
         return True
 

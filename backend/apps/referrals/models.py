@@ -9,6 +9,17 @@ from apps.common.models import TimeStamped
 # Crockford Base32 alphabet (no I, L, O, U to avoid confusion)
 CROCKFORD_ALPHABET = "0123456789ABCDEFGHJKMNPQRSTVWXYZ"
 
+POST_CONSENT_STATES = (
+    "READY_FOR_SENDER_APPROVAL",
+    "APPROVED_BY_SENDER",
+    "SENT",
+    "ESCALATED",
+    "ACKNOWLEDGED_BY_RECEIVER",
+    "IN_PROGRESS",
+    "OUTCOME_RECORDED",
+    "OUTCOME_RETURNED",
+)
+
 def generate_reference_code(length=8) -> str:
     return "".join(random.choices(CROCKFORD_ALPHABET, k=length))
 
@@ -85,6 +96,7 @@ class Referral(TimeStamped):
     pending_action = models.CharField(max_length=50, null=True, blank=True)
     pending_since = models.DateTimeField(null=True, blank=True)
     summary = models.JSONField(default=dict, blank=True)
+    record_refs = models.JSONField(default=list, blank=True)
     content_hash = models.CharField(max_length=64, blank=True)
     summary_origin = models.CharField(max_length=30, default="manual")
     consent = models.ForeignKey(

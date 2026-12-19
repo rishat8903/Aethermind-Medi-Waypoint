@@ -114,7 +114,9 @@ def test_referral_carries_triage_session_id(test_setup):
     assert r.status_code == 200
     assert r.json()["triage_session_id"] == str(test_setup["triage"].public_id)
 
-    # Specialist at receiving facility can read triage summary via referral care relationship
+    # Specialist at receiving facility can read triage summary once referral is post-consent
+    referral.state = "SENT"
+    referral.save(update_fields=["state"])
     session, is_clinician = get_triage_session_for_read(test_setup["doctor2_user"], test_setup["triage"].public_id)
     assert is_clinician is True
     assert session.public_id == test_setup["triage"].public_id

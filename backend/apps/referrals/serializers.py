@@ -55,6 +55,7 @@ class ReferralSerializer(serializers.ModelSerializer):
             "receiver_facility_name",
             "receiver_practitioner_id",
             "summary",
+            "record_refs",
             "report_history",
             "content_hash",
             "summary_origin",
@@ -115,9 +116,42 @@ class ReferralCreateSerializer(serializers.Serializer):
     urgency = serializers.ChoiceField(choices=Referral.URGENCY_CHOICES, default="routine")
     reason = serializers.CharField()
     summary = serializers.DictField(required=False, default=dict)
+    record_refs = serializers.ListField(child=serializers.CharField(max_length=80), required=False, default=list)
     provisional_code = serializers.CharField(max_length=50, required=False, allow_blank=True, allow_null=True)
     triage_session_id = serializers.UUIDField(required=False, allow_null=True)
     idempotency_key = serializers.UUIDField(required=False, allow_null=True)
+
+    def validate(self, attrs):
+        refs = attrs.get("record_refs") or []
+        if not refs:
+            return attrs
+        import uuid as _uuid
+        from apps.documents.models import Document
+        from apps.identity.models import Patient
+        from apps.records.models import ClinicalObservation, Encounter
+
+        patient = Patient.objects.filter(public_id=attrs["patient_id"]).first()
+        if not patient:
+            return attrs
+        model_map = {
+            "observation": ClinicalObservation,
+            "encounter": Encounter,
+            "document": Document,
+        }
+        for ref in refs:
+            if ":" not in ref:
+                raise serializers.ValidationError({"record_refs": f"Invalid record ref format: {ref}"})
+            kind, raw_id = ref.split(":", 1)
+            model_cls = model_map.get(kind)
+            if not model_cls:
+                raise serializers.ValidationError({"record_refs": f"Unsupported record ref kind: {kind}"})
+            try:
+                ref_uuid = _uuid.UUID(raw_id)
+            except ValueError:
+                raise serializers.ValidationError({"record_refs": f"Invalid record ref id: {ref}"})
+            if not model_cls.objects.filter(public_id=ref_uuid, patient=patient).exists():
+                raise serializers.ValidationError({"record_refs": f"Record ref does not belong to patient: {ref}"})
+        return attrs
 
 
 class PartialReferralIntakeSerializer(serializers.Serializer):

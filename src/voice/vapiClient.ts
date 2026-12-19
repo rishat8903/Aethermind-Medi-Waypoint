@@ -90,12 +90,14 @@ export class VapiVoiceClient implements VoiceClient {
         this.emit("level", 0);
         this.emit("state", "ended");
       });
-      vapi.on("error", (() => {
+      vapi.on("error", ((err: unknown) => {
+        console.error("[VapiVoiceClient] call error:", err);
         this.emit("error", { code: "call_error", message: "The call was interrupted." });
         this.emit("state", "connection_lost");
       }) as never);
       await vapi.start(assistantId, { metadata: { session_ref: creds.sessionRef } });
-    } catch {
+    } catch (err) {
+      console.error("[VapiVoiceClient] call start failed:", err);
       this.emit("error", { code: "call_start_failed", message: "Could not start the call." });
       this.emit("state", "connection_lost");
     }
