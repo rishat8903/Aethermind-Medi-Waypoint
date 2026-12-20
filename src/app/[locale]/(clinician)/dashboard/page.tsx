@@ -8,6 +8,8 @@ import { hasRole } from "../../../../auth/access";
 import { useMe } from "../../../../auth/me";
 import { buildEntries, countsByTab, entriesForTab, toQueueItem, visibleTabs, type QueueTab } from "../../../../features/clinical/queue";
 import { PatientPane, QueueDetail } from "../../../../components/clinical/QueueDetail";
+import { GuideTourButton } from "../../../../components/GuideTour/GuideTourButton";
+import { DOCTOR_DASHBOARD_TOUR } from "../../../../components/GuideTour/tours";
 import { QueueList } from "../../../../components/QueueList/QueueList";
 import { Button } from "../../../../components/ui/button";
 import { EmptyState, ErrorState, Skeleton } from "../../../../components/ui/states";
@@ -58,21 +60,26 @@ export default function DashboardPage() {
 
   return (
     <div className="flex flex-col gap-4">
-      <PageHeader title={L("title")} />
+      <PageHeader
+        title={L("title")}
+        actions={<GuideTourButton steps={DOCTOR_DASHBOARD_TOUR} />}
+      />
       {loading ? (
         <Skeleton label={L("loading")} />
       ) : failed ? (
         <ErrorState message={L("error")} locale={locale} onRetry={() => { appts.refetch(); incoming.refetch(); outgoing.refetch(); }} />
       ) : (
         <Tabs value={tab} onValueChange={(v) => { setTab(v as QueueTab); setMobileDetail(false); }} className="grid gap-5 lg:grid-cols-[360px_1fr] xl:grid-cols-[360px_1fr_320px]">
-          <div className={mobileDetail ? "hidden lg:block" : "rounded-[20px] border border-line/80 bg-surface p-4"}>
-            <TabsList className="flex-wrap">
-              {tabs.map((k) => (
-                <TabsTrigger key={k} value={k}>
-                  {L(k)} <span className="ms-1 tabular-nums">{formatDisplayNumber(counts[k], locale)}</span>
-                </TabsTrigger>
-              ))}
-            </TabsList>
+          <div data-tour="clinician-queue-list" className={mobileDetail ? "hidden lg:block" : "rounded-[20px] border border-line/80 bg-surface p-4"}>
+            <div data-tour="clinician-queue-tabs">
+              <TabsList className="flex-wrap">
+                {tabs.map((k) => (
+                  <TabsTrigger key={k} value={k}>
+                    {L(k)} <span className="ms-1 tabular-nums">{formatDisplayNumber(counts[k], locale)}</span>
+                  </TabsTrigger>
+                ))}
+              </TabsList>
+            </div>
             {tabs.map((k) => (
               <TabsContent key={k} value={k} className="mt-3">
                 {tab === k && (items.length === 0 ? (
@@ -84,7 +91,7 @@ export default function DashboardPage() {
             ))}
           </div>
 
-          <div className={mobileDetail ? "" : "hidden lg:block"}>
+          <div data-tour="clinician-queue-detail" className={mobileDetail ? "" : "hidden lg:block"}>
             {mobileDetail && <Button variant="quiet" size="sm" className="mb-3 lg:hidden" onClick={() => setMobileDetail(false)}>{t(locale, "common.back")}</Button>}
             {current ? (
               <QueueDetail key={current.key} entry={current} patient={patients.get(current.patientId)} locale={locale} onActed={afterAction} />
@@ -96,7 +103,11 @@ export default function DashboardPage() {
           </div>
 
           <aside className="hidden xl:block">
-            {current && <PatientPane patient={patients.get(current.patientId)} patientId={current.patientId} locale={locale} />}
+            {current && (
+              <div data-tour="clinician-patient-pane">
+                <PatientPane patient={patients.get(current.patientId)} patientId={current.patientId} locale={locale} />
+              </div>
+            )}
           </aside>
         </Tabs>
       )}

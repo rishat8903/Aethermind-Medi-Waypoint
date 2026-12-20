@@ -32,11 +32,14 @@ export function Tile({
   tone,
   href,
   children,
-}: VariantProps<typeof tile> & { className?: string; href?: string; children: React.ReactNode }) {
+  ...props
+}: VariantProps<typeof tile> &
+  React.HTMLAttributes<HTMLElement> & { className?: string; href?: string; children: React.ReactNode }) {
   const Tag = href ? "a" : "div";
   return (
     <Tag
       href={href}
+      {...props}
       className={cn(
         tile({ tone }),
         href && "hover:-translate-y-0.5 hover:border-indigo/30 hover:bg-sunken/70",
