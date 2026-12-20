@@ -5,7 +5,8 @@ import { Keyboard, Mic, MicOff, PhoneOff } from "lucide-react";
 import type { Locale } from "../../i18n/config";
 import "../../i18n/call";
 import { t } from "../../i18n/format";
-import type { TriageCaptionEvent, VoiceSessionState } from "../../voice/types";
+import type { TriageCaptionEvent, TriageInterimCaption, VoiceSessionState } from "../../voice/types";
+import { Alert } from "../ui/states";
 import { CallBlob } from "./CallBlob";
 import { CallCaptions } from "./CallCaptions";
 import { InterviewProgress } from "./InterviewProgress";
@@ -15,6 +16,8 @@ export interface CallScreenProps {
   phase: VoiceSessionState;
   language: Locale;
   turns: TriageCaptionEvent[];
+  interimCaption?: TriageInterimCaption | null;
+  errorMessage?: string | null;
   level: number;
   seconds: number;
   onMute: (muted: boolean) => void;
@@ -41,7 +44,7 @@ function clock(total: number) {
   return `${String(Math.floor(total / 60)).padStart(2, "0")}:${String(total % 60).padStart(2, "0")}`;
 }
 
-export function CallScreen({ phase, language, turns, level, seconds, onMute, onEnd, onSwitchToText, onFinish, answered, target, max }: CallScreenProps) {
+export function CallScreen({ phase, language, turns, interimCaption, errorMessage, level, seconds, onMute, onEnd, onSwitchToText, onFinish, answered, target, max }: CallScreenProps) {
   const [muted, setMuted] = useState(false);
   const T = (k: string) => t(language, `call.${k}`);
   const inCall = phase !== "ringing" && phase !== "connected" && phase !== "connection_lost";
@@ -119,7 +122,13 @@ export function CallScreen({ phase, language, turns, level, seconds, onMute, onE
           </span>
         </div>
 
-        <CallCaptions turns={turns} language={language} phase={phase} />
+        {errorMessage && (
+          <div className="border-b border-line/70 px-5 py-3">
+            <Alert tone="attention" title={errorMessage} />
+          </div>
+        )}
+
+        <CallCaptions turns={turns} language={language} phase={phase} interimCaption={interimCaption} />
 
         <div className="border-t border-line/70 bg-paper/70 px-5 py-3">
           <p className="m-0 text-caption text-ink-muted">

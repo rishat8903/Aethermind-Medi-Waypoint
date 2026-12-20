@@ -20,6 +20,8 @@ export interface ProviderCredentials {
   expiresAt?: string;
   /** Vapi assistant to call (D-22). */
   assistantId?: string;
+  /** Backend-supplied PII-free assistant overrides (firstMessage, transcriber, metadata). */
+  assistantOverrides?: Record<string, unknown>;
 }
 
 export type VoiceSessionState =
@@ -39,12 +41,20 @@ export type VoiceSessionState =
   | "emergency";
 
 export interface TriageCaptionEvent {
+  /** Stable client-side turn id used to merge chunks and attach translations reliably. */
+  id?: string;
   role: "patient" | "assistant";
   text: string;
   lang: Locale;
   at: string;
   /** Machine translation of `text` into the other language (D-22). Absent when unavailable. */
   translation?: { text: string; lang: Locale; machine: true };
+}
+
+export interface TriageInterimCaption {
+  role: "patient" | "assistant";
+  text: string;
+  lang: Locale;
 }
 
 export interface TriageDraftSummary {
@@ -63,6 +73,7 @@ export interface TriageDraftSummary {
 export type VoiceClientEventMap = {
   state: VoiceSessionState;
   caption: TriageCaptionEvent;
+  interim: TriageInterimCaption | null;
   level: number;
   error: { code: string; message: string };
 };

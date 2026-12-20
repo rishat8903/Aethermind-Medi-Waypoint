@@ -13,10 +13,13 @@ export function TriageSummaryForClinician({ summary, locale }: { summary: Triage
   const edits = (summary.patient_edits as Record<string, unknown>) ?? {};
   const a = sf.report?.health_assessment;
   const fields: Array<{ label: string; value: unknown; wasEdited: boolean }> = [
-    { label: t(locale, "triage.chiefComplaint"), value: sf.chief_complaint, wasEdited: Boolean(edits.chief_complaint) },
-    { label: t(locale, "triage.duration"), value: sf.duration, wasEdited: Boolean(edits.duration) },
-    { label: t(locale, "triage.severity"), value: sf.severity, wasEdited: Boolean(edits.severity) },
-    { label: t(locale, "triage.additionalNotes"), value: sf.additional_notes, wasEdited: Boolean(edits.additional_notes) },
+    { label: t(locale, "triage.chiefComplaint"), value: edits.chief_complaint ?? sf.chief_complaint, wasEdited: Boolean(edits.chief_complaint) },
+    { label: t(locale, "triage.duration"), value: edits.duration ?? sf.duration, wasEdited: Boolean(edits.duration) },
+    { label: t(locale, "triage.severity"), value: edits.severity ?? sf.severity, wasEdited: Boolean(edits.severity) },
+    { label: t(locale, "triage.additionalNotes"), value: edits.additional_notes ?? sf.additional_notes, wasEdited: Boolean(edits.additional_notes) },
+    ...(edits.suggested_specialty
+      ? [{ label: t(locale, "triage.suggestedSpecialty"), value: edits.suggested_specialty, wasEdited: true }]
+      : []),
   ];
   return (
     <div className="flex flex-col gap-2">

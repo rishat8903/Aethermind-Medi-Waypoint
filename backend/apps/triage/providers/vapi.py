@@ -51,6 +51,35 @@ def build_vapi_assistant_config(
     }
 
 
+VOICE_FIRST_MESSAGES = {
+    "en": (
+        "Hello, welcome to Medi-Waypoint. I am your automated health guide, not a doctor. "
+        "What symptoms are you experiencing today?"
+    ),
+    "bn": (
+        "আসসালামু আলাইকুম, মেডি-ওয়েপয়েন্টে স্বাগতম। আমি আপনার স্বাস্থ্য নির্দেশিকা, ডাক্তার নই। "
+        "আপনার কী সমস্যা হচ্ছে? একটু বিস্তারিত বলুন।"
+    ),
+}
+
+
+def build_voice_call_overrides(session_ref: str, language: str) -> dict:
+    """Build PII-free Vapi assistantOverrides so each call uses the selected language's STT and opening."""
+    lang = "en" if language == "en" else "bn"
+    return {
+        "metadata": {"session_ref": str(session_ref)},
+        "firstMessage": VOICE_FIRST_MESSAGES[lang],
+        "transcriber": {
+            "provider": "11labs",
+            "model": "scribe_v2_realtime",
+            "language": lang,
+        },
+        "variableValues": {
+            "language": "English" if lang == "en" else "Bangla",
+        },
+    }
+
+
 def _control_key(session_ref: str) -> str:
     return f"vapi:control:{session_ref}"
 
@@ -68,7 +97,11 @@ class VapiVoiceProvider:
             provider=self.provider_name,
             token=settings.VAPI_PUBLIC_KEY,
             expires_at=(timezone.now() + timedelta(minutes=5)).isoformat(),
-            metadata={"assistant_id": settings.VAPI_ASSISTANT_ID, "language": language},
+            metadata={
+                "assistant_id": settings.VAPI_ASSISTANT_ID,
+                "language": language,
+                "assistant_overrides": build_voice_call_overrides(session_ref, language),
+            },
         )
 
     def verify_webhook(self, request: Any) -> ProviderEvent:

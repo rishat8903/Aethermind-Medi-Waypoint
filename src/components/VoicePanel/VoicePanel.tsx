@@ -329,10 +329,10 @@ export function VoicePanel({
 
                 <div
                   className={cn(
-                    "flex max-w-[85%] flex-col gap-1 rounded-[20px] px-4 py-3",
+                    "flex min-w-0 max-w-[85%] flex-col gap-1 rounded-[20px] px-4 py-3",
                     isAssistant
                       ? isLatestAssistant
-                        ? "border border-indigo/25 bg-surface text-ink"
+                        ? "border border-indigo/25 bg-surface text-ink shadow-xs"
                         : "bg-surface/90 text-ink ring-1 ring-line/60"
                       : "bg-indigo-wash text-ink",
                   )}
@@ -341,9 +341,10 @@ export function VoicePanel({
                     {isAssistant ? T("careGuide") : T("you")}
                   </span>
                   <p
+                    lang={turn.lang}
                     className={cn(
-                      "m-0 leading-relaxed",
-                      isLatestAssistant ? "text-heading font-semibold text-ink" : "text-body text-ink",
+                      "m-0 whitespace-pre-wrap break-words text-body leading-relaxed text-ink",
+                      isLatestAssistant && "font-medium",
                     )}
                   >
                     {turn.text}

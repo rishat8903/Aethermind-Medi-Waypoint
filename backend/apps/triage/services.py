@@ -183,12 +183,19 @@ def create_triage_session(user, language="bn", mode="text", disclosure_version="
         )
         run_triage_action(session, "connect", request_id=request_id)  # CREATED -> ACTIVE
 
-        # The first message is always Bangla (agent prompt §2).
-        greeting = (
-            "আসসালামু আলাইকুম। আমি আপনার স্বাস্থ্যসংক্রান্ত সমস্যাগুলো বুঝতে এবং সঠিক চিকিৎসাসেবা খুঁজে পেতে সাহায্য করব। "
-            "আপনার কী সমস্যা হচ্ছে? কী কারণে আজ আমাদের সাথে যোগাযোগ করেছেন? "
-            f"এতে প্রায় ৩ মিনিট সময় লাগবে, আনুমানিক {_bn_digits(TARGET_ANSWERS)}টি প্রশ্ন।"
-        )
+        # Initial greeting matches the session language chosen by the patient.
+        if language == "en":
+            greeting = (
+                "Hello. I am your automated health guide, not a doctor. I will help understand your symptoms "
+                "and guide you to suitable medical care. What health concern brings you here today? "
+                f"This takes about 3 minutes, roughly {TARGET_ANSWERS} questions."
+            )
+        else:
+            greeting = (
+                "আসসালামু আলাইকুম। আমি আপনার স্বাস্থ্যসংক্রান্ত সমস্যাগুলো বুঝতে এবং সঠিক চিকিৎসাসেবা খুঁজে পেতে সাহায্য করব। "
+                "আপনার কী সমস্যা হচ্ছে? কী কারণে আজ আমাদের সাথে যোগাযোগ করেছেন? "
+                f"এতে প্রায় ৩ মিনিট সময় লাগবে, আনুমানিক {_bn_digits(TARGET_ANSWERS)}টি প্রশ্ন।"
+            )
         safe_greeting, policy = validate_assistant_output(greeting, language=language, intended_policy="question")
         Turn.objects.create(
             session=session,
@@ -242,12 +249,8 @@ CLOSING = {
 }
 
 
-def _build_clinical_dialogue_and_summary(session: TriageSession, latest_text: str):
-    """
-    Multi-turn grounded clinical intake progression and TriageSummary draft builder.
-    Normalizes Bangla/English input, maps to canonical directory Specialty.code,
-    and passes every assistant reply through the INV-7 output validator.
-    """
+def _update_summary_draft(session: TriageSession, latest_text: str):
+    """Build or refresh the heuristic TriageSummary draft from all patient turns recorded so far."""
     patient_turns = list(
         session.turns.filter(role="patient").order_by("at").values_list("text", flat=True)
     )
@@ -259,21 +262,22 @@ def _build_clinical_dialogue_and_summary(session: TriageSession, latest_text: st
 
     if turn_count >= 2:
         duration_val = patient_turns[1]
-    elif any(k in norm_all for k in ["day", "days", "week", "weeks", "দিন", "সপ্তাহ"]):
+    elif any(k in norm_all for k in ["day", "days", "week", "weeks", "hour", "hours", "today", "yesterday", "দিন", "সপ্তাহ", "ঘণ্টা", "আজ", "গতকাল"]):
         duration_val = normalize_text(latest_text)
     else:
-        duration_val = "উল্লেখ করা হয়নি / Pending"
+        duration_val = "Pending" if session.language == "en" else "উল্লেখ করা হয়নি / Pending"
 
-    if any(k in norm_all for k in ["তীব্র", "বেশি", "প্রচণ্ড", "severe", "high", "strong"]):
-        severity_val = "তীব্র / Severe"
+    if any(k in norm_all for k in ["তীব্র", "বেশি", "প্রচণ্ড", "severe", "high", "strong", "bad", "intense"]):
+        severity_val = "Severe" if session.language == "en" else "তীব্র / Severe"
     elif any(k in norm_all for k in ["হালকা", "কম", "mild", "light", "slight"]):
-        severity_val = "হালকা / Mild"
+        severity_val = "Mild" if session.language == "en" else "হালকা / Mild"
     else:
-        severity_val = "মাঝারি / Moderate"
+        severity_val = "Moderate" if session.language == "en" else "মাঝারি / Moderate"
 
     summary, _ = TriageSummary.objects.get_or_create(session=session)
     summary.patient_words = combined_words
-    summary.structured_fields = {
+    existing_fields = dict(summary.structured_fields or {})
+    existing_fields.update({
         "chief_complaint": patient_turns[0] if patient_turns else latest_text,
         "duration": duration_val,
         "severity": severity_val,
@@ -282,14 +286,25 @@ def _build_clinical_dialogue_and_summary(session: TriageSession, latest_text: st
         "suggested_specialty_code": specialty["code"],
         "suggested_specialty_en": specialty["en"],
         "suggested_specialty_bn": specialty["bn"],
-        "guidance_sources": PLACEHOLDER_GUIDANCE_SOURCES,
-    }
+        "guidance_sources": existing_fields.get("guidance_sources") or PLACEHOLDER_GUIDANCE_SOURCES,
+    })
+    summary.structured_fields = existing_fields
     summary.guidance_given = (
         f"Recommended outpatient consultation in {specialty['en']}. Carry previous reports if available."
         if session.language == "en"
         else f"পরামর্শ: {specialty['bn']} বিভাগে বহির্বিভাগীয় ডাক্তারের পরামর্শ নিন। পূর্ববর্তী রিপোর্ট থাকলে সাথে রাখুন।"
     )
     summary.save()
+    return turn_count, specialty
+
+
+def _build_clinical_dialogue_and_summary(session: TriageSession, latest_text: str):
+    """
+    Multi-turn grounded clinical intake progression and TriageSummary draft builder.
+    Normalizes Bangla/English input, maps to canonical directory Specialty.code,
+    and passes every assistant reply through the INV-7 output validator.
+    """
+    turn_count, specialty = _update_summary_draft(session, latest_text)
 
     if turn_count >= MAX_ANSWERS:
         return CLOSING[session.language == "en" and "en" or "bn"], "closing"  # hard stop: no model call
@@ -396,6 +411,97 @@ def process_patient_turn(session: TriageSession, text: str, user=None, request_i
             passage_ids=getattr(session, "_passage_ids", []),
         )
         return assistant_turn
+
+
+def sync_voice_turn(
+    session: TriageSession,
+    role: str,
+    text: str,
+    language_detected: str = "",
+    user=None,
+    request_id: str = "",
+):
+    """
+    Persist a finalized voice call turn (patient or assistant) from the live voice client so
+    summaries, consultation reports, and deterministic emergency red-flag checks (INV-8) work
+    even when external provider webhooks cannot reach a local backend.
+
+    Deduplicates against identical or prefix-merged consecutive turns of the same role so
+    client sync and provider webhooks never double-record the same utterance.
+    """
+    cleaned_text = normalize_text(text)
+    if not cleaned_text:
+        raise ValidationError("Turn text cannot be empty.")
+    if role not in ("patient", "assistant"):
+        raise ValidationError("Role must be 'patient' or 'assistant'.")
+
+    lang = language_detected if language_detected in ("bn", "en") else session.language
+
+    with transaction.atomic():
+        locked = TriageSession.objects.select_for_update().get(pk=session.pk)
+        session.state, session.version = locked.state, locked.version
+        if session.state not in ("ACTIVE", "PAUSED"):
+            raise TransitionNotAllowedError(f"Session cannot accept turns in state '{session.state}'.")
+        if session.state == "PAUSED":
+            run_triage_action(session, "resume", actor=user, request_id=request_id)
+
+        last_turn = session.turns.order_by("-at", "-id").first()
+        norm_new = normalize_for_matching(cleaned_text)
+
+        if role == "assistant":
+            safe_text, policy = validate_assistant_output(cleaned_text, language=session.language, intended_policy="question")
+            norm_safe = normalize_for_matching(safe_text)
+            if last_turn and last_turn.role == "assistant":
+                norm_last = normalize_for_matching(last_turn.text)
+                if norm_safe == norm_last or norm_last.startswith(norm_safe):
+                    return last_turn
+                if norm_safe.startswith(norm_last) or session.turns.count() == 1:
+                    last_turn.text = safe_text
+                    last_turn.language_detected = lang
+                    last_turn.response_policy = policy
+                    last_turn.save(update_fields=["text", "language_detected", "response_policy"])
+                    return last_turn
+            return Turn.objects.create(
+                session=session,
+                role="assistant",
+                text=safe_text,
+                language_detected=lang,
+                response_policy=policy,
+            )
+
+        # Patient turn: deduplicate or update in-place if the new merged utterance extends the last patient turn
+        patient_turn = None
+        if last_turn and last_turn.role == "patient":
+            norm_last = normalize_for_matching(last_turn.text)
+            if norm_new == norm_last or norm_last.startswith(norm_new):
+                patient_turn = last_turn
+            elif norm_new.startswith(norm_last):
+                last_turn.text = cleaned_text
+                last_turn.language_detected = lang
+                last_turn.save(update_fields=["text", "language_detected"])
+                patient_turn = last_turn
+
+        if patient_turn is None:
+            patient_turn = Turn.objects.create(
+                session=session,
+                role="patient",
+                text=cleaned_text,
+                language_detected=lang,
+                response_policy="question",
+            )
+
+        all_patient_turns = list(
+            session.turns.filter(role="patient").order_by("at").values_list("text", flat=True)
+        )
+        is_emergency, hits, instruction = evaluate_session_red_flags(
+            all_patient_turns,
+            language=session.language,
+        )
+        if is_emergency:
+            return _escalate_emergency(session, instruction, hits, user, request_id)
+
+        _update_summary_draft(session, cleaned_text)
+        return patient_turn
 
 
 def request_report(session: TriageSession) -> None:

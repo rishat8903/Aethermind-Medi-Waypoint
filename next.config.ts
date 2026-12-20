@@ -80,7 +80,7 @@ const nextConfig: NextConfig = {
         headers: [
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "Referrer-Policy", value: "same-origin" },
-          { key: "Permissions-Policy", value: "microphone=(self), camera=(), geolocation=()" },
+          { key: "Permissions-Policy", value: "microphone=*, geolocation=()" },
           { key: "X-Frame-Options", value: "DENY" },
         ],
       },

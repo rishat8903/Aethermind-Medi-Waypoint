@@ -7,6 +7,7 @@ import type { TriageSessionDetail, TriageTurn, TriageTurnReply, VoiceCredentials
 import type { Locale } from "../i18n/config";
 import type {
   TriageCaptionEvent,
+  TriageInterimCaption,
   VoiceClient,
   VoiceProviderConfig,
   VoiceSessionState,
@@ -49,6 +50,7 @@ export function useTriageSessionController(initialLocale: Locale = "bn", resumeS
   const [interview, setInterview] = useState({ target: 7, max: 10 });
   const [sessionVersion, setSessionVersion] = useState<number | undefined>(undefined);
   const [turns, setTurns] = useState<TriageCaptionEvent[]>([]);
+  const [interimCaption, setInterimCaption] = useState<TriageInterimCaption | null>(null);
   const [micLevel, setMicLevel] = useState(0);
   const [callSeconds, setCallSeconds] = useState(0);
   const [emergencyInstruction, setEmergencyInstruction] = useState<string | null>(null);
@@ -65,6 +67,7 @@ export function useTriageSessionController(initialLocale: Locale = "bn", resumeS
   const streamRef = useRef<MediaStream | null>(null);
   const voiceClientRef = useRef<VoiceClient | null>(null);
   const unbindRef = useRef<() => void>(() => undefined);
+  const flushVoiceRef = useRef<() => Promise<void>>(async () => undefined);
   const endingRef = useRef(false);
   const languageRef = useRef<Locale>(initialLocale);
   const sessionIdRef = useRef<string | null>(resumeSessionId ?? null);
@@ -333,14 +336,26 @@ export function useTriageSessionController(initialLocale: Locale = "bn", resumeS
         // Loaded on demand so the call code stays out of the first-load bundle.
         const { createVapiCall } = await import("./callSetup");
         unbindRef.current();
-          const call = createVapiCall({
+        const call = createVapiCall({
           language: languageRef.current,
           bindBase: bindClient,
           getSessionId: () => sessionIdRef.current,
           post: postWithCsrf,
           setTurns,
+          onInterim: (val) => setInterimCaption(val),
+          onError: (err) => setErrorMessage(err.message),
+          onEmergency: (instruction) => {
+            endingRef.current = true;
+            stopTracks();
+            void voiceClientRef.current?.end();
+            storeActiveSessionId(null);
+            setSessionState("EMERGENCY_PATHWAY");
+            setEmergencyInstruction(instruction);
+            setPhase("emergency");
+          },
         });
         voiceClientRef.current = call.client;
+        flushVoiceRef.current = call.flush;
         unbindRef.current = call.unbind;
         setPhase("ringing");
         streamRef.current = null; // the Vapi client releases the permission-probe stream itself
@@ -352,6 +367,7 @@ export function useTriageSessionController(initialLocale: Locale = "bn", resumeS
           token: creds.token,
           expiresAt: creds.expires_at,
           assistantId: creds.assistant_id,
+          assistantOverrides: creds.assistant_overrides,
         },
         stream,
       );
@@ -371,9 +387,11 @@ export function useTriageSessionController(initialLocale: Locale = "bn", resumeS
 
   const startTextSession = useCallback(async () => {
     setErrorMessage(null);
+    setInterimCaption(null);
     stopTracks();
     if (callActive) {
       endingRef.current = true; // hang up the call only; the triage session continues in text
+      await flushVoiceRef.current().catch(() => undefined);
       void voiceClientRef.current?.end();
     } else {
       voiceClientRef.current?.pause();
@@ -493,7 +511,9 @@ export function useTriageSessionController(initialLocale: Locale = "bn", resumeS
 
   const finish = useCallback(async (): Promise<string | null> => {
     endingRef.current = true;
+    setInterimCaption(null);
     stopTracks();
+    await flushVoiceRef.current().catch(() => undefined);
     await voiceClientRef.current?.end();
     const activeId = sessionIdRef.current;
     if (!activeId) return null;
@@ -560,7 +580,8 @@ export function useTriageSessionController(initialLocale: Locale = "bn", resumeS
     turns,
     patientTurnCount,
     interview,
-    interimText: "",
+    interimCaption,
+    interimText: interimCaption?.text ?? "",
     draftSummary: { turnCount: patientTurnCount },
     bargeIn: () => undefined,
     micLevel,

@@ -81,6 +81,7 @@ export class WebRtcVoiceClient implements VoiceClient {
   } = {
     state: new Set(),
     caption: new Set(),
+    interim: new Set(),
     level: new Set(),
     error: new Set(),
   };

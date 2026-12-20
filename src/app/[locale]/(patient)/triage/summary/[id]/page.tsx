@@ -64,12 +64,13 @@ function SummaryEditor({ session, locale }: { session: TriageSessionDetail; loca
   const [showEmergencyFacilities, setShowEmergencyFacilities] = useState(false);
   const emergencyFacilities = useEmergencyFacilities(showEmergencyFacilities);
 
+  const reportStatus = session.summary?.structured_fields?.report_status;
   useEffect(() => {
     const next = extractInitialFields(session, locale);
     setInitial(next);
     setFields(next);
     if (session.state === "CONFIRMED_BY_PATIENT") setConfirmed(true);
-  }, [session.id, locale]);
+  }, [session.id, locale, reportStatus, session.state]);
 
   const route = triageRoute(session.summary?.structured_fields?.triage_level);
   const reportEmergency = session.summary?.structured_fields?.report?.health_assessment?.emergency_instructions;

@@ -406,6 +406,7 @@ export interface VoiceCredentialsResponse {
   token: string;
   expires_at: string;
   assistant_id?: string;
+  assistant_overrides?: Record<string, unknown>;
   status?: "placeholder" | "ready" | string;
 }
 

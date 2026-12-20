@@ -7,7 +7,7 @@ RED_FLAGS = [
     {
         "id": "RF-CHEST-01",
         "symptom": "chest_pain",
-        "keywords_en": ["chest pain", "pressure in chest", "heart attack", "crushing pain"],
+        "keywords_en": ["chest pain", "pressure in chest", "heart attack", "crushing pain", "buke betha", "buke tibro betha", "buke chap"],
         "keywords_bn": ["বুকে ব্যথা", "বুকে চাপ", "বুকে তীব্র ব্যথা", "হার্ট অ্যাটাক"],
         "instruction_en": "Your symptoms indicate possible cardiac emergency. Please call 999 or visit the nearest emergency room immediately.",
         "instruction_bn": "আপনার লক্ষণগুলি জরুরী হৃদরোগের সম্ভাবনা নির্দেশ করে। অবিলম্বে ৯৯৯ নম্বরে কল করুন অথবা নিকটস্থ হাসপাতালের জরুরী বিভাগে যান।",
@@ -15,7 +15,7 @@ RED_FLAGS = [
     {
         "id": "RF-BREATH-01",
         "symptom": "severe_dyspnea",
-        "keywords_en": ["severe shortness of breath", "cannot breathe", "gasping for air", "struggling to breathe"],
+        "keywords_en": ["severe shortness of breath", "cannot breathe", "gasping for air", "struggling to breathe", "shash koshto", "shash nite parchi na"],
         "keywords_bn": ["তীব্র শ্বাসকষ্ট", "শ্বাস নিতে পারছি না", "শ্বাস বন্ধ হয়ে আসছে"],
         "instruction_en": "Severe breathing difficulty is a medical emergency. Go to the nearest emergency facility immediately.",
         "instruction_bn": "তীব্র শ্বাসকষ্ট একটি জরুরী অবস্থা। অবিলম্বে নিকটস্থ জরুরী বিভাগে যান।",
@@ -31,7 +31,7 @@ RED_FLAGS = [
     {
         "id": "RF-BLEED-01",
         "symptom": "severe_bleeding",
-        "keywords_en": ["coughing up blood", "vomiting blood", "uncontrolled bleeding"],
+        "keywords_en": ["coughing up blood", "vomiting blood", "uncontrolled bleeding", "rokto bomi"],
         "keywords_bn": ["রক্তবমি", "কাশির সাথে রক্ত", "প্রচুর রক্তপাত"],
         "instruction_en": "Severe hemorrhage or vomiting blood requires immediate hospital intervention. Go to emergency now.",
         "instruction_bn": "রক্তবমি বা অতিরিক্ত রক্তপাতের জন্য অবিলম্বে নিকটস্থ জরুরী বিভাগে চিকিৎসা নিন।",

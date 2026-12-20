@@ -41,11 +41,13 @@ function DoctorRow({
   facilities,
   locale,
   triageSessionId,
+  specialtyFilter,
 }: {
   doctor: DirectoryPractitioner;
   facilities: Map<string, DirectoryFacilityEntry>;
   locale: "bn" | "en";
   triageSessionId?: string;
+  specialtyFilter?: string;
 }) {
   const L = (k: string) => t(locale, `doctors.${k}`);
   const { me } = useMe();
@@ -141,7 +143,16 @@ function DoctorRow({
               {message && <Alert tone="attention" title={message} />}
               {me === null ? (
                 <Link
-                  href={`/${locale}/login?next=${encodeURIComponent(`/${locale}/doctors${triageSessionId ? `?triage_session_id=${triageSessionId}` : ""}`)}`}
+                  href={`/${locale}/login?next=${encodeURIComponent(
+                    `/${locale}/doctors${
+                      specialtyFilter || triageSessionId
+                        ? `?${new URLSearchParams({
+                            ...(specialtyFilter ? { specialty: specialtyFilter } : {}),
+                            ...(triageSessionId ? { triage_session_id: triageSessionId } : {}),
+                          }).toString()}`
+                        : ""
+                    }`,
+                  )}`}
                   className={buttonVariants({ size: "lg", className: "w-full sm:w-fit" })}
                 >
                   {t(locale, "shell.signIn")}
@@ -215,7 +226,7 @@ export default function DoctorDiscoveryPage() {
       ) : (
         <>
           <ul className="m-0 flex flex-col gap-3 p-0">
-            {doctors.map((d) => <DoctorRow key={d.id} doctor={d} facilities={facilityMap} locale={locale} triageSessionId={triageSessionId} />)}
+            {doctors.map((d) => <DoctorRow key={d.id} doctor={d} facilities={facilityMap} locale={locale} triageSessionId={triageSessionId} specialtyFilter={specialty || undefined} />)}
           </ul>
           {list.hasNextPage && (
             <Button variant="secondary" loading={list.isFetchingNextPage} onClick={() => list.fetchNextPage()}>{L("more")}</Button>

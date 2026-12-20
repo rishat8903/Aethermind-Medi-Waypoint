@@ -155,6 +155,8 @@ export function TriageView({ params, resumeSessionId }: TriageViewProps) {
             phase={ctrl.phase}
             language={ctrl.language}
             turns={ctrl.turns}
+            interimCaption={ctrl.interimCaption}
+            errorMessage={ctrl.errorMessage}
             level={ctrl.micLevel}
             seconds={ctrl.callSeconds}
             onMute={ctrl.setMuted}

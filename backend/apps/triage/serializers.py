@@ -85,5 +85,11 @@ class TurnCreateSerializer(serializers.Serializer):
     text = serializers.CharField()
 
 
+class VoiceTurnSyncSerializer(serializers.Serializer):
+    role = serializers.ChoiceField(choices=["patient", "assistant"])
+    text = serializers.CharField(max_length=2000)
+    language_detected = serializers.ChoiceField(choices=["bn", "en"], required=False, allow_blank=True, default="")
+
+
 class SummaryConfirmSerializer(serializers.Serializer):
     edits = serializers.DictField(required=False, default=dict)

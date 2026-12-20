@@ -10,6 +10,7 @@ from .serializers import (
     TriageSessionSerializer,
     TriageSessionCreateSerializer,
     TurnCreateSerializer,
+    VoiceTurnSyncSerializer,
     TurnSerializer,
     SummaryConfirmSerializer,
 )
@@ -20,6 +21,7 @@ from .services import (
     get_triage_session_for_read,
     list_patient_triage_sessions,
     process_patient_turn,
+    sync_voice_turn,
     run_triage_action,
 )
 
@@ -99,6 +101,27 @@ class TriageTurnCreateView(views.APIView):
         )
         session.refresh_from_db()
         return Response({**TurnSerializer(reply_turn).data, "session_state": session.state})
+
+
+class TriageVoiceTurnSyncView(views.APIView):
+    """Persist finalized voice call captions into the session and run deterministic red-flag checks (INV-8)."""
+    permission_classes = [permissions.AllowAny]
+
+    def post(self, request, public_id):
+        session = get_triage_session_for_patient_mutation(request.user, public_id)
+        serializer = VoiceTurnSyncSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+
+        turn = sync_voice_turn(
+            session=session,
+            role=serializer.validated_data["role"],
+            text=serializer.validated_data["text"],
+            language_detected=serializer.validated_data.get("language_detected", ""),
+            user=request.user,
+            request_id=getattr(request, "request_id", ""),
+        )
+        session.refresh_from_db()
+        return Response({**TurnSerializer(turn).data, "session_state": session.state})
 
 
 class TriagePauseView(views.APIView):

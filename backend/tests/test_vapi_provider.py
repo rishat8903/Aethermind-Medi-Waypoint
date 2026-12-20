@@ -45,9 +45,19 @@ def test_factory_follows_setting(vapi):
 
 
 def test_credentials_are_pii_free(vapi):
-    c = VapiVoiceProvider().create_session("ref-1", "bn").to_dict()
-    assert c["token"] == "pk_test" and c["assistant_id"] == "asst_1" and c["session_ref"] == "ref-1"
-    assert "private" not in str(c).lower()
+    c_bn = VapiVoiceProvider().create_session("ref-1", "bn").to_dict()
+    assert c_bn["token"] == "pk_test" and c_bn["assistant_id"] == "asst_1" and c_bn["session_ref"] == "ref-1"
+    assert "private" not in str(c_bn).lower()
+    ov_bn = c_bn["assistant_overrides"]
+    assert ov_bn["transcriber"] == {"provider": "11labs", "model": "scribe_v2_realtime", "language": "bn"}
+    assert ov_bn["firstMessage"].startswith("আসসালামু আলাইকুম")
+    assert ov_bn["variableValues"]["language"] == "Bangla"
+
+    c_en = VapiVoiceProvider().create_session("ref-2", "en").to_dict()
+    ov_en = c_en["assistant_overrides"]
+    assert ov_en["transcriber"] == {"provider": "11labs", "model": "scribe_v2_realtime", "language": "en"}
+    assert ov_en["firstMessage"].startswith("Hello")
+    assert ov_en["variableValues"]["language"] == "English"
 
 
 @pytest.mark.django_db
@@ -128,3 +138,57 @@ def test_translate_endpoint_is_owner_only_and_degrades_to_null():
     assert r.status_code in (200, 404)
     bad = c.post(f"/api/v1/triage/sessions/{session.public_id}/translate", {"text": "", "source": "xx"}, format="json")
     assert bad.status_code in (400, 404)
+
+
+@pytest.mark.django_db
+def test_voice_turn_sync_persists_merges_and_enables_summary_confirmation():
+    session = create_triage_session(user=None, language="bn", mode="voice", disclosure_version="v1.0")
+    c = APIClient()
+
+    # Extended patient chunk updates in-place instead of creating duplicate turns
+    r1 = c.post(
+        f"/api/v1/triage/sessions/{session.public_id}/voice-turns",
+        {"role": "patient", "text": "আমার পেট ব্যথা", "language_detected": "bn"},
+        format="json",
+    )
+    assert r1.status_code == 200 and r1.data["session_state"] == "ACTIVE"
+
+    r2 = c.post(
+        f"/api/v1/triage/sessions/{session.public_id}/voice-turns",
+        {"role": "patient", "text": "আমার পেট ব্যথা করছে গতকাল থেকে", "language_detected": "bn"},
+        format="json",
+    )
+    assert r2.status_code == 200
+    assert session.turns.filter(role="patient").count() == 1
+    assert session.turns.filter(role="patient").first().text == "আমার পেট ব্যথা করছে গতকাল থেকে"
+
+    # Assistant turn is recorded cleanly
+    r3 = c.post(
+        f"/api/v1/triage/sessions/{session.public_id}/voice-turns",
+        {"role": "assistant", "text": "ব্যথাটা কতটা তীব্র?", "language_detected": "bn"},
+        format="json",
+    )
+    assert r3.status_code == 200
+
+    # Summary can now be finished and confirmed (no empty-summary 400!)
+    assert c.post(f"/api/v1/triage/sessions/{session.public_id}/finish", {}, format="json").status_code == 200
+    confirm = c.post(f"/api/v1/triage/sessions/{session.public_id}/summary/confirm", {"edits": {}}, format="json")
+    assert confirm.status_code == 200
+    assert confirm.data["state"] == "CONFIRMED_BY_PATIENT"
+    assert "পেট ব্যথা" in confirm.data["summary"]["patient_words"]
+
+
+@pytest.mark.django_db
+def test_voice_turn_sync_triggers_emergency_red_flag_including_banglish():
+    session = create_triage_session(user=None, language="bn", mode="voice", disclosure_version="v1.0")
+    c = APIClient()
+    r = c.post(
+        f"/api/v1/triage/sessions/{session.public_id}/voice-turns",
+        {"role": "patient", "text": "amar buke tibro betha ar shash koshto hochhe", "language_detected": "en"},
+        format="json",
+    )
+    assert r.status_code == 200
+    assert r.data["response_policy"] == "emergency"
+    assert r.data["session_state"] == "EMERGENCY_PATHWAY"
+    session.refresh_from_db()
+    assert session.state == "EMERGENCY_PATHWAY"

@@ -81,10 +81,14 @@ export default function PatientChartPage() {
     const latestTriage = chart.data?.triage_sessions?.[0];
     if (!latestTriage?.summary) return;
     const sf = latestTriage.summary.structured_fields || {};
+    const edits = (latestTriage.summary.patient_edits as Record<string, string | undefined>) || {};
+    const complaint = edits.chief_complaint ?? sf.chief_complaint;
+    const duration = edits.duration ?? sf.duration;
+    const severity = edits.severity ?? sf.severity;
     const parts = [
-      sf.chief_complaint,
-      sf.duration ? `(${sf.duration})` : null,
-      sf.severity ? `- Severity: ${sf.severity}` : null,
+      complaint,
+      duration ? `(${duration})` : null,
+      severity ? `- Severity: ${severity}` : null,
     ].filter(Boolean);
     if (parts.length > 0) {
       setVisitReason(parts.join(" "));
@@ -135,7 +139,14 @@ export default function PatientChartPage() {
               context={[p.birth_date ?? (p.estimated_age ? `${L("age")} ${p.estimated_age}` : null), p.sex].filter(Boolean).join(", ")}
               actions={
                 <>
-                  {clinician && <Link href={`/${locale}/referrals/new?patient=${id}`} className={buttonVariants()}>{L("refer")}</Link>}
+                  {clinician && (
+                    <Link
+                      href={`/${locale}/referrals/new?patient=${id}${chart.data?.triage_sessions?.[0]?.id ? `&triage_session_id=${chart.data.triage_sessions[0].id}` : ""}`}
+                      className={buttonVariants()}
+                    >
+                      {L("refer")}
+                    </Link>
+                  )}
                   <Button variant="secondary" onClick={() => { setShowVisit((v) => !v); if (!visitReason) importFromTriage(); }}>{L("recordVisit")}</Button>
                   <Button variant="secondary" onClick={() => setShowOrderModal(true)}>
                     <FlaskConical aria-hidden className="size-4 me-1.5" />

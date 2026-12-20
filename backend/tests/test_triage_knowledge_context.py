@@ -25,9 +25,11 @@ def test_search_returns_only_approved_passages_with_document_and_page():
 
 
 @pytest.mark.django_db
-def test_greeting_is_always_the_bangla_one():
-    s = create_triage_session(user=None, language="en", disclosure_version="v1.0")
-    assert s.turns.first().text.startswith("আসসালামু আলাইকুম")
+def test_greeting_matches_session_language():
+    s_bn = create_triage_session(user=None, language="bn", disclosure_version="v1.0")
+    assert s_bn.turns.first().text.startswith("আসসালামু আলাইকুম")
+    s_en = create_triage_session(user=None, language="en", disclosure_version="v1.0")
+    assert s_en.turns.first().text.startswith("Hello.")
 
 
 @pytest.mark.django_db
