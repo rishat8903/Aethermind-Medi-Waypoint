@@ -61,11 +61,17 @@ function SidebarContent({ me, locale, area, onNavigate }: { me: UserMe; locale: 
         <p className="m-0 text-dense font-semibold">{facilityName(me, locale)}</p>
       </div>
       <nav aria-label={t(locale, "shell.mainNav")} className="flex flex-1 flex-col gap-1">
-        {main.map(link)}
+        <div data-tour="clinician-sidebar-nav" className="flex flex-col gap-1">
+          {main.map(link)}
+        </div>
         {apart.length > 0 && <hr className="my-2.5 border-0 border-t border-surface/15" />}
-        {apart.map(link)}
+        {apart.length > 0 && (
+          <div data-tour="clinician-emergency" className="flex flex-col gap-1">
+            {apart.map(link)}
+          </div>
+        )}
       </nav>
-      <div className="flex flex-col gap-2.5 border-t border-surface/15 pt-3.5">
+      <div data-tour="clinician-sidebar-footer" className="flex flex-col gap-2.5 border-t border-surface/15 pt-3.5">
         <LanguageSwitch locale={locale} variant="on-brand" size="sm" fullWidth onChange={() => onNavigate?.()} />
         {area === "clinical" && me.roles.includes("clinician") && (
           <Link
@@ -156,22 +162,29 @@ export function WorkspaceShell({ me, area, children }: { me: UserMe; area: Works
             </SheetContent>
           </Dialog>
           <p className="m-0 min-w-0 flex-1 truncate text-dense font-semibold">{facilityName(me, locale)}</p>
-          <LanguageSwitch locale={locale} size="sm" />
           {hasEmergency && (
-            <Link href={`/${locale}/emergency`} aria-label={t(locale, "nav.emergency")} className="flex size-11 items-center justify-center rounded-control border border-signal text-signal">
+            <Link
+              data-tour="clinician-emergency"
+              href={`/${locale}/emergency`}
+              aria-label={t(locale, "nav.emergency")}
+              className="flex size-11 items-center justify-center rounded-control border border-signal text-signal"
+            >
               <Siren aria-hidden className="size-5" />
             </Link>
           )}
-          <AccountMenu
-            me={me}
-            locale={locale}
-            area={area}
-            extraItems={
-              area === "clinical" && me.roles.includes("clinician")
-                ? [{ href: "/doctor-profile", label: t(locale, "nav.profile") }]
-                : []
-            }
-          />
+          <div data-tour="clinician-sidebar-footer" className="flex items-center gap-2">
+            <LanguageSwitch locale={locale} size="sm" />
+            <AccountMenu
+              me={me}
+              locale={locale}
+              area={area}
+              extraItems={
+                area === "clinical" && me.roles.includes("clinician")
+                  ? [{ href: "/doctor-profile", label: t(locale, "nav.profile") }]
+                  : []
+              }
+            />
+          </div>
         </header>
         <main id="main" className="min-w-0 flex-1 p-4 lg:p-6">
           {children}

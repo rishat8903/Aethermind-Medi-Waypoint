@@ -52,7 +52,7 @@ export function PatientShell({ children }: { children: React.ReactNode }) {
             <Link href={exitHref} className="no-underline transition-opacity hover:opacity-80" aria-label="Medi Waypoint">
               <Wordmark />
             </Link>
-            <div className="flex items-center gap-2">
+            <div data-tour="patient-header-controls" className="flex items-center gap-2">
               <LanguageSwitch locale={locale} size="sm" />
               {!me && (
                 <Link href={`/${locale}/login`} className={buttonVariants({ variant: "quiet", size: "sm" })}>
@@ -102,7 +102,7 @@ export function PatientShell({ children }: { children: React.ReactNode }) {
               ))}
             </nav>
           )}
-          <div className="flex items-center gap-2">
+          <div data-tour="patient-header-controls" className="flex items-center gap-2">
             <LanguageSwitch locale={locale} size="sm" />
             {me ? (
               <>
