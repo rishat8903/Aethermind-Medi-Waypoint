@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { Compass } from "lucide-react";
 import { Button } from "../ui/button";
 import { GuideTourOverlay } from "./GuideTourOverlay";
@@ -16,6 +17,24 @@ export function GuideTourButton({
   className?: string;
 }) {
   const [open, setOpen] = useState(false);
+  let tourParam: string | null = null;
+  try {
+    tourParam = useSearchParams()?.get("tour") ?? null;
+  } catch {
+    tourParam = null;
+  }
+
+  useEffect(() => {
+    if (tourParam === "1") {
+      setOpen(true);
+    }
+  }, [tourParam]);
+
+  useEffect(() => {
+    const onStart = () => setOpen(true);
+    window.addEventListener("mw:start-guide-tour", onStart);
+    return () => window.removeEventListener("mw:start-guide-tour", onStart);
+  }, []);
 
   return (
     <>

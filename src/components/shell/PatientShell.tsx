@@ -13,6 +13,7 @@ import { useMe } from "../../auth/me";
 import { cn } from "../../lib/cn";
 import { buttonVariants } from "../ui/button";
 import { LanguageSwitch } from "../LanguageSwitch/LanguageSwitch";
+import { MusaidAiWidget } from "../AiAssistant/MusaidAiWidget";
 import dynamic from "next/dynamic";
 import { CircleUser } from "lucide-react";
 import { NavGlyph } from "./icons";
@@ -149,6 +150,8 @@ export function PatientShell({ children }: { children: React.ReactNode }) {
       <main id="main" className={cn("mx-auto w-full max-w-[1040px] flex-1 px-4 pt-5 pb-8 sm:px-6", items.length > 0 && "pb-24 lg:pb-10")}>
         {children}
       </main>
+
+      {isSignedInPatient && <MusaidAiWidget roleArea="patient" locale={locale} />}
 
       {items.length > 0 && (
         <nav aria-label={t(locale, "shell.mainNav")} className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-line bg-surface/95 px-2 pt-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))] backdrop-blur-sm lg:hidden">

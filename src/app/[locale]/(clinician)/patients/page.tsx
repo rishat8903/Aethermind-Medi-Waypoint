@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { usePageLocale } from "../../../usePageLocale";
 import { t } from "../../../../i18n/format";
 import { usePatientSearch } from "../../../../api/queries/hooks";
@@ -14,8 +15,20 @@ import { formatPatientSex, patientDisplayName } from "../../../../components/cli
 export default function PatientsPage() {
   const locale = usePageLocale(undefined, "en");
   const L = (k: string) => t(locale, `patients.${k}`);
-  const [q, setQ] = useState("");
-  const [debounced, setDebounced] = useState("");
+  let initialQ = "";
+  try {
+    initialQ = useSearchParams()?.get("q") ?? "";
+  } catch {
+    initialQ = "";
+  }
+  const [q, setQ] = useState(initialQ);
+  const [debounced, setDebounced] = useState(initialQ.trim());
+  useEffect(() => {
+    if (initialQ) {
+      setQ(initialQ);
+      setDebounced(initialQ.trim());
+    }
+  }, [initialQ]);
   useEffect(() => {
     const id = setTimeout(() => setDebounced(q.trim()), 300);
     return () => clearTimeout(id);

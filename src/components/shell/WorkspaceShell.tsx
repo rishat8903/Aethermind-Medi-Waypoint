@@ -14,6 +14,7 @@ import { useAuth } from "../../auth/me";
 import type { UserMe } from "../../auth/types";
 import { cn } from "../../lib/cn";
 import { LanguageSwitch } from "../LanguageSwitch/LanguageSwitch";
+import { MusaidAiWidget } from "../AiAssistant/MusaidAiWidget";
 import { Button } from "../ui/button";
 import { Dialog, DialogTrigger, SheetContent } from "../ui/overlays";
 import { AccountMenu, roleLabel } from "./AccountMenu";
@@ -189,6 +190,7 @@ export function WorkspaceShell({ me, area, children }: { me: UserMe; area: Works
         <main id="main" className="min-w-0 flex-1 p-4 lg:p-6">
           {children}
         </main>
+        {area === "clinical" && <MusaidAiWidget roleArea="clinical" locale={locale} />}
         <IdleTimeout
           locale={locale}
           onStay={() => refreshMe()}

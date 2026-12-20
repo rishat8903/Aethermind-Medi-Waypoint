@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
-import { useParams, useRouter } from "next/navigation";
+import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { usePageLocale } from "../../../../usePageLocale";
 import { ApiError, createIntentIdempotencyKey } from "../../../../../api/client";
 import { formatDhakaDateTime, formatDisplayNumber, t } from "../../../../../i18n/format";
@@ -50,16 +50,47 @@ export default function PatientChartPage() {
   const latestEncounter = chart.data?.encounters[0];
   const createOrder = useCreateClinicalOrder(latestEncounter?.id || id);
 
+  let tabParam: string | null = null;
+  let actionParam: string | null = null;
+  let testParam: string | null = null;
+  try {
+    const sp = useSearchParams();
+    tabParam = sp?.get("tab") ?? null;
+    actionParam = sp?.get("action") ?? null;
+    testParam = sp?.get("test") ?? null;
+  } catch {
+    tabParam = null;
+  }
+  const validTabs = ["summary", "visits", "triage", "results", "reports", "referrals"] as const;
+  const [activeTab, setActiveTab] = useState<string>(
+    tabParam && (validTabs as readonly string[]).includes(tabParam) ? tabParam : "summary",
+  );
   const [confirm, setConfirm] = useState<{ candidateId: string; status: "same_person" | "different" } | null>(null);
   const [visitReason, setVisitReason] = useState("");
-  const [showVisit, setShowVisit] = useState(false);
+  const [showVisit, setShowVisit] = useState(actionParam === "record-visit");
   const [uploadError, setUploadError] = useState<string | null>(null);
-  const [showSummaryPrint, setShowSummaryPrint] = useState(false);
-  const [showOrderModal, setShowOrderModal] = useState(false);
-  const [orderTestName, setOrderTestName] = useState("");
+  const [showSummaryPrint, setShowSummaryPrint] = useState(actionParam === "print-summary");
+  const [showOrderModal, setShowOrderModal] = useState(actionParam === "order-test");
+  const [orderTestName, setOrderTestName] = useState(testParam ?? "");
   const [orderPriority, setOrderPriority] = useState<"ROUTINE" | "URGENT" | "STAT">("ROUTINE");
   const [orderNotes, setOrderNotes] = useState("");
   const [advisoryAlert, setAdvisoryAlert] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (tabParam && (validTabs as readonly string[]).includes(tabParam)) {
+      setActiveTab(tabParam);
+    }
+  }, [tabParam]);
+
+  useEffect(() => {
+    if (actionParam === "record-visit") setShowVisit(true);
+    else if (actionParam === "order-test") {
+      if (testParam) setOrderTestName(testParam);
+      setShowOrderModal(true);
+    } else if (actionParam === "print-summary") {
+      setShowSummaryPrint(true);
+    }
+  }, [actionParam, testParam]);
 
   async function onFile(file: File | undefined) {
     if (!file) return;
@@ -194,7 +225,7 @@ export default function PatientChartPage() {
                 <Button type="submit" loading={createVisit.isPending} className="w-fit">{L("saveVisit")}</Button>
               </form>
             )}
-            <Tabs defaultValue="summary">
+            <Tabs value={activeTab} onValueChange={setActiveTab}>
               <TabsList>
                 {(["summary", "visits", "triage", "results", "reports", "referrals"] as const).map((k) => <TabsTrigger key={k} value={k}>{L(`tab${k[0].toUpperCase()}${k.slice(1)}`)}</TabsTrigger>)}
               </TabsList>

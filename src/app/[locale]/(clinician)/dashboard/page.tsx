@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { usePageLocale } from "../../../usePageLocale";
 import { formatDisplayNumber, t } from "../../../../i18n/format";
 import { useAppointments, usePatientNames, useReferrals } from "../../../../api/queries/hooks";
@@ -21,7 +22,24 @@ export default function DashboardPage() {
   const { me } = useMe();
   const clinician = hasRole(me, "clinician");
   const tabs = visibleTabs(me);
-  const [tab, setTab] = useState<QueueTab>("needs");
+  let tabParam: string | null = null;
+  try {
+    tabParam = useSearchParams()?.get("tab") ?? null;
+  } catch {
+    tabParam = null;
+  }
+  const initialTab: QueueTab =
+    tabParam && (["needs", "incoming", "verify", "outgoing"] as const).includes(tabParam as QueueTab)
+      ? (tabParam as QueueTab)
+      : "needs";
+  const [tab, setTab] = useState<QueueTab>(initialTab);
+
+  useEffect(() => {
+    if (tabParam && (["needs", "incoming", "verify", "outgoing"] as const).includes(tabParam as QueueTab)) {
+      setTab(tabParam as QueueTab);
+      setMobileDetail(false);
+    }
+  }, [tabParam]);
   const [selected, setSelected] = useState<string | null>(null);
   const [mobileDetail, setMobileDetail] = useState(false);
 

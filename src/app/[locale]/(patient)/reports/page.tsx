@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { Info, Upload } from "lucide-react";
 import { createIntentIdempotencyKey } from "../../../../api/client";
 import {
@@ -167,7 +168,20 @@ export default function PatientReportsPage() {
   const chart = useChart(patientId, Boolean(patientId));
   const upload = useUploadDocument();
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const uploadPanelRef = useRef<HTMLDivElement>(null);
   const summaryRef = useRef<HTMLDivElement>(null);
+  let actionParam: string | null = null;
+  try {
+    actionParam = useSearchParams()?.get("action") ?? null;
+  } catch {
+    actionParam = null;
+  }
+
+  useEffect(() => {
+    if (actionParam === "upload") {
+      uploadPanelRef.current?.scrollIntoView?.({ behavior: "smooth", block: "center" });
+    }
+  }, [actionParam]);
 
   const [lastUploadedId, setLastUploadedId] = useState<string | null>(null);
   const [uploadSuccess, setUploadSuccess] = useState<string | null>(null);
@@ -208,7 +222,8 @@ export default function PatientReportsPage() {
       />
 
       {patientId && (
-        <Panel className="flex flex-col gap-3">
+        <div ref={uploadPanelRef}>
+        <Panel className={cn("flex flex-col gap-3", actionParam === "upload" && "ring-2 ring-indigo")}>
           <div className="flex flex-col gap-1">
             <h2 className="m-0 text-subheading font-semibold text-ink">
               {t(locale, "patientReports.uploadTitle")}
@@ -242,6 +257,7 @@ export default function PatientReportsPage() {
           {uploadSuccess && <Alert tone="positive" title={uploadSuccess} />}
           {uploadError && <Alert tone="attention" title={uploadError} />}
         </Panel>
+        </div>
       )}
 
       <div ref={summaryRef}>
