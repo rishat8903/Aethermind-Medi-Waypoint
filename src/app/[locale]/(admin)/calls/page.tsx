@@ -68,7 +68,7 @@ export default function AdminCallsPage() {
             onClick={() => setStatusFilter(f.key)}
             className={`min-h-11 rounded-full px-4 text-sm font-medium border ${
               statusFilter === f.key
-                ? "border-indigo bg-indigo text-white"
+                ? "border-indigo bg-indigo text-surface"
                 : "border-line bg-surface text-ink"
             }`}
           >
@@ -84,7 +84,7 @@ export default function AdminCallsPage() {
           <Link
             key={r.id}
             href={`/${locale}/calls/${r.id}`}
-            className="flex min-h-16 flex-col justify-between gap-2 p-4 hover:bg-sunken/40 sm:flex-row sm:items-center"
+            className="flex min-h-16 flex-col justify-between gap-2 p-4 text-ink no-underline hover:bg-sunken/40 sm:flex-row sm:items-center"
           >
             <div>
               <p className="text-sm font-semibold">

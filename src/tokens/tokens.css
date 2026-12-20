@@ -168,6 +168,13 @@ html, body {
 }
 
 button, input, select, textarea { font: inherit; color: inherit; }
+button {
+  background-color: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+button:disabled { cursor: not-allowed; }
 ::selection {
   background-color: var(--color-indigo);
   color: var(--color-surface);

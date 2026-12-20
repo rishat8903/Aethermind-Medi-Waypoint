@@ -4,7 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { Mic } from "lucide-react";
 import { usePageLocale } from "../../../usePageLocale";
-import { t, formatDhakaDateTime } from "../../../../i18n/format";
+import { t, formatDhakaDateTime, formatDisplayNumber } from "../../../../i18n/format";
 import { useAppointments, useChart, useConsents, useTriageSessions } from "../../../../api/queries/hooks";
 import { useMe } from "../../../../auth/me";
 import { pickNextStep } from "../../../../features/patient/nextStep";
@@ -32,12 +32,19 @@ export default function PatientHomePage() {
   const showStart = !!next && next.kind === "none";
 
   const start = (
-    <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-      <Link href={`${base}/triage?mode=voice`} className={buttonVariants({ variant: showStart ? "on-brand" : "primary", size: "lg", className: "w-full sm:w-auto" })}>
-        <Mic aria-hidden className="size-5" />
+    <div className={showStart ? "flex flex-col gap-3 sm:flex-row sm:items-center" : "flex flex-col items-start gap-3"}>
+      <Link
+        href={`${base}/triage?mode=voice`}
+        className={buttonVariants({
+          variant: showStart ? "on-brand" : "primary",
+          size: "lg",
+          className: showStart ? "w-full whitespace-nowrap sm:w-auto" : "w-full whitespace-nowrap",
+        })}
+      >
+        <Mic aria-hidden className="size-5 shrink-0" />
         {t(locale, "patient.startTalking")}
       </Link>
-      <Link href={`${base}/triage?mode=text`} className={showStart ? "text-body text-brand-foreground underline underline-offset-2" : "text-body text-indigo underline underline-offset-2"}>
+      <Link href={`${base}/triage?mode=text`} className={showStart ? "text-body text-brand-foreground underline underline-offset-2" : "px-1 text-body text-indigo underline underline-offset-2"}>
         {t(locale, "patient.typeInstead")}
       </Link>
     </div>
@@ -112,25 +119,28 @@ export default function PatientHomePage() {
           <section aria-label={L("nextStep")} className="flex flex-col gap-5">{main}</section>
         </Tile>
         {!showStart && (
-          <Tile className="flex flex-col justify-between gap-4 border-0 bg-sunken p-7 lg:col-span-4">
-            <h2 className="m-0 text-heading font-semibold">{L("describe")}</h2>
+          <Tile className="flex flex-col justify-between gap-5 border-0 bg-sunken p-7 lg:col-span-4">
+            <div className="flex flex-col gap-2">
+              <h2 className="m-0 text-heading font-semibold">{L("describe")}</h2>
+              <p className="m-0 text-dense leading-relaxed text-ink-muted">{t(locale, "triage.pageContext")}</p>
+            </div>
             {start}
           </Tile>
         )}
         <Tile href={`${base}/appointments`} className="border-0 bg-sunken p-7 lg:col-span-4">
           <h2 className="m-0 text-subheading font-semibold">{t(locale, "nav.appointments")}</h2>
-          <p className="m-0 mt-2 text-dense leading-relaxed text-ink-muted">{inProgress > 0 ? fill(L("appointmentsInProgress"), { n: inProgress }) : L("appointmentsEmpty")}</p>
+          <p className="m-0 mt-2 text-dense leading-relaxed text-ink-muted">{inProgress > 0 ? fill(L("appointmentsInProgress"), { n: formatDisplayNumber(inProgress, locale) }) : L("appointmentsEmpty")}</p>
         </Tile>
         <Tile href={`${base}/reports`} className="border-0 bg-sunken p-7 lg:col-span-4">
           <h2 className="m-0 text-subheading font-semibold">{t(locale, "nav.reports")}</h2>
           <p className="m-0 mt-2 text-dense leading-relaxed text-ink-muted">
-            {reportCount > 0 ? fill(L("reportsCount"), { n: reportCount }) : L("reportsEmpty")}
+            {reportCount > 0 ? fill(L("reportsCount"), { n: formatDisplayNumber(reportCount, locale) }) : L("reportsEmpty")}
           </p>
         </Tile>
         <Tile href={`${base}/consents`} className="border-0 bg-sunken p-7 lg:col-span-4">
           <h2 className="m-0 text-subheading font-semibold">{t(locale, "nav.consents")}</h2>
           <p className="m-0 mt-2 text-dense leading-relaxed text-ink-muted">
-            {waiting > 0 ? fill(L("consentsWaiting"), { n: waiting }) : active > 0 ? fill(L("consentsActive"), { n: active }) : L("consentsEmpty")}
+            {waiting > 0 ? fill(L("consentsWaiting"), { n: formatDisplayNumber(waiting, locale) }) : active > 0 ? fill(L("consentsActive"), { n: formatDisplayNumber(active, locale) }) : L("consentsEmpty")}
           </p>
         </Tile>
       </div>

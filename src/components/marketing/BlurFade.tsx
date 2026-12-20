@@ -23,19 +23,19 @@ export function BlurFade({
 }: BlurFadeProps) {
   const ref = useRef<HTMLDivElement>(null);
   const hasObserver = typeof globalThis !== "undefined" && typeof globalThis.IntersectionObserver !== "undefined";
-  const inViewResult = useInView(ref, { once: true, margin: "0px 0px -50px 0px" });
+  const inViewResult = useInView(ref, { once: true, amount: 0.02 });
   const shouldAnimate = inView && hasObserver ? inViewResult : true;
   const prefersReduced = useReducedMotion();
 
-  if (prefersReduced) {
+  if (prefersReduced || !inView) {
     return <div className={className}>{children}</div>;
   }
 
   return (
     <motion.div
       ref={ref}
-      initial={{ opacity: 0, y: yOffset }}
-      animate={shouldAnimate ? { opacity: 1, y: 0 } : { opacity: 0, y: yOffset }}
+      initial={false}
+      animate={shouldAnimate ? { opacity: 1, y: 0 } : { opacity: 0.92, y: yOffset }}
       transition={{
         duration,
         delay,

@@ -25,13 +25,19 @@ interface SpecialtyOption {
   name_bn: string;
 }
 
+function formatCapacitySource(source: string, locale: "bn" | "en"): string {
+  const key = `doctors.sources.${source.toLowerCase()}`;
+  const label = t(locale, key);
+  return label === key ? source : label;
+}
+
 function CapacityLine({ facility, locale }: { facility?: DirectoryFacilityEntry; locale: "bn" | "en" }) {
   const c = facility?.latest_capacity;
   if (!c) return null;
 
   return (
     <span className="block text-caption text-ink-muted">
-      {fill(t(locale, "doctors.reported"), { ago: formatTimeAgo(c.reported_at, locale), source: c.source })}
+      {fill(t(locale, "doctors.reported"), { ago: formatTimeAgo(c.reported_at, locale), source: formatCapacitySource(c.source, locale) })}
       {c.is_stale && ` ${t(locale, "doctors.stale")}`}
     </span>
   );

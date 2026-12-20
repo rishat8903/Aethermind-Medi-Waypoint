@@ -91,7 +91,7 @@ export default function AdminDoctorsPage() {
                 type="button"
                 onClick={() => toggleSerials(d)}
                 className={`min-h-11 rounded-xl px-3 text-xs font-medium ${
-                  d.taking_serials ? "bg-indigo text-white" : "border border-line bg-surface text-ink"
+                  d.taking_serials ? "bg-indigo text-surface" : "border border-line bg-surface text-ink"
                 }`}
               >
                 {d.taking_serials ? "Taking serials" : "Paused"}

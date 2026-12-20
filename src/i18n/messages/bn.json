@@ -257,14 +257,18 @@
     "referrals": "রেফারেল",
     "ed": "জরুরী বিভাগ",
     "emergency": "জরুরি রেফারেল",
-    "facility": "সুবিধা",
+    "overview": "সংক্ষিপ্ত চিত্র",
+    "calls": "কল তালিকা",
+    "serials": "সিরিয়াল",
+    "facility": "প্রতিষ্ঠান",
     "schedules": "সময়সূচি",
     "capacity": "ধারণক্ষমতা",
     "staff": "কর্মী",
     "consents": "শেয়ারের অনুমতি",
     "notifications": "নোটিফিকেশন",
     "clinical_reviews": "ক্লিনিক্যাল রিভিউ",
-    "knowledge": "জ্ঞানভাণ্ডার"
+    "knowledge": "জ্ঞানভাণ্ডার",
+    "agent_settings": "এজেন্ট সেটিংস"
   },
   "shell": {
     "signIn": "সাইন ইন",
@@ -296,8 +300,8 @@
   "role": {
     "patient": "রোগী",
     "clinician": "চিকিৎসক",
-    "facility_staff": "সুবিধার কর্মী",
-    "facility_admin": "সুবিধার প্রশাসক",
+    "facility_staff": "প্রতিষ্ঠানের কর্মী",
+    "facility_admin": "প্রতিষ্ঠানের প্রশাসক",
     "platform_admin": "প্ল্যাটফর্ম প্রশাসক"
   },
   "notAuthorised": {
@@ -374,7 +378,13 @@
     "sent": "অনুরোধ পাঠানো হয়েছে",
     "viewRequest": "আপনার অনুরোধ দেখুন",
     "more": "আরও ডাক্তার দেখুন",
-    "reported": "{ago} {source} জানিয়েছে",
+    "reported": "{ago} {source} জানিয়েছে।",
+    "sources": {
+      "seed": "হাসপাতাল রেজিস্ট্রি",
+      "manual": "হাসপাতাল ডেস্ক",
+      "facility_staff": "হাসপাতাল কর্মী",
+      "system": "হাসপাতাল সিস্টেম"
+    },
     "stale": "এই তথ্য পুরোনো হতে পারে।",
     "slots": "খালি সময়",
     "error": "ডাক্তারদের তালিকা লোড করা যায়নি।",
@@ -560,7 +570,14 @@
     "confirm": "নিশ্চিত করুন",
     "cancel": "বাতিল",
     "age": "বয়স",
+    "birth": "জন্ম তারিখ",
     "sex": "লিঙ্গ",
+    "sexValues": {
+      "male": "পুরুষ",
+      "female": "নারী",
+      "other": "অন্যান্য",
+      "unknown": "উল্লেখ নেই"
+    },
     "phone": "ফোন",
     "area": "এলাকা",
     "identifiers": "পরিচয়পত্র",

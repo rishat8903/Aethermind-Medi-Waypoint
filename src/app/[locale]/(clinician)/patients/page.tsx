@@ -9,7 +9,7 @@ import { buttonVariants } from "../../../../components/ui/button";
 import { Field, Input } from "../../../../components/ui/field";
 import { EmptyState, ErrorState, Skeleton } from "../../../../components/ui/states";
 import { ListRow, PageHeader } from "../../../../components/ui/surfaces";
-import { patientDisplayName } from "../../../../components/clinical/QueueDetail";
+import { formatPatientSex, patientDisplayName } from "../../../../components/clinical/QueueDetail";
 
 export default function PatientsPage() {
   const locale = usePageLocale(undefined, "en");
@@ -47,7 +47,7 @@ export default function PatientsPage() {
               key={p.id}
               href={`/${locale}/patients/${p.id}`}
               title={`${patientDisplayName(p, "")}${p.name_bn ? ` (${p.name_bn})` : ""}`}
-              meta={[p.system_id, p.phone, p.sex, p.birth_date].filter(Boolean).join(", ")}
+              meta={[p.system_id, p.phone, formatPatientSex(p.sex, locale), p.birth_date].filter(Boolean).join(", ")}
             />
           ))}
         </ul>

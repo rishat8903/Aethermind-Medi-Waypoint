@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { ApiError } from "../../../../api/client";
 import { useApi } from "../../../../api/queries/provider";
 import { usePageLocale } from "../../../usePageLocale";
+import { formatDisplayNumber } from "../../../../i18n/format";
 
 interface ClinicalReviewCase {
   id: string;
@@ -46,6 +47,20 @@ const PENALTY_OPTIONS = [
   { value: "PENALTY_UNNECESSARY_REFERRAL", labelEn: "Unnecessary referral (-5)", labelBn: "অপ্রয়োজনীয় রেফারেল (-৫)" },
   { value: "PENALTY_REPEATED_MISCONDUCT", labelEn: "Repeated confirmed misconduct (-30)", labelBn: "পুনরাবৃত্ত নিশ্চিত অনিয়ম (-৩০)" },
 ];
+
+const STATUS_LABELS: Record<string, [string, string]> = {
+  PENDING: ["অপেক্ষমাণ", "Pending"],
+  CONFIRMED: ["নিশ্চিত", "Confirmed"],
+  DISMISSED: ["বাতিল", "Dismissed"],
+  "": ["সব", "All"],
+};
+
+const BAND_LABELS: Record<string, [string, string]> = {
+  high: ["উচ্চ", "High"],
+  standard: ["স্বাভাবিক", "Standard"],
+  watch: ["পর্যবেক্ষণে", "Watch"],
+  restricted: ["সীমিত", "Restricted"],
+};
 
 export default function ClinicalReviewsAdminPage() {
   const locale = usePageLocale(undefined, "en");
@@ -188,12 +203,12 @@ export default function ClinicalReviewsAdminPage() {
         <h2 className="m-0 text-subheading font-semibold text-ink">
           {isBn ? "নতুন ক্লিনিক্যাল রিভিউ ফ্ল্যাগ করুন" : "Flag Doctor for Clinical Review"}
         </h2>
-        <form onSubmit={handleFlagCase} className="grid grid-cols-1 gap-3 sm:grid-cols-[1fr_2fr_auto]">
+        <form onSubmit={handleFlagCase} className="grid grid-cols-1 gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)_auto]">
           <select
             aria-label={isBn ? "ডাক্তার নির্বাচন করুন" : "Select doctor"}
             value={flagDoctorId}
             onChange={(e) => setFlagDoctorId(e.target.value)}
-            className="h-11 rounded-control border border-line-strong bg-paper px-3 text-dense text-ink"
+            className="min-h-11 w-full min-w-0 truncate rounded-control border border-line-strong bg-paper px-3 py-2 text-dense text-ink"
           >
             {scores.map((s) => (
               <option key={s.practitioner_id} value={s.practitioner_id}>
@@ -210,12 +225,12 @@ export default function ClinicalReviewsAdminPage() {
                 ? "কারণ লিখুন (যেমন: প্রয়োজনীয় রেফারেল না দেওয়া)"
                 : "Reason (e.g., Ignored clinically necessary specialist referral)"
             }
-            className="h-11 rounded-control border border-line-strong bg-paper px-3 text-dense text-ink"
+            className="min-h-11 w-full min-w-0 rounded-control border border-line-strong bg-paper px-3 py-2 text-dense text-ink"
           />
           <button
             type="submit"
             disabled={flagging || !flagDoctorId || !flagReason.trim()}
-            className="appearance-none border-0 cursor-pointer h-11 rounded-pill bg-indigo px-5 text-dense font-semibold text-primary-foreground hover:opacity-90 disabled:opacity-50"
+            className="appearance-none border-0 cursor-pointer min-h-11 whitespace-nowrap rounded-pill bg-indigo px-5 text-dense font-semibold text-primary-foreground hover:opacity-90 disabled:opacity-50"
           >
             {flagging ? (isBn ? "ফ্ল্যাগ হচ্ছে..." : "Flagging...") : isBn ? "রিভিউ ফ্ল্যাগ করুন" : "Flag Case"}
           </button>
@@ -240,7 +255,7 @@ export default function ClinicalReviewsAdminPage() {
                     : "bg-surface text-ink border-line-strong hover:bg-sunken"
                 }`}
               >
-                {st || (isBn ? "সব" : "All")}
+                {STATUS_LABELS[st] ? (isBn ? STATUS_LABELS[st][0] : STATUS_LABELS[st][1]) : st}
               </button>
             ))}
           </div>
@@ -264,7 +279,7 @@ export default function ClinicalReviewsAdminPage() {
                     <p className="m-0 mt-1 text-dense text-ink">{c.reason}</p>
                   </div>
                   <span className="rounded-pill bg-sunken px-3 py-1 text-caption font-semibold text-ink">
-                    {c.status}
+                    {STATUS_LABELS[c.status] ? (isBn ? STATUS_LABELS[c.status][0] : STATUS_LABELS[c.status][1]) : c.status}
                   </span>
                 </div>
 
@@ -353,10 +368,13 @@ export default function ClinicalReviewsAdminPage() {
                 </div>
                 <div className="flex flex-wrap items-center gap-2 text-caption">
                   <span className="rounded-pill bg-indigo-wash px-3 py-1 font-semibold text-indigo tabular-nums">
-                    {isBn ? `স্কোর: ${doc.score}/150` : `Score: ${doc.score}/150`} ({doc.internal_band})
+                    {isBn
+                      ? `স্কোর: ${formatDisplayNumber(doc.score, locale)}/${formatDisplayNumber(150, locale)}`
+                      : `Score: ${doc.score}/150`}{" "}
+                    ({BAND_LABELS[doc.internal_band] ? (isBn ? BAND_LABELS[doc.internal_band][0] : BAND_LABELS[doc.internal_band][1]) : doc.internal_band})
                   </span>
-                  <span className="rounded-pill bg-sunken px-3 py-1 font-medium text-ink">
-                    ★ {doc.average_rating != null ? doc.average_rating.toFixed(1) : "—"} ({doc.review_count})
+                  <span className="rounded-pill bg-sunken px-3 py-1 font-medium text-ink tabular-nums">
+                    ★ {doc.average_rating != null ? formatDisplayNumber(doc.average_rating.toFixed(1), locale) : "—"} ({formatDisplayNumber(doc.review_count, locale)})
                   </span>
                 </div>
               </div>

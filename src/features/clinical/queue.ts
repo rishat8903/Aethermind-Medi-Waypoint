@@ -78,7 +78,7 @@ export function toQueueItem(e: QueueEntry, patients: Map<string, Pick<Patient, "
     patientNameBn: p?.name_bn || undefined,
     reason: e.referral
       ? e.referral.reason
-      : `${e.appointment!.state === "CONFIRMED" ? t(locale, "status.appointment.CONFIRMED") : t(locale, "queue.appointmentRequest")}, ${formatDhakaDateTime(e.appointment!.slot.start, locale)}`,
+      : `${e.appointment!.state === "CONFIRMED" ? t(locale, "state.appointment.CONFIRMED") : t(locale, "queue.appointmentRequest")}, ${formatDhakaDateTime(e.appointment!.slot.start, locale)}`,
     urgency: e.urgency,
     escalated: e.escalated,
     escalatedAt: e.referral?.escalated_at ?? undefined,

@@ -67,7 +67,7 @@ export function AuthFrame({ children }: { children: React.ReactNode }) {
           <LanguageSwitch locale={locale} />
         </div>
         <main id="main" className="mx-auto flex w-full max-w-[440px] flex-1 flex-col justify-center py-4 sm:py-6">
-          <BlurFade duration={0.25} className="rounded-[24px] bg-surface p-6 sm:p-8 lg:border lg:border-line/70">
+          <BlurFade inView={false} duration={0.25} className="rounded-[24px] bg-surface p-6 sm:p-8 lg:border lg:border-line/70">
             {children}
           </BlurFade>
         </main>

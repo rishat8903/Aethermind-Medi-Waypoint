@@ -94,7 +94,7 @@ export default function AdminCallDetailPage() {
               type="button"
               disabled={busy}
               onClick={() => act("claim")}
-              className="min-h-12 rounded-xl bg-indigo px-4 text-sm font-medium text-white"
+              className="min-h-12 rounded-xl bg-indigo px-4 text-sm font-medium text-surface"
             >
               Claim
             </button>

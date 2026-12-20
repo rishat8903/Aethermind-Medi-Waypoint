@@ -84,7 +84,7 @@ export function PhoneMockup({
       </div>
 
       <motion.div
-        initial={prefersReduced ? false : { opacity: 0, y: 14 }}
+        initial={false}
         animate={
           prefersReduced
             ? { opacity: 1 }

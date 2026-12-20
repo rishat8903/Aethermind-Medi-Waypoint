@@ -61,7 +61,7 @@ export function LanguageSwitch({
       role="group"
       aria-label="Language"
       className={cn(
-        "inline-flex rounded-pill border p-0.5",
+        "inline-flex items-center gap-0.5 rounded-pill border p-1",
         onBrand ? "border-surface/20 bg-surface/10" : "border-line-strong bg-surface",
         fullWidth && "grid w-full grid-cols-2",
         className,

@@ -17,7 +17,7 @@ export function AuthSwitch({ current }: { current: Page }) {
   const locale = usePageLocale(undefined, "bn");
   const others = (Object.keys(TARGETS) as Page[]).filter((p) => p !== current);
   return (
-    <nav aria-label={t(locale, "auth.switch.title")} className="flex flex-col gap-3 border-t border-line pt-6">
+    <nav aria-label={t(locale, "auth.switch.title")} className="mt-6 flex flex-col gap-3 border-t border-line pt-6">
       <p className="m-0 text-dense text-ink-muted">{t(locale, "auth.switch.title")}</p>
       {others.map((p) => (
         <LinkButton key={p} href={`/${locale}${TARGETS[p].href}`} variant="secondary" size="lg" className="w-full">

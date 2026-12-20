@@ -6,12 +6,12 @@ import dynamic from "next/dynamic";
 import { useParams, useRouter } from "next/navigation";
 import { usePageLocale } from "../../../../usePageLocale";
 import { ApiError, createIntentIdempotencyKey } from "../../../../../api/client";
-import { formatDhakaDateTime, t } from "../../../../../i18n/format";
+import { formatDhakaDateTime, formatDisplayNumber, t } from "../../../../../i18n/format";
 import { useChart, useCreateEncounter, useDuplicateCandidates, usePatient, useReferrals, useResolveDuplicate, useUploadDocument, usePatientResults, useCreateClinicalOrder } from "../../../../../api/queries/hooks";
 import { hasRole } from "../../../../../auth/access";
 import { useMe } from "../../../../../auth/me";
 import { referralTone } from "../../../../../features/clinical/referralDisplay";
-import { patientDisplayName } from "../../../../../components/clinical/QueueDetail";
+import { formatPatientSex, patientDisplayName } from "../../../../../components/clinical/QueueDetail";
 import { QueryBoundary } from "../../../../../components/QueryBoundary";
 import { StatusBadge } from "../../../../../components/StatusBadge/StatusBadge";
 import { Button, buttonVariants } from "../../../../../components/ui/button";
@@ -136,7 +136,7 @@ export default function PatientChartPage() {
           <>
             <PageHeader
               title={<>{patientDisplayName(p, "")}{p.name_bn && <span lang="bn" className="ms-2 font-normal text-ink-muted">({p.name_bn})</span>}</>}
-              context={[p.birth_date ?? (p.estimated_age ? `${L("age")} ${p.estimated_age}` : null), p.sex].filter(Boolean).join(", ")}
+              context={[p.birth_date ?? (p.estimated_age ? `${L("age")} ${formatDisplayNumber(p.estimated_age, locale)}` : null), formatPatientSex(p.sex, locale)].filter(Boolean).join(", ")}
               actions={
                 <>
                   {clinician && (

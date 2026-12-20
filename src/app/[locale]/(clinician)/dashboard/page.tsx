@@ -2,7 +2,7 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import { usePageLocale } from "../../../usePageLocale";
-import { t } from "../../../../i18n/format";
+import { formatDisplayNumber, t } from "../../../../i18n/format";
 import { useAppointments, usePatientNames, useReferrals } from "../../../../api/queries/hooks";
 import { hasRole } from "../../../../auth/access";
 import { useMe } from "../../../../auth/me";
@@ -69,7 +69,7 @@ export default function DashboardPage() {
             <TabsList className="flex-wrap">
               {tabs.map((k) => (
                 <TabsTrigger key={k} value={k}>
-                  {L(k)} <span className="ms-1 tabular-nums">{counts[k]}</span>
+                  {L(k)} <span className="ms-1 tabular-nums">{formatDisplayNumber(counts[k], locale)}</span>
                 </TabsTrigger>
               ))}
             </TabsList>

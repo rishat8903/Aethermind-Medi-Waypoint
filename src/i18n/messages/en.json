@@ -257,6 +257,9 @@
     "referrals": "Referrals",
     "ed": "Emergency (ED)",
     "emergency": "Emergency referral",
+    "overview": "Overview",
+    "calls": "Calls",
+    "serials": "Serials",
     "facility": "Facility",
     "schedules": "Schedules",
     "capacity": "Capacity",
@@ -264,7 +267,8 @@
     "consents": "Sharing permissions",
     "notifications": "Notifications",
     "clinical_reviews": "Clinical reviews",
-    "knowledge": "Knowledge base"
+    "knowledge": "Knowledge base",
+    "agent_settings": "Agent settings"
   },
   "shell": {
     "signIn": "Sign in",
@@ -374,7 +378,13 @@
     "sent": "Request sent",
     "viewRequest": "View your request",
     "more": "Show more doctors",
-    "reported": "Reported {ago} by {source}",
+    "reported": "Reported {ago} by {source}.",
+    "sources": {
+      "seed": "facility registry",
+      "manual": "facility desk",
+      "facility_staff": "facility staff",
+      "system": "hospital system"
+    },
     "stale": "This figure may be out of date.",
     "slots": "Open times",
     "error": "We could not load doctors.",
@@ -560,7 +570,14 @@
     "confirm": "Confirm",
     "cancel": "Cancel",
     "age": "Age",
+    "birth": "Date of birth",
     "sex": "Sex",
+    "sexValues": {
+      "male": "Male",
+      "female": "Female",
+      "other": "Other",
+      "unknown": "Not specified"
+    },
     "phone": "Phone",
     "area": "Area",
     "identifiers": "Identifiers",

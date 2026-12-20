@@ -53,11 +53,23 @@ export interface Adapters {
   emailVerification: EmailVerificationAdapter;
 }
 
+function readCsrfCookie(): string {
+  if (typeof document === "undefined") return "";
+  const match = document.cookie.match(/(?:^|;\s*)csrftoken=([^;]+)/);
+  return match ? decodeURIComponent(match[1]) : "";
+}
+
 export const defaultAccessRequestAdapter: AccessRequestAdapter = {
   submit: async (req: AccessRequest) => {
+    const csrf = readCsrfCookie();
     const res = await fetch("/api/v1/access-requests", {
       method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      credentials: "same-origin",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+        ...(csrf ? { "X-CSRFToken": csrf } : {}),
+      },
       body: JSON.stringify(req),
     });
     if (!res.ok) {

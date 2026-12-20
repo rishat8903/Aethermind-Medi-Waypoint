@@ -126,7 +126,7 @@ export default function AdminAgentSettingsPage() {
 
         <div className="flex items-center justify-between pt-2">
           <span className="text-sm text-ink-muted">{status}</span>
-          <button type="submit" className="min-h-12 rounded-xl bg-indigo px-6 text-sm font-medium text-white">
+          <button type="submit" className="min-h-12 rounded-xl bg-indigo px-6 text-sm font-medium text-surface">
             Save settings
           </button>
         </div>

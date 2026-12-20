@@ -74,6 +74,13 @@ export function useTriageSessionController(initialLocale: Locale = "bn", resumeS
   const versionRef = useRef<number | undefined>(undefined);
   const hiddenTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
+  useEffect(() => {
+    if (!sessionIdRef.current && languageRef.current !== initialLocale) {
+      languageRef.current = initialLocale;
+      setLanguageState(initialLocale);
+    }
+  }, [initialLocale]);
+
   const stopTracks = useCallback(() => {
     if (streamRef.current) {
       for (const track of streamRef.current.getTracks()) track.stop();

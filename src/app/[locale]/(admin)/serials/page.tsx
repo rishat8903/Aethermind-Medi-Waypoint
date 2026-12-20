@@ -90,7 +90,7 @@ export default function AdminSerialsPage() {
               <button
                 type="button"
                 onClick={() => act(r.id, "seen")}
-                className="min-h-11 rounded-xl bg-indigo px-3 text-xs font-medium text-white"
+                className="min-h-11 rounded-xl bg-indigo px-3 text-xs font-medium text-surface"
               >
                 Seen
               </button>

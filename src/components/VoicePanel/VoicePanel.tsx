@@ -128,7 +128,6 @@ export function VoicePanel({
               <p className="m-0 mt-1 text-dense leading-relaxed text-ink-muted">{T("beforeStartSubtitle")}</p>
             </div>
           </div>
-          <LanguageSwitch locale={language} onChange={onLanguageChange} skipNavigation />
         </div>
 
         <ul className="m-0 grid list-none gap-3 p-0 sm:grid-cols-3">

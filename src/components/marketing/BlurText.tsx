@@ -23,10 +23,10 @@ export function BlurText({ text, className, delay = 0.08 }: BlurTextProps) {
       {words.map((word, index) => (
         <motion.span
           key={`${word}-${index}`}
-          initial={{ opacity: 0, y: 6 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{
-            duration: 0.28,
+            duration: 0.24,
             delay: index * delay,
             ease: [0.25, 0.1, 0.25, 1],
           }}

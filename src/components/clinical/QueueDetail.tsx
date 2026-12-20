@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import type { Locale } from "../../i18n/config";
-import { formatDhakaDateTime, t } from "../../i18n/format";
+import { formatDhakaDateTime, formatDisplayNumber, t } from "../../i18n/format";
 import { useChart, useTriageSession } from "../../api/queries/hooks";
 import { TriageSummaryForClinician } from "./TriageSummaryForClinician";
 import type { Patient } from "../../api/queries/types";
@@ -97,6 +97,13 @@ export function QueueDetail({ entry, patient, locale, onActed }: { entry: QueueE
   );
 }
 
+export function formatPatientSex(sex: string | undefined, locale: Locale): string {
+  if (!sex) return "";
+  const key = `patients.sexValues.${sex.toLowerCase()}`;
+  const label = t(locale, key);
+  return label === key ? sex : label;
+}
+
 export function PatientPane({ patient, patientId, locale }: { patient?: Patient; patientId: string; locale: Locale }) {
   const chart = useChart(patientId);
   const visits = (chart.data?.encounters ?? []).slice(0, 3);
@@ -106,8 +113,11 @@ export function PatientPane({ patient, patientId, locale }: { patient?: Patient;
         {patient && (
           <DescriptionList
             items={[
-              { label: t(locale, "welcome.sex"), value: patient.sex },
-              { label: t(locale, "welcome.birth"), value: patient.birth_date ?? (patient.estimated_age ? String(patient.estimated_age) : "") },
+              { label: t(locale, "patients.sex"), value: formatPatientSex(patient.sex, locale) },
+              {
+                label: patient.birth_date ? t(locale, "patients.birth") : t(locale, "patients.age"),
+                value: patient.birth_date ?? (patient.estimated_age ? formatDisplayNumber(patient.estimated_age, locale) : ""),
+              },
             ].filter((i) => i.value)}
           />
         )}
