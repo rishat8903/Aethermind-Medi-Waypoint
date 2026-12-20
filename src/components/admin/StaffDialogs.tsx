@@ -4,7 +4,8 @@ import React, { useState } from "react";
 import type { Locale } from "../../i18n/config";
 import { t } from "../../i18n/format";
 import { fill } from "../../features/patient/display";
-import type { AdminFacility, AdminStaffMember, NewStaff, OneTimeSecrets, PermissionEntry } from "../../api/queries/hooks";
+import { useSpecialties, type AdminFacility, type AdminStaffMember, type NewStaff, type OneTimeSecrets, type PermissionEntry } from "../../api/queries/hooks";
+import { pickName } from "../../features/patient/display";
 import { Button } from "../ui/button";
 import { Field, Input } from "../ui/field";
 import { Checkbox } from "../ui/selection";
@@ -39,8 +40,11 @@ export function CreateStaffDialog({ locale, catalogue, facilities, canGrantAdmin
   const [role, setRole] = useState<NewStaff["role"]>("facility_staff");
   const [facility, setFacility] = useState(facilities[0]?.id ?? "");
   const [registration, setRegistration] = useState("");
+  const [specialtyCode, setSpecialtyCode] = useState("general_medicine");
   const [perms, setPerms] = useState<string[]>([]);
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const specialties = useSpecialties();
+  const specialtyList = (specialties.data ?? []) as { code: string; name_en: string; name_bn: string }[];
 
   function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -55,7 +59,7 @@ export function CreateStaffDialog({ locale, catalogue, facilities, canGrantAdmin
     const id = identifier.trim();
     onSubmit({
       display_name: name.trim(), ...(id.includes("@") ? { email: id } : { username: id }), role, facility_id: facility, permissions: perms,
-      ...(role === "clinician" ? { registration_number: registration.trim() } : {}),
+      ...(role === "clinician" ? { registration_number: registration.trim(), ...(specialtyCode ? { specialty_code: specialtyCode } : {}) } : {}),
     });
   }
 
@@ -79,7 +83,25 @@ export function CreateStaffDialog({ locale, catalogue, facilities, canGrantAdmin
             </Field>
           )}
           {role === "clinician" && (
-            <Field label={L("registration")} required help={L("registrationHelp")} error={errors.registration} locale={locale}>{(p) => <Input {...p} value={registration} onChange={(e) => setRegistration(e.target.value)} />}</Field>
+            <>
+              <Field label={L("registration")} required help={L("registrationHelp")} error={errors.registration} locale={locale}>{(p) => <Input {...p} value={registration} onChange={(e) => setRegistration(e.target.value)} />}</Field>
+              <Field label={t(locale, "doctors.specialty")} locale={locale}>
+                {(p) => (
+                  <select
+                    {...p}
+                    className="h-12 w-full rounded-control border border-line-strong bg-surface px-3 text-body"
+                    value={specialtyCode}
+                    onChange={(e) => setSpecialtyCode(e.target.value)}
+                  >
+                    {specialtyList.map((s) => (
+                      <option key={s.code} value={s.code}>
+                        {pickName(locale, s.name_en, s.name_bn)}
+                      </option>
+                    ))}
+                  </select>
+                )}
+              </Field>
+            </>
           )}
           <PermissionBoxes catalogue={catalogue} value={perms} onChange={setPerms} locale={locale} />
           <div className="flex justify-end gap-2">

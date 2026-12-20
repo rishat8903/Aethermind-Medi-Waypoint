@@ -6,6 +6,7 @@ from .views import (
     RegisterView,
     LogoutView,
     MeView,
+    ProfileView,
     ActiveFacilityView,
 )
 
@@ -16,6 +17,7 @@ urlpatterns = [
     path("register", RegisterView.as_view(), name="auth-register"),
     path("logout", LogoutView.as_view(), name="auth-logout"),
     path("me", MeView.as_view(), name="auth-me"),
+    path("profile", ProfileView.as_view(), name="auth-profile"),
     path("active-facility", ActiveFacilityView.as_view(), name="auth-active-facility"),
 ]
 

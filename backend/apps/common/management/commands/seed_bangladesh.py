@@ -80,11 +80,16 @@ class Command(BaseCommand):
         for div_en, (div_bn, districts) in D.DIVISIONS.items():
             div = self._area("division", f"{div_en} Division", f"{div_bn} বিভাগ", None, div_en)
             for en, bn in districts:
-                self.districts.append((self._area("district", f"{en} District", f"{bn} জেলা", div, en), div_en))
+                dist_area = self._area("district", f"{en} District", f"{bn} জেলা", div, en)
+                self.districts.append((dist_area, div_en))
+                for up_en, up_bn in D.UPAZILAS_BY_DISTRICT.get(en, [(f"{en} Sadar", f"{bn} সদর")]):
+                    self._area("upazila", up_en, up_bn, dist_area, f"{en}-{up_en}")
         self.area_of = {a.name_en.removesuffix(" District"): a for a, _ in self.districts}
 
     def _area(self, level, name_en, name_bn, parent, slug):
-        area = Area.objects.filter(level=level, name_en=name_en).first()
+        area = Area.objects.filter(level=level, name_en=name_en, parent=parent).first()
+        if not area and level != "upazila":
+            area = Area.objects.filter(level=level, name_en=name_en).first()
         if not area:
             area = Area(level=level, name_en=name_en, parent=parent)
         area.name_bn, area.parent = name_bn, parent

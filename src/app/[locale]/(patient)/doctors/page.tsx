@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, MapPin } from "lucide-react";
 import { usePageLocale } from "../../../usePageLocale";
 import { ApiError, createIntentIdempotencyKey } from "../../../../api/client";
 import { t, formatDhakaDateTime, formatTimeAgo } from "../../../../i18n/format";
@@ -98,8 +98,25 @@ function DoctorRow({
         onClick={() => setOpen((v) => !v)}
         className="flex min-h-16 w-full cursor-pointer items-center gap-3 bg-transparent px-5 py-4 text-start"
       >
-        <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-          <span className="text-body font-semibold text-ink">{pickName(locale, doctor.name, doctor.name_bn)}</span>
+        <span className="flex min-w-0 flex-1 flex-col gap-1">
+          <span className="flex flex-wrap items-center gap-2">
+            <span className="text-body font-semibold text-ink">{pickName(locale, doctor.name, doctor.name_bn)}</span>
+            {doctor.proximity && (
+              <span
+                className={cn(
+                  "inline-flex items-center gap-1 rounded-pill px-2.5 py-0.5 text-caption font-semibold",
+                  doctor.proximity.tier === 0
+                    ? "bg-positive-wash text-positive"
+                    : doctor.proximity.tier === 1
+                      ? "bg-indigo-wash text-indigo"
+                      : "bg-sunken text-ink-muted",
+                )}
+              >
+                <MapPin aria-hidden className="size-3 shrink-0" />
+                {locale === "bn" ? doctor.proximity.label_bn : doctor.proximity.label_en}
+              </span>
+            )}
+          </span>
           <span className="text-caption text-ink-muted">
             {[
               specialty,
@@ -108,7 +125,8 @@ function DoctorRow({
                   ? `${pickName(locale, facility.name, facility.name_bn)} (${t(locale, "doctors.privateChamber")})`
                   : pickName(locale, facility.name, facility.name_bn)
               ),
-            ].filter(Boolean).join(", ")}
+              facility && (locale === "bn" ? facility.area_name_bn || facility.area_name : facility.area_name),
+            ].filter(Boolean).join(" · ")}
           </span>
           <CapacityLine facility={facility && facilities.get(facility.id)} locale={locale} />
         </span>
@@ -180,7 +198,9 @@ function DoctorRow({
 
 export default function DoctorDiscoveryPage() {
   const locale = usePageLocale(undefined, "bn");
+  const isBn = locale === "bn";
   const L = (k: string) => t(locale, `doctors.${k}`);
+  const { me } = useMe();
   let initialSpecialty = "";
   let triageSessionId: string | undefined;
   try {
@@ -194,18 +214,68 @@ export default function DoctorDiscoveryPage() {
   const [area, setArea] = useState<string | null>(null);
   const [specialty, setSpecialty] = useState(initialSpecialty);
   const [pickerKey, setPickerKey] = useState(0);
-  const filters = useMemo(() => ({ ...(area ? { area } : {}), ...(specialty ? { specialty } : {}) }), [area, specialty]);
+  const filters = useMemo(
+    () => ({
+      ...(area ? { area, near_area: area } : me?.patient_area ? { near_area: "me" } : {}),
+      ...(specialty ? { specialty } : {}),
+    }),
+    [area, specialty, me?.patient_area],
+  );
   const list = usePractitioners(filters);
+  const doctors = list.data?.pages.flatMap((p) => p.results) ?? [];
+
+  // When an explicit area filter yields 0 exact matches, fetch nearest matching specialists ranked from that area outward.
+  const needsNearbyFallback = Boolean(area && !list.isLoading && !list.isError && doctors.length === 0);
+  const nearbyFilters = useMemo(
+    () => ({
+      ...(area ? { near_area: area } : {}),
+      ...(specialty ? { specialty } : {}),
+      limit: "10",
+    }),
+    [area, specialty],
+  );
+  const nearbyList = usePractitioners(nearbyFilters, needsNearbyFallback);
+  const nearbyDoctors = nearbyList.data?.pages.flatMap((p) => p.results) ?? [];
+
   const facilities = useFacilityDirectory();
   const specialties = useSpecialties();
   const facilityMap = useMemo(() => new Map((facilities.data ?? []).map((f) => [f.id, f])), [facilities.data]);
-  const doctors = list.data?.pages.flatMap((p) => p.results) ?? [];
   const filtered = !!(area || specialty);
 
   return (
     <Column>
       <PageHeader serif title={L("title")} />
       {triageSessionId && <Alert tone="info" title={t(locale, "triage.triageAttached")} />}
+      {me && me.roles.includes("patient") && (
+        me.patient_area ? (
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-panel border border-indigo/25 bg-indigo-wash px-4 py-3 text-dense text-ink">
+            <span className="inline-flex items-center gap-2">
+              <MapPin aria-hidden className="size-4 shrink-0 text-indigo" />
+              <span>
+                {isBn ? "আপনার সংরক্ষিত এলাকার সবচেয়ে কাছের ডাক্তার আগে দেখানো হচ্ছে: " : "Sorted by nearest to your location: "}
+                <strong>{isBn ? me.patient_area.label_bn : me.patient_area.label_en}</strong>
+              </span>
+            </span>
+            <Link href={`/${locale}/profile`} className="text-dense font-semibold text-indigo underline underline-offset-2">
+              {isBn ? "এলাকা পরিবর্তন করুন" : "Change location"}
+            </Link>
+          </div>
+        ) : (
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-panel border border-line bg-sunken/70 px-4 py-3 text-dense text-ink">
+            <span className="inline-flex items-center gap-2 text-ink-muted">
+              <MapPin aria-hidden className="size-4 shrink-0 text-indigo" />
+              <span>
+                {isBn
+                  ? "সবচেয়ে কাছের সঠিক বিশেষজ্ঞ ডাক্তার দেখতে আপনার প্রোফাইলে এলাকা সংরক্ষণ করুন।"
+                  : "Save your location in your profile to automatically rank the nearest matching specialists."}
+              </span>
+            </span>
+            <Link href={`/${locale}/profile`} className="text-dense font-semibold text-indigo underline underline-offset-2">
+              {isBn ? "এলাকা সেট করুন" : "Set my location"}
+            </Link>
+          </div>
+        )
+      )}
       <details className="rounded-[20px] border border-line/80 bg-sunken/70 p-5" open={filtered || undefined}>
         <summary className="cursor-pointer text-dense font-semibold text-ink">{L("filters")}</summary>
         <div className="mt-4 flex flex-col gap-4">
@@ -230,7 +300,30 @@ export default function DoctorDiscoveryPage() {
       ) : list.isError ? (
         <ErrorState message={L("error")} locale={locale} onRetry={() => list.refetch()} requestId={list.error instanceof ApiError ? list.error.requestId : undefined} />
       ) : doctors.length === 0 ? (
-        <EmptyState message={L("empty")} />
+        <div className="flex flex-col gap-4">
+          <EmptyState message={L("empty")} />
+          {needsNearbyFallback && nearbyDoctors.length > 0 && (
+            <section className="flex flex-col gap-3">
+              <h2 className="m-0 text-subheading font-semibold text-ink">
+                {isBn
+                  ? "এই এলাকায় সরাসরি ডাক্তার নেই — নিকটতম বিশেষজ্ঞ ডাক্তারগণ:"
+                  : "No exact match in this area — nearest available specialists nearby:"}
+              </h2>
+              <ul className="m-0 flex flex-col gap-3 p-0">
+                {nearbyDoctors.map((d) => (
+                  <DoctorRow
+                    key={d.id}
+                    doctor={d}
+                    facilities={facilityMap}
+                    locale={locale}
+                    triageSessionId={triageSessionId}
+                    specialtyFilter={specialty || undefined}
+                  />
+                ))}
+              </ul>
+            </section>
+          )}
+        </div>
       ) : (
         <>
           <ul className="m-0 flex flex-col gap-3 p-0">

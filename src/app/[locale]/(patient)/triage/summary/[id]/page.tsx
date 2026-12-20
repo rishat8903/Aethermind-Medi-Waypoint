@@ -3,14 +3,18 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
+import { MapPin } from "lucide-react";
 import { ApiError, createIntentIdempotencyKey } from "../../../../../../api/client";
 import {
   useConfirmTriageSummary,
   useEmergencyFacilities,
   useFinishTriageSession,
+  usePractitioners,
   useTriageSession,
   useTriageSessionControl,
 } from "../../../../../../api/queries/hooks";
+import { useMe } from "../../../../../../auth/me";
+import { pickName } from "../../../../../../features/patient/display";
 import type { TriageSessionDetail } from "../../../../../../api/queries/types";
 import { t } from "../../../../../../i18n/format";
 import { type LocalePageProps } from "../../../../../resolveLocale";
@@ -50,11 +54,27 @@ function extractInitialFields(session: TriageSessionDetail, locale: "bn" | "en")
 }
 
 function SummaryEditor({ session, locale }: { session: TriageSessionDetail; locale: "bn" | "en" }) {
+  const isBn = locale === "bn";
   const router = useRouter();
+  const { me } = useMe();
   const finish = useFinishTriageSession();
   const confirm = useConfirmTriageSummary();
   const control = useTriageSessionControl();
   const T = (k: string) => t(locale, `triage.${k}`);
+
+  const suggestedSpecCode =
+    typeof session.summary?.structured_fields?.suggested_specialty_code === "string"
+      ? session.summary.structured_fields.suggested_specialty_code
+      : "";
+  const recommendedDoctorsQuery = usePractitioners(
+    {
+      ...(suggestedSpecCode ? { specialty: suggestedSpecCode } : {}),
+      ...(me?.patient_area ? { near_area: "me" } : {}),
+      limit: "3",
+    },
+    Boolean(suggestedSpecCode),
+  );
+  const recommendedDoctors = recommendedDoctorsQuery.data?.pages.flatMap((p) => p.results).slice(0, 3) ?? [];
 
   const [initial, setInitial] = useState<EditableFields>(() => extractInitialFields(session, locale));
   const [fields, setFields] = useState<EditableFields>(() => extractInitialFields(session, locale));
@@ -269,6 +289,72 @@ function SummaryEditor({ session, locale }: { session: TriageSessionDetail; loca
 
       {route === "urgent" && <Alert tone="attention" title={t(locale, "report.routeUrgent")} />}
       {route === "watch" && <Alert tone="info" title={t(locale, "report.routeWatch")} />}
+
+      {specialtyCode && (
+        <Panel
+          title={
+            isBn
+              ? "সবচেয়ে কাছের সুপারিশকৃত বিশেষজ্ঞ ডাক্তার"
+              : "Nearest Recommended Specialists"
+          }
+        >
+          <div className="flex flex-col gap-3">
+            {me?.patient_area ? (
+              <p className="m-0 flex items-center gap-1.5 text-caption text-ink-muted">
+                <MapPin aria-hidden className="size-3.5 text-indigo" />
+                {isBn ? "আপনার অবস্থান অনুযায়ী সাজানো:" : "Ranked nearest to your location:"}{" "}
+                <strong className="text-ink">{isBn ? me.patient_area.label_bn : me.patient_area.label_en}</strong>
+              </p>
+            ) : me && me.roles.includes("patient") ? (
+              <p className="m-0 text-caption text-ink-muted">
+                {isBn ? "আরও সঠিক কাছের ডাক্তার দেখতে " : "To rank by distance, "}
+                <Link href={`/${locale}/profile`} className="font-semibold text-indigo underline underline-offset-2">
+                  {isBn ? "প্রোফাইলে আপনার এলাকা সেট করুন" : "set your location in your profile"}
+                </Link>
+                {isBn ? "।" : "."}
+              </p>
+            ) : null}
+
+            {recommendedDoctors.length > 0 ? (
+              <ul className="m-0 flex list-none flex-col gap-2.5 p-0">
+                {recommendedDoctors.map((doc) => {
+                  const fac = doc.facilities[0];
+                  return (
+                    <li
+                      key={doc.id}
+                      className="flex flex-wrap items-center justify-between gap-2 rounded-panel border border-line bg-paper px-4 py-3"
+                    >
+                      <div className="flex flex-col gap-0.5">
+                        <span className="text-body font-semibold text-ink">
+                          {pickName(locale, doc.name, doc.name_bn)}
+                        </span>
+                        <span className="text-caption text-ink-muted">
+                          {[
+                            fac && pickName(locale, fac.name, fac.name_bn),
+                            fac && (isBn ? fac.area_name_bn || fac.area_name : fac.area_name),
+                          ]
+                            .filter(Boolean)
+                            .join(" · ")}
+                        </span>
+                      </div>
+                      {doc.proximity && (
+                        <span className="inline-flex items-center gap-1 rounded-pill bg-indigo-wash px-2.5 py-0.5 text-caption font-semibold text-indigo">
+                          <MapPin aria-hidden className="size-3" />
+                          {isBn ? doc.proximity.label_bn : doc.proximity.label_en}
+                        </span>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            ) : (
+              <p className="m-0 text-dense text-ink-muted">
+                {isBn ? "নিচের বাটনে ক্লিক করে সব বিশেষজ্ঞ ডাক্তার দেখুন।" : "Click below to browse all available specialists."}
+              </p>
+            )}
+          </div>
+        </Panel>
+      )}
 
       {errorMessage && <Alert tone="attention" title={errorMessage} />}
 

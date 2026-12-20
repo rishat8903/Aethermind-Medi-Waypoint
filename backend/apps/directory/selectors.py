@@ -14,18 +14,35 @@ def list_specialties():
     return Specialty.objects.all()
 
 def list_facilities(area_id=None, service_code=None):
-    queryset = Facility.objects.prefetch_related("services", "capacity_reports").select_related("area").all()
+    queryset = (
+        Facility.objects.prefetch_related("services", "capacity_reports")
+        .select_related("area__parent__parent")
+        .all()
+    )
     if area_id:
-        queryset = queryset.filter(Q(area__public_id=area_id) | Q(area__parent__public_id=area_id))
+        queryset = queryset.filter(
+            Q(area__public_id=area_id)
+            | Q(area__parent__public_id=area_id)
+            | Q(area__parent__parent__public_id=area_id)
+        )
     if service_code:
         queryset = queryset.filter(services__code=service_code)
     return queryset.distinct()
 
+
 def list_practitioners(area_id=None, specialty_code=None, facility_id=None):
-    queryset = Practitioner.objects.prefetch_related("roles__specialty", "roles__facility").all()
+    queryset = (
+        Practitioner.objects.prefetch_related(
+            "roles__specialty",
+            "roles__facility__area__parent__parent",
+        )
+        .filter(roles__active=True)
+    )
     if area_id:
         queryset = queryset.filter(
-            Q(roles__facility__area__public_id=area_id) | Q(roles__facility__area__parent__public_id=area_id)
+            Q(roles__facility__area__public_id=area_id)
+            | Q(roles__facility__area__parent__public_id=area_id)
+            | Q(roles__facility__area__parent__parent__public_id=area_id)
         )
     if specialty_code:
         queryset = queryset.filter(roles__specialty__code=specialty_code)

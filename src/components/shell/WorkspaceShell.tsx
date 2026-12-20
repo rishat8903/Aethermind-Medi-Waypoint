@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Bell, Menu, Siren } from "lucide-react";
+import { Bell, CircleUser, Menu, Siren } from "lucide-react";
 import { usePageLocale } from "../../app/usePageLocale";
 import type { Locale } from "../../i18n/config";
 import { t } from "../../i18n/format";
@@ -67,6 +67,22 @@ function SidebarContent({ me, locale, area, onNavigate }: { me: UserMe; locale: 
       </nav>
       <div className="flex flex-col gap-2.5 border-t border-surface/15 pt-3.5">
         <LanguageSwitch locale={locale} variant="on-brand" size="sm" fullWidth onChange={() => onNavigate?.()} />
+        {area === "clinical" && me.roles.includes("clinician") && (
+          <Link
+            href={`/${locale}/doctor-profile`}
+            onClick={onNavigate}
+            aria-current={current("/doctor-profile") ? "page" : undefined}
+            className={cn(
+              "flex min-h-11 items-center gap-3 rounded-pill px-4 text-dense no-underline transition-colors",
+              current("/doctor-profile")
+                ? "bg-indigo font-semibold text-surface"
+                : "text-brand-foreground/90 hover:bg-indigo/70 hover:text-surface",
+            )}
+          >
+            <CircleUser aria-hidden className="size-5" />
+            {t(locale, "nav.profile")}
+          </Link>
+        )}
         <Link href={`/${locale}/notifications`} onClick={onNavigate} className="flex min-h-11 items-center gap-3 rounded-pill px-4 text-dense text-brand-foreground/90 no-underline transition-colors hover:bg-indigo/70 hover:text-surface">
           <Bell aria-hidden className="size-5" />
           {t(locale, "nav.notifications")}
@@ -146,7 +162,16 @@ export function WorkspaceShell({ me, area, children }: { me: UserMe; area: Works
               <Siren aria-hidden className="size-5" />
             </Link>
           )}
-          <AccountMenu me={me} locale={locale} area={area} />
+          <AccountMenu
+            me={me}
+            locale={locale}
+            area={area}
+            extraItems={
+              area === "clinical" && me.roles.includes("clinician")
+                ? [{ href: "/doctor-profile", label: t(locale, "nav.profile") }]
+                : []
+            }
+          />
         </header>
         <main id="main" className="min-w-0 flex-1 p-4 lg:p-6">
           {children}
