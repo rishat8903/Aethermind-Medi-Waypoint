@@ -13,6 +13,7 @@ import { IdleTimeout } from "../../auth/IdleTimeout";
 import { useAuth } from "../../auth/me";
 import type { UserMe } from "../../auth/types";
 import { cn } from "../../lib/cn";
+import { LanguageSwitch } from "../LanguageSwitch/LanguageSwitch";
 import { Button } from "../ui/button";
 import { Dialog, DialogTrigger, SheetContent } from "../ui/overlays";
 import { AccountMenu, roleLabel } from "./AccountMenu";
@@ -65,7 +66,8 @@ function SidebarContent({ me, locale, area, onNavigate }: { me: UserMe; locale: 
         {apart.map(link)}
       </nav>
       <div className="flex flex-col gap-2.5 border-t border-surface/15 pt-3.5">
-        <Link href={`/${locale}/notifications`} className="flex min-h-11 items-center gap-3 rounded-pill px-4 text-dense text-brand-foreground/90 no-underline transition-colors hover:bg-indigo/70 hover:text-surface">
+        <LanguageSwitch locale={locale} variant="on-brand" size="sm" fullWidth onChange={() => onNavigate?.()} />
+        <Link href={`/${locale}/notifications`} onClick={onNavigate} className="flex min-h-11 items-center gap-3 rounded-pill px-4 text-dense text-brand-foreground/90 no-underline transition-colors hover:bg-indigo/70 hover:text-surface">
           <Bell aria-hidden className="size-5" />
           {t(locale, "nav.notifications")}
         </Link>
@@ -100,9 +102,12 @@ export function WorkspaceShell({ me, area, children }: { me: UserMe; area: Works
   if (/\/emergency(\/|$)/.test(pathname)) {
     return (
       <div data-route-group="focus" className="min-h-dvh bg-paper">
-        <header className="flex items-center justify-between border-b border-line bg-surface px-4 py-2">
+        <header className="flex items-center justify-between gap-2 border-b border-line bg-surface px-4 py-2">
           <p className="m-0 text-dense font-semibold">{facilityName(me, locale)}</p>
-          <Link href={`/${locale}/dashboard`} className="flex min-h-11 items-center text-dense text-indigo underline underline-offset-2">{t(locale, "emergencyForm.exit")}</Link>
+          <div className="flex items-center gap-3">
+            <LanguageSwitch locale={locale} size="sm" />
+            <Link href={`/${locale}/dashboard`} className="flex min-h-11 items-center text-dense text-indigo underline underline-offset-2">{t(locale, "emergencyForm.exit")}</Link>
+          </div>
         </header>
         <main id="main" className="p-4">{children}</main>
         <IdleTimeout locale={locale} onStay={() => refreshMe()} onTimeout={async () => { await signOut(); router.replace(`/${locale}/signed-out?reason=expired`); }} />
@@ -135,6 +140,7 @@ export function WorkspaceShell({ me, area, children }: { me: UserMe; area: Works
             </SheetContent>
           </Dialog>
           <p className="m-0 min-w-0 flex-1 truncate text-dense font-semibold">{facilityName(me, locale)}</p>
+          <LanguageSwitch locale={locale} size="sm" />
           {hasEmergency && (
             <Link href={`/${locale}/emergency`} aria-label={t(locale, "nav.emergency")} className="flex size-11 items-center justify-center rounded-control border border-signal text-signal">
               <Siren aria-hidden className="size-5" />

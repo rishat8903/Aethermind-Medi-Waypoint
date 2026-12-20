@@ -1,17 +1,19 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { usePageLocale } from "../../../../usePageLocale";
 import { ApiError } from "../../../../../api/client";
+import { useApi } from "../../../../../api/queries/provider";
 import { t, formatDhakaDateTime } from "../../../../../i18n/format";
 import { useAppointment, useTransition } from "../../../../../api/queries/hooks";
 import { fill } from "../../../../../features/patient/display";
 import { ActionBar, type ActionPayload } from "../../../../../components/ActionBar/ActionBar";
 import { HandoverTracker } from "../../../../../components/HandoverTracker/HandoverTracker";
 import { Column, QueryBoundary } from "../../../../../components/QueryBoundary";
+import { DoctorReviewForm } from "../../../../../components/reputation/DoctorReviewForm";
 import { SyncBadge } from "../../../../../components/SyncBadge/SyncBadge";
 import { useToast } from "../../../../../components/Toast/Toast";
 import { Alert } from "../../../../../components/ui/states";
@@ -22,12 +24,30 @@ const ConfirmDialog = dynamic(() => import("../../../../../components/ConfirmDia
 export default function AppointmentDetailPage() {
   const locale = usePageLocale(undefined, "bn");
   const id = String(useParams<{ id: string }>()?.id ?? "");
+  const api = useApi();
   const query = useAppointment(id);
   const transition = useTransition("appointments");
   const toast = useToast();
   const [confirmCancel, setConfirmCancel] = useState<ActionPayload | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  const [existingReview, setExistingReview] = useState<{ id: string; rating: number; comment: string } | null>(null);
   const L = (k: string) => t(locale, `appointments.${k}`);
+
+  useEffect(() => {
+    if (query.data?.state !== "COMPLETED") return;
+    let active = true;
+    api
+      .get<{ results: Array<{ id: string; appointment_id: string; rating: number; comment: string }> }>("/reputation/reviews/mine")
+      .then(({ data }) => {
+        if (!active) return;
+        const found = (data.results ?? []).find((r) => r.appointment_id === query.data?.id);
+        if (found) setExistingReview({ id: found.id, rating: found.rating, comment: found.comment });
+      })
+      .catch(() => undefined);
+    return () => {
+      active = false;
+    };
+  }, [api, query.data?.id, query.data?.state]);
 
   async function run(action: string, payload: ActionPayload) {
     const a = query.data;
@@ -78,6 +98,17 @@ export default function AppointmentDetailPage() {
               locale={locale}
               onAction={(action, payload) => (action === "cancel" ? setConfirmCancel(payload) : run(action, payload))}
             />
+            {a.state === "COMPLETED" && (
+              <DoctorReviewForm
+                appointmentId={a.id}
+                doctorName={a.practitioner_name}
+                locale={locale}
+                existingReviewId={existingReview?.id}
+                initialRating={existingReview?.rating ?? 0}
+                initialComment={existingReview?.comment ?? ""}
+                onSubmitted={(rev) => setExistingReview(rev)}
+              />
+            )}
             {a.triage_session_id && (
               <details className="text-dense">
                 <summary className="cursor-pointer font-semibold">{L("summary")}</summary>

@@ -263,6 +263,7 @@
     "staff": "Staff",
     "consents": "Sharing permissions",
     "notifications": "Notifications",
+    "clinical_reviews": "Clinical reviews",
     "knowledge": "Knowledge base"
   },
   "shell": {

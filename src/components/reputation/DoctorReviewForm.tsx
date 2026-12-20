@@ -1,7 +1,9 @@
 "use client";
 
-import { useState } from "react";
-import type { Locale } from "@/i18n/config";
+import { useEffect, useState } from "react";
+import { ApiError } from "../../api/client";
+import { useApi } from "../../api/queries/provider";
+import type { Locale } from "../../i18n/config";
 
 interface DoctorReviewFormProps {
   appointmentId: string;
@@ -22,12 +24,20 @@ export function DoctorReviewForm({
   existingReviewId,
   onSubmitted,
 }: DoctorReviewFormProps) {
+  const api = useApi();
+  const [reviewId, setReviewId] = useState<string | undefined>(existingReviewId);
   const [rating, setRating] = useState<number>(initialRating);
   const [hoverRating, setHoverRating] = useState<number>(0);
   const [comment, setComment] = useState<string>(initialComment);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
+
+  useEffect(() => {
+    setReviewId(existingReviewId);
+    setRating(initialRating);
+    setComment(initialComment);
+  }, [existingReviewId, initialRating, initialComment]);
 
   const isBn = locale === "bn";
   const displayRating = hoverRating || rating;
@@ -42,28 +52,18 @@ export function DoctorReviewForm({
     setError(null);
     setSaved(false);
     try {
-      const url = existingReviewId
-        ? `/api/v1/reputation/reviews/${existingReviewId}`
-        : "/api/v1/reputation/reviews";
-      const method = existingReviewId ? "PATCH" : "POST";
-      const body = existingReviewId
-        ? { rating, comment }
-        : { appointment_id: appointmentId, rating, comment };
-
-      const res = await fetch(url, {
-        method,
-        credentials: "include",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(body),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data?.error?.message || data?.detail || "Could not submit review.");
-      }
+      const res = reviewId
+        ? await api.patch<{ id: string; rating: number; comment: string }>(`/reputation/reviews/${reviewId}`, {
+            body: { rating, comment },
+          })
+        : await api.post<{ id: string; rating: number; comment: string }>("/reputation/reviews", {
+            body: { appointment_id: appointmentId, rating, comment },
+          });
+      setReviewId(res.data.id);
       setSaved(true);
-      onSubmitted?.({ id: data.id, rating: data.rating, comment: data.comment });
+      onSubmitted?.({ id: res.data.id, rating: res.data.rating, comment: res.data.comment });
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Could not submit review.");
+      setError(err instanceof ApiError ? err.message : err instanceof Error ? err.message : "Could not submit review.");
     } finally {
       setSubmitting(false);
     }
@@ -72,19 +72,19 @@ export function DoctorReviewForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm space-y-4"
+      className="rounded-xl border border-line bg-surface p-5 shadow-sm space-y-4"
     >
       <div>
-        <h3 className="text-base font-semibold text-slate-900">
+        <h3 className="m-0 text-subheading font-semibold text-ink">
           {isBn ? "আপনার চিকিৎসার অভিজ্ঞতা কেমন ছিল?" : "How was your treatment experience?"}
         </h3>
-        <p className="text-sm text-slate-600 mt-0.5">{doctorName}</p>
+        <p className="m-0 mt-0.5 text-dense text-ink-muted">{doctorName}</p>
       </div>
 
       <div
         role="radiogroup"
         aria-label={isBn ? "ডাক্তারের রেটিং" : "Doctor rating"}
-        className="flex items-center gap-2"
+        className="flex items-center gap-1.5"
       >
         {[1, 2, 3, 4, 5].map((star) => {
           const active = star <= displayRating;
@@ -98,21 +98,21 @@ export function DoctorReviewForm({
               onClick={() => setRating(star)}
               onMouseEnter={() => setHoverRating(star)}
               onMouseLeave={() => setHoverRating(0)}
-              className="text-2xl leading-none p-1 rounded focus:outline-none focus:ring-2 focus:ring-teal-600 transition-colors"
+              className="appearance-none border-0 bg-transparent cursor-pointer text-2xl leading-none p-1 rounded focus:outline-none focus:ring-2 focus:ring-indigo transition-colors"
             >
-              <span className={active ? "text-amber-500" : "text-slate-300"}>★</span>
+              <span className={active ? "text-amber-500" : "text-line-strong"}>★</span>
             </button>
           );
         })}
         {rating > 0 && (
-          <span className="text-sm font-medium text-slate-700 ml-2">
+          <span className="ml-2 text-dense font-medium text-ink">
             {isBn ? `${rating} / ৫` : `${rating} out of 5`}
           </span>
         )}
       </div>
 
       <div>
-        <label htmlFor={`review-comment-${appointmentId}`} className="block text-sm font-medium text-slate-700 mb-1">
+        <label htmlFor={`review-comment-${appointmentId}`} className="block text-dense font-medium text-ink mb-1">
           {isBn ? "আপনার অভিজ্ঞতা লিখুন (ঐচ্ছিক)" : "Share your experience (optional)"}
         </label>
         <textarea
@@ -126,9 +126,9 @@ export function DoctorReviewForm({
               ? "ডাক্তার আপনার সমস্যা মনোযোগ দিয়ে শুনেছেন কি না তা লিখুন..."
               : "Share how the doctor communicated and handled your treatment..."
           }
-          className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-teal-600 focus:outline-none focus:ring-1 focus:ring-teal-600"
+          className="w-full rounded-control border border-line-strong bg-paper px-3 py-2 text-body text-ink focus:border-indigo focus:outline-none"
         />
-        <p className="text-xs text-slate-500 mt-1">
+        <p className="m-0 mt-1 text-caption text-ink-muted">
           {isBn
             ? "আপনার রিভিউ প্রকাশ্যে দেখানো হবে (আপনার নাম গোপন থাকবে)। অনুগ্রহ করে ব্যক্তিগত চিকিৎসা তথ্য দেবেন না।"
             : "Your review will be publicly visible as Verified Patient. Please avoid sharing sensitive medical details."}
@@ -136,12 +136,12 @@ export function DoctorReviewForm({
       </div>
 
       {error && (
-        <p role="alert" className="text-sm text-red-600">
+        <p role="alert" className="m-0 text-dense text-signal">
           {error}
         </p>
       )}
       {saved && (
-        <p role="status" className="text-sm text-teal-700 font-medium">
+        <p role="status" className="m-0 text-dense text-positive font-medium">
           {isBn ? "আপনার রিভিউ সফলভাবে সংরক্ষিত হয়েছে।" : "Your review has been saved."}
         </p>
       )}
@@ -149,13 +149,13 @@ export function DoctorReviewForm({
       <button
         type="submit"
         disabled={submitting}
-        className="inline-flex items-center justify-center rounded-lg bg-teal-700 px-4 py-2 text-sm font-medium text-white hover:bg-teal-800 disabled:opacity-50 transition-colors"
+        className="appearance-none border-0 cursor-pointer inline-flex items-center justify-center rounded-pill bg-indigo px-5 py-2.5 text-dense font-semibold text-primary-foreground hover:opacity-90 disabled:opacity-50 transition-opacity"
       >
         {submitting
           ? isBn
             ? "জমা দেওয়া হচ্ছে..."
             : "Submitting..."
-          : existingReviewId
+          : reviewId
             ? isBn
               ? "রিভিউ আপডেট করুন"
               : "Update Review"

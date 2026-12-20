@@ -10,6 +10,10 @@ export interface LanguageSwitchProps {
   onChange?: (nextLocale: Locale) => void;
 
   skipNavigation?: boolean;
+  variant?: "surface" | "on-brand";
+  size?: "md" | "sm";
+  fullWidth?: boolean;
+  className?: string;
 }
 
 const OPTIONS: { value: Locale; label: string }[] = [
@@ -17,7 +21,15 @@ const OPTIONS: { value: Locale; label: string }[] = [
   { value: "en", label: "English" },
 ];
 
-export function LanguageSwitch({ locale, onChange, skipNavigation = false }: LanguageSwitchProps) {
+export function LanguageSwitch({
+  locale,
+  onChange,
+  skipNavigation = false,
+  variant = "surface",
+  size = "md",
+  fullWidth = false,
+  className,
+}: LanguageSwitchProps) {
   let pathname: string | null = null;
   let router: ReturnType<typeof useRouter> | null = null;
   try {
@@ -42,23 +54,45 @@ export function LanguageSwitch({ locale, onChange, skipNavigation = false }: Lan
     }
   }
 
+  const onBrand = variant === "on-brand";
+
   return (
-    <div role="group" aria-label="Language" className="inline-flex rounded-pill border border-line-strong bg-surface p-0.5">
-      {OPTIONS.map((o) => (
-        <button
-          key={o.value}
-          type="button"
-          lang={o.value}
-          aria-pressed={locale === o.value}
-          onClick={() => handleSelect(o.value)}
-          className={cn(
-            "min-h-10 min-w-16 rounded-pill px-3 text-dense",
-            locale === o.value ? "bg-indigo font-semibold text-primary-foreground" : "text-ink hover:bg-sunken",
-          )}
-        >
-          {o.label}
-        </button>
-      ))}
+    <div
+      role="group"
+      aria-label="Language"
+      className={cn(
+        "inline-flex rounded-pill border p-0.5",
+        onBrand ? "border-surface/20 bg-surface/10" : "border-line-strong bg-surface",
+        fullWidth && "grid w-full grid-cols-2",
+        className,
+      )}
+    >
+      {OPTIONS.map((o) => {
+        const active = locale === o.value;
+        return (
+          <button
+            key={o.value}
+            type="button"
+            lang={o.value}
+            aria-pressed={active}
+            onClick={() => handleSelect(o.value)}
+            className={cn(
+              "appearance-none border-0 cursor-pointer rounded-pill transition-colors duration-[var(--motion-feedback-duration)]",
+              size === "sm" ? "min-h-8 min-w-14 px-2.5 text-caption" : "min-h-10 min-w-16 px-3 text-dense",
+              fullWidth && "min-w-0 w-full",
+              onBrand
+                ? active
+                  ? "bg-surface font-semibold text-brand"
+                  : "bg-transparent text-brand-foreground/90 hover:bg-surface/15 hover:text-surface"
+                : active
+                  ? "bg-indigo font-semibold text-primary-foreground"
+                  : "bg-transparent text-ink hover:bg-sunken",
+            )}
+          >
+            {o.label}
+          </button>
+        );
+      })}
     </div>
   );
 }

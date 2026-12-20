@@ -53,6 +53,7 @@ export function PatientShell({ children }: { children: React.ReactNode }) {
               <Wordmark />
             </Link>
             <div className="flex items-center gap-2">
+              <LanguageSwitch locale={locale} size="sm" />
               {!me && (
                 <Link href={`/${locale}/login`} className={buttonVariants({ variant: "quiet", size: "sm" })}>
                   {t(locale, "shell.signIn")}
@@ -102,6 +103,7 @@ export function PatientShell({ children }: { children: React.ReactNode }) {
             </nav>
           )}
           <div className="flex items-center gap-2">
+            <LanguageSwitch locale={locale} size="sm" />
             {me ? (
               <>
                 <Link
@@ -128,12 +130,9 @@ export function PatientShell({ children }: { children: React.ReactNode }) {
                 </div>
               </>
             ) : (
-              <>
-                <LanguageSwitch locale={locale} />
-                <Link href={`/${locale}/login`} className={buttonVariants({ variant: "secondary", size: "sm" })}>
-                  {t(locale, "shell.signIn")}
-                </Link>
-              </>
+              <Link href={`/${locale}/login`} className={buttonVariants({ variant: "secondary", size: "sm" })}>
+                {t(locale, "shell.signIn")}
+              </Link>
             )}
           </div>
         </div>

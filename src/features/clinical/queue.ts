@@ -27,7 +27,7 @@ const levelUrgency = (level: Appointment["triage_level"]): QueueEntry["urgency"]
 
 const FINISHED = ["CLOSED", "DECLINED", "CANCELLED", "EXPIRED"];
 
-const APPOINTMENT_DECISION = ["REQUESTED", "PATIENT_ACCEPTED"];
+const APPOINTMENT_DECISION = ["REQUESTED", "PATIENT_ACCEPTED", "CONFIRMED"];
 
 export function buildEntries(appointments: Appointment[], incoming: Referral[], outgoing: Referral[]): QueueEntry[] {
   const entries: QueueEntry[] = appointments.map((a) => ({
@@ -76,7 +76,9 @@ export function toQueueItem(e: QueueEntry, patients: Map<string, Pick<Patient, "
     id: e.key,
     patientName: name || "…",
     patientNameBn: p?.name_bn || undefined,
-    reason: e.referral ? e.referral.reason : `${t(locale, "queue.appointmentRequest")}, ${formatDhakaDateTime(e.appointment!.slot.start, locale)}`,
+    reason: e.referral
+      ? e.referral.reason
+      : `${e.appointment!.state === "CONFIRMED" ? t(locale, "status.appointment.CONFIRMED") : t(locale, "queue.appointmentRequest")}, ${formatDhakaDateTime(e.appointment!.slot.start, locale)}`,
     urgency: e.urgency,
     escalated: e.escalated,
     escalatedAt: e.referral?.escalated_at ?? undefined,

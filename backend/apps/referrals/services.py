@@ -522,6 +522,11 @@ def execute_referral_transition(user, referral_public_id, action, payload=None, 
             complete_fhir_transition(referral, actor=actor, request_id=request_id)
             allowed_actions = compute_allowed_actions(referral, user)
 
+        # Reward sending clinician for verified appropriate referral (idempotent: +5 routine, +8 urgent/emergency)
+        if action in ("acknowledge", "record_outcome") and referral.sender_practitioner_id:
+            from apps.reputation.services import reward_appropriate_referral
+            reward_appropriate_referral(referral)
+
         # If outcome recorded, auto-trigger return_outcome per MASTERPLAN §5.2
         if action == "record_outcome" and referral.state == "OUTCOME_RECORDED":
             referral, allowed_actions = execute_transition(

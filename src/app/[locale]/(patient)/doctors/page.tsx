@@ -13,6 +13,7 @@ import { useMe } from "../../../../auth/me";
 import { fill, pickName } from "../../../../features/patient/display";
 import { AreaPicker } from "../../../../components/AreaPicker/AreaPicker";
 import { Column } from "../../../../components/QueryBoundary";
+import { DoctorPublicReviews } from "../../../../components/reputation/DoctorPublicReviews";
 import { Button, buttonVariants } from "../../../../components/ui/button";
 import { Alert, EmptyState, ErrorState, Skeleton } from "../../../../components/ui/states";
 import { PageHeader } from "../../../../components/ui/surfaces";
@@ -164,6 +165,7 @@ function DoctorRow({
               )}
             </>
           )}
+          <DoctorPublicReviews practitionerId={doctor.id} locale={locale} />
         </div>
       )}
     </li>

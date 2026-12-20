@@ -7,7 +7,7 @@ from apps.common.exceptions import PermissionDeniedError, TransitionNotAllowedEr
 from apps.organizations.models import Practitioner
 from apps.referrals.models import Referral
 from apps.scheduling.models import Appointment
-from .models import AccountabilityEvent, ClinicalReviewCase, PatientReview
+from .models import AccountabilityEvent, ClinicalReviewCase, DoctorAccountability, PatientReview
 from .serializers import (
     AccountabilityEventAuditSerializer,
     ClinicalReviewCaseSerializer,
@@ -230,3 +230,43 @@ class AdminAccountabilityEventReverseView(views.APIView):
             reason=ser.validated_data["reason"],
         )
         return Response(AccountabilityEventAuditSerializer(reversal).data)
+
+
+class AdminAccountabilityScoresView(views.APIView):
+    """Authorized clinical reviewers view private doctor accountability scores & recent audit events."""
+
+    permission_classes = [permissions.IsAuthenticated]
+
+    def get(self, request):
+        _require_clinical_reviewer(request.user)
+        practitioners = Practitioner.objects.all().order_by("name")[:100]
+        rows = []
+        for p in practitioners:
+            acc, _ = DoctorAccountability.objects.get_or_create(practitioner=p)
+            rating = get_public_rating_summary(p)
+            events = AccountabilityEvent.objects.filter(practitioner=p).order_by("-created_at")[:10]
+            rows.append(
+                {
+                    "practitioner_id": str(p.public_id),
+                    "practitioner_name": p.name,
+                    "practitioner_name_bn": p.name_bn,
+                    "registration_number": p.registration_number,
+                    "score": acc.score,
+                    "internal_band": acc.internal_band,
+                    "average_rating": rating["average_rating"],
+                    "review_count": rating["review_count"],
+                    "recent_events": [
+                        {
+                            "id": str(ev.public_id),
+                            "event_type": ev.event_type,
+                            "points_delta": ev.points_delta,
+                            "score_after": ev.score_after,
+                            "reason": ev.reason,
+                            "created_at": ev.created_at.isoformat(),
+                            "is_reversed": hasattr(ev, "reversal") and ev.reversal is not None,
+                        }
+                        for ev in events
+                    ],
+                }
+            )
+        return Response({"results": rows})

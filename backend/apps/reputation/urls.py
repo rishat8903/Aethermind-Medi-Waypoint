@@ -2,6 +2,7 @@ from django.urls import path
 
 from .views import (
     AdminAccountabilityEventReverseView,
+    AdminAccountabilityScoresView,
     AdminClinicalReviewListCreateView,
     AdminClinicalReviewResolveView,
     MyPatientReviewsView,
@@ -35,5 +36,10 @@ urlpatterns = [
         "admin/events/<uuid:public_id>/reverse",
         AdminAccountabilityEventReverseView.as_view(),
         name="reputation-admin-event-reverse",
+    ),
+    path(
+        "admin/scores",
+        AdminAccountabilityScoresView.as_view(),
+        name="reputation-admin-scores",
     ),
 ]

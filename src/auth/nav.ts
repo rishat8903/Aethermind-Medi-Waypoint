@@ -70,6 +70,7 @@ const NAV: Record<Area, NavItem[]> = {
     { id: "schedules", labelKey: "nav.schedules", href: "/schedules", icon: "clock" },
     { id: "capacity", labelKey: "nav.capacity", href: "/capacity", icon: "gauge" },
     { id: "staff", labelKey: "nav.staff", href: "/staff", icon: "badge" },
+    { id: "clinical-reviews", labelKey: "nav.clinical_reviews", href: "/clinical-reviews", icon: "badge" },
     // Reference books & agent settings: platform admins only.
     { id: "knowledge", labelKey: "nav.knowledge", href: "/knowledge", icon: "book", visible: (me) => hasRole(me, "platform_admin") },
     { id: "agent-settings", labelKey: "nav.agent_settings", href: "/agent-settings", icon: "badge", visible: (me) => hasRole(me, "platform_admin") },
