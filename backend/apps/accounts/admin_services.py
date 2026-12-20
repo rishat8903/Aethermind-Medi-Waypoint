@@ -127,8 +127,30 @@ def create_staff(actor: User, data: dict, request=None) -> dict:
         result["totp_uri"] = _enrol_mfa(user)
 
     membership = Membership.objects.create(user=user, facility=facility, role=role, permissions=permissions)
-    if role == "clinician" and not Practitioner.objects.filter(user=user).exists():
-        Practitioner.objects.create(user=user, name=user.display_name or email or username, registration_number=registration)
+    if role == "clinician":
+        practitioner = Practitioner.objects.filter(user=user).first()
+        if not practitioner:
+            practitioner = Practitioner.objects.create(
+                user=user,
+                name=user.display_name or email or username,
+                registration_number=registration,
+            )
+        specialty_code = (data.get("specialty_code") or "").strip()
+        if specialty_code:
+            from apps.directory.models import Specialty
+            from apps.directory.utils import ensure_default_schedule_and_slots
+            from apps.organizations.models import PractitionerRole
+
+            specialty = Specialty.objects.filter(code=specialty_code).first()
+            if not specialty:
+                raise ValidationError("Unknown specialty.", field_errors={"specialty_code": ["Select a valid specialty."]})
+            pr_role, _ = PractitionerRole.objects.update_or_create(
+                practitioner=practitioner,
+                facility=facility,
+                specialty=specialty,
+                defaults={"active": True, "taking_serials": True},
+            )
+            ensure_default_schedule_and_slots(pr_role)
     _audit(actor, membership, f"create {role} with {permissions}", request, action="create")
     result["membership"] = membership
     return result

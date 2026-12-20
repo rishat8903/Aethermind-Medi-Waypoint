@@ -120,7 +120,15 @@ export function PatientShell({ children }: { children: React.ReactNode }) {
                   )}
                 </Link>
                 <div className="relative">
-                  <AccountMenu me={me} locale={locale} area="patient" extraItems={[{ href: "/consents", label: t(locale, "nav.consents") }]} />
+                  <AccountMenu
+                    me={me}
+                    locale={locale}
+                    area="patient"
+                    extraItems={[
+                      { href: "/profile", label: t(locale, "nav.profile") },
+                      { href: "/consents", label: t(locale, "nav.consents") },
+                    ]}
+                  />
                   {pendingConsentCount > 0 && (
                     <>
                       <span aria-hidden="true" className="pointer-events-none absolute end-1 top-1 size-2 rounded-pill bg-indigo" />

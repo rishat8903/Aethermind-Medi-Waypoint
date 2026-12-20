@@ -56,13 +56,31 @@ export interface Slot extends SlotRef {
   state: "AVAILABLE" | "HELD" | "BOOKED" | "BLOCKED";
 }
 
+export interface PractitionerProximity {
+  tier: number;
+  match: "same_upazila" | "same_district" | "same_division" | "national";
+  label_en: string;
+  label_bn: string;
+}
+
 export interface DirectoryPractitioner {
   id: string;
   registration_number: string;
   name: string;
   name_bn?: string;
+  designation?: string;
+  qualifications?: string;
+  tier?: string;
   specialties: { id: string; code: string; name_en: string; name_bn: string }[];
-  facilities: { id: string; name: string; name_bn?: string; type: string }[];
+  facilities: {
+    id: string;
+    name: string;
+    name_bn?: string;
+    type: string;
+    area_name?: string | null;
+    area_name_bn?: string | null;
+  }[];
+  proximity?: PractitionerProximity | null;
 }
 
 export interface FacilityCapacity {

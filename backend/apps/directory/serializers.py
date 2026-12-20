@@ -1,5 +1,6 @@
 from rest_framework import serializers
 from .models import Area, Specialty, Service, CapacityReport
+from .utils import area_hierarchy, best_practitioner_proximity
 from apps.organizations.models import Facility, Practitioner, PractitionerRole
 
 class AreaSerializer(serializers.ModelSerializer):
@@ -60,22 +61,67 @@ class PractitionerDirectorySerializer(serializers.ModelSerializer):
     id = serializers.UUIDField(source="public_id", read_only=True)
     specialties = serializers.SerializerMethodField()
     facilities = serializers.SerializerMethodField()
+    proximity = serializers.SerializerMethodField()
 
     class Meta:
         model = Practitioner
-        fields = ["id", "registration_number", "name", "name_bn", "specialties", "facilities"]
+        fields = [
+            "id",
+            "registration_number",
+            "name",
+            "name_bn",
+            "designation",
+            "qualifications",
+            "tier",
+            "specialties",
+            "facilities",
+            "proximity",
+        ]
 
     def get_specialties(self, obj):
-        roles = obj.roles.filter(active=True).select_related("specialty")
-        return [
-            {"id": str(r.specialty.public_id), "code": r.specialty.code, "name_en": r.specialty.name_en, "name_bn": r.specialty.name_bn}
-            for r in roles
-        ]
+        roles = [r for r in obj.roles.all() if r.active and r.specialty_id]
+        seen = set()
+        out = []
+        for r in roles:
+            if r.specialty.code in seen:
+                continue
+            seen.add(r.specialty.code)
+            out.append(
+                {
+                    "id": str(r.specialty.public_id),
+                    "code": r.specialty.code,
+                    "name_en": r.specialty.name_en,
+                    "name_bn": r.specialty.name_bn,
+                }
+            )
+        return out
 
     def get_facilities(self, obj):
-        roles = obj.roles.filter(active=True).select_related("facility")
-        return [
-            {"id": str(r.facility.public_id), "name": r.facility.name, "name_bn": r.facility.name_bn, "type": r.facility.type}
-            for r in roles
-        ]
+        roles = [r for r in obj.roles.all() if r.active and r.facility_id]
+        seen = set()
+        out = []
+        for r in roles:
+            fac = r.facility
+            if fac.pk in seen:
+                continue
+            seen.add(fac.pk)
+            h = area_hierarchy(fac.area) if fac.area_id else None
+            out.append(
+                {
+                    "id": str(fac.public_id),
+                    "name": fac.name,
+                    "name_bn": fac.name_bn,
+                    "type": fac.type,
+                    "area_name": h["label_en"] if h else None,
+                    "area_name_bn": h["label_bn"] if h else None,
+                }
+            )
+        return out
+
+    def get_proximity(self, obj):
+        reference_area = self.context.get("reference_area")
+        if not reference_area:
+            return None
+        specialty_code = self.context.get("specialty_code")
+        return best_practitioner_proximity(obj, reference_area, specialty_code=specialty_code)
 

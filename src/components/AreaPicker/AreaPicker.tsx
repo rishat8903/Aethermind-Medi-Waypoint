@@ -30,10 +30,29 @@ function LevelSelect({
   );
 }
 
-export function AreaPicker({ locale, onChange }: { locale: Locale; onChange: (areaId: string | null) => void }) {
-  const [division, setDivision] = useState("");
-  const [district, setDistrict] = useState("");
-  const [upazila, setUpazila] = useState("");
+export function AreaPicker({
+  locale,
+  onChange,
+  initialDivisionId = "",
+  initialDistrictId = "",
+  initialUpazilaId = "",
+}: {
+  locale: Locale;
+  onChange: (areaId: string | null) => void;
+  initialDivisionId?: string | null;
+  initialDistrictId?: string | null;
+  initialUpazilaId?: string | null;
+}) {
+  const [division, setDivision] = useState(initialDivisionId || "");
+  const [district, setDistrict] = useState(initialDistrictId || "");
+  const [upazila, setUpazila] = useState(initialUpazilaId || "");
+
+  React.useEffect(() => {
+    setDivision(initialDivisionId || "");
+    setDistrict(initialDistrictId || "");
+    setUpazila(initialUpazilaId || "");
+  }, [initialDivisionId, initialDistrictId, initialUpazilaId]);
+
   const divisions = useAreaList("division");
   const districts = useAreaList("district", division, !!division);
   const upazilas = useAreaList("upazila", district, !!district);

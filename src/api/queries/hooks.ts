@@ -82,7 +82,7 @@ export function useSpecialties() {
   });
 }
 /** Doctor discovery, loaded a cursor page at a time (`next_cursor`). */
-export function usePractitioners(filters?: QueryFilters) {
+export function usePractitioners(filters?: QueryFilters, enabled = true) {
   const api = useApi();
   return useInfiniteQuery({
     queryKey: queryKeys.practitioners(filters as Record<string, string>),
@@ -90,6 +90,7 @@ export function usePractitioners(filters?: QueryFilters) {
     queryFn: async ({ pageParam }) =>
       (await api.get<Page<DirectoryPractitioner>>(withQuery("/directory/practitioners", { ...filters, cursor: pageParam || undefined }))).data,
     getNextPageParam: (last) => last.next_cursor ?? undefined,
+    enabled,
   });
 }
 
@@ -618,6 +619,82 @@ export interface NewStaff {
   facility_id: string;
   permissions: string[];
   registration_number?: string;
+  specialty_code?: string;
+}
+
+export interface UserProfileResponse {
+  user: {
+    id: string;
+    email: string | null;
+    username: string | null;
+    phone: string | null;
+    display_name: string;
+    preferred_language: "bn" | "en";
+    roles: string[];
+  };
+  patient: {
+    id: string;
+    given_name: string;
+    family_name: string;
+    name_bn: string;
+    phone: string;
+    sex: "male" | "female" | "other" | "unknown";
+    birth_date: string | null;
+    estimated_age: number | null;
+    area: import("../../auth/types").AreaHierarchy | null;
+  } | null;
+  practitioner: {
+    id: string;
+    registration_number: string;
+    name: string;
+    name_bn: string;
+    designation: string;
+    qualifications: string;
+    tier: "medical_officer" | "specialist" | "senior" | "professor";
+    facility: {
+      id: string;
+      name: string;
+      name_bn: string;
+      area: import("../../auth/types").AreaHierarchy | null;
+    } | null;
+    specialty_codes: string[];
+    specialties: { id: string; code: string; name_en: string; name_bn: string }[];
+  } | null;
+}
+
+export interface ProfileUpdatePayload {
+  preferred_language?: "bn" | "en";
+  given_name?: string;
+  family_name?: string;
+  name_bn?: string;
+  phone?: string | null;
+  sex?: "male" | "female" | "other" | "unknown";
+  birth_date?: string | null;
+  estimated_age?: number | null;
+  area_id?: string | null;
+  practitioner_name?: string;
+  practitioner_name_bn?: string;
+  designation?: string;
+  qualifications?: string;
+  tier?: "medical_officer" | "specialist" | "senior" | "professor";
+  specialty_codes?: string[];
+}
+
+export function useProfile(enabled = true) {
+  return useGet<UserProfileResponse>(["auth", "profile"], "/auth/profile", enabled);
+}
+
+export function useUpdateProfile() {
+  const api = useApi();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (body: ProfileUpdatePayload) =>
+      (await api.patch<UserProfileResponse>("/auth/profile", { body })).data,
+    onSuccess: (data) => {
+      qc.setQueryData(["auth", "profile"], data);
+      qc.invalidateQueries({ queryKey: ["practitioners"] });
+    },
+  });
 }
 /** Returned once by create, reset-password and reset-mfa. They are never stored or fetched again. */
 export interface OneTimeSecrets { temporary_password?: string; totp_uri?: string }
