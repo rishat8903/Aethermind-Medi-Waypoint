@@ -4,10 +4,9 @@ import type { Locale } from "../../i18n/config";
 import { t } from "../../i18n/format";
 import { CLAIMS } from "../../features/flags";
 import { Hero } from "./Hero";
-import { Audiences, Features, GlobalExpansion, How, Problem, Safety } from "./Sections";
+import { Audiences, Features, GlobalExpansion, How, Safety } from "./Sections";
 import { FinalCall, Footer } from "./Chrome";
 import { SectionFocus, StickyStartBar } from "./Client";
-import { BlurFade } from "../marketing/BlurFade";
 
 export type LandingClaims = { -readonly [K in keyof typeof CLAIMS]: boolean };
 
@@ -22,13 +21,12 @@ export function LandingPage({ locale, claims = CLAIMS }: { locale: Locale; claim
       </a>
       <main id="main">
         <Hero locale={locale} claims={claims} />
-        <BlurFade delay={0.05}><Problem locale={locale} /></BlurFade>
-        <BlurFade delay={0.05}><How locale={locale} /></BlurFade>
-        <BlurFade delay={0.05}><Features locale={locale} claims={claims} /></BlurFade>
-        <BlurFade delay={0.05}><Safety locale={locale} claims={claims} /></BlurFade>
-        <BlurFade delay={0.05}><Audiences locale={locale} claims={claims} /></BlurFade>
-        <BlurFade delay={0.05}><GlobalExpansion locale={locale} /></BlurFade>
-        <BlurFade delay={0.05}><FinalCall locale={locale} claims={claims} /></BlurFade>
+        <How locale={locale} />
+        <Features locale={locale} claims={claims} />
+        <Safety locale={locale} claims={claims} />
+        <Audiences locale={locale} claims={claims} />
+        <GlobalExpansion locale={locale} />
+        <FinalCall locale={locale} claims={claims} />
       </main>
       <Footer locale={locale} />
       <StickyStartBar

@@ -83,23 +83,7 @@ export function PhoneMockup({
         })}
       </div>
 
-      <motion.div
-        initial={false}
-        animate={
-          prefersReduced
-            ? { opacity: 1 }
-            : { opacity: 1, y: [0, -6, 0] }
-        }
-        transition={
-          prefersReduced
-            ? { duration: 0 }
-            : {
-                opacity: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
-                y: { duration: 6, repeat: Infinity, ease: "easeInOut", delay: 0.5 },
-              }
-        }
-        className="relative w-full"
-      >
+      <div className="relative w-full">
 
         <span aria-hidden="true" className="hidden sm:block absolute -start-[3px] top-24 h-8 w-[3px] rounded-s-control bg-indigo-deep/85" />
         <span aria-hidden="true" className="hidden sm:block absolute -start-[3px] top-36 h-12 w-[3px] rounded-s-control bg-indigo-deep/85" />
@@ -293,7 +277,7 @@ export function PhoneMockup({
             </div>
           </div>
         </div>
-      </motion.div>
+      </div>
     </div>
   );
 }

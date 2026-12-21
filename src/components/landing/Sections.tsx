@@ -139,6 +139,24 @@ export function How({ locale }: { locale: Locale }) {
   return (
     <section id="how" aria-labelledby="how-title" className="bg-sunken">
       <div className={cn(wrap, sectionPad)}>
+        <div className="mb-12 border-b border-line pb-10">
+          <p className="m-0 text-caption font-semibold tracking-wide text-indigo uppercase">
+            {t(locale, "landing.problem.title")}
+          </p>
+          <div className="mt-5 grid gap-6 md:grid-cols-3 md:gap-8">
+            {(["which", "records", "word"] as const).map((k) => (
+              <div key={k} className="flex flex-col gap-1.5">
+                <h3 className="m-0 text-subheading font-semibold text-ink">
+                  {t(locale, `landing.problem.items.${k}.h`)}
+                </h3>
+                <p className="m-0 text-dense leading-relaxed text-ink-muted">
+                  {t(locale, `landing.problem.items.${k}.p`)}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+
         <SectionTitle id="how-title">{L("title")}</SectionTitle>
         <TracingBeam className="mt-12 md:ms-6">
           <ol className="m-0 flex list-none flex-col p-0">
@@ -161,13 +179,11 @@ export function How({ locale }: { locale: Locale }) {
                     {t(locale, `holderName.${holders[i]}`)}
                   </span>
                 </div>
-                <BlurFade delay={i * 0.06} className="flex flex-col gap-3.5">
+                <div className="flex flex-col gap-3.5">
                   <h3 className="m-0 text-heading font-semibold text-ink">{L(`steps.${k}.title`)}</h3>
                   <p className="m-0 max-w-xl text-body leading-relaxed text-ink-muted">{L(`steps.${k}.text`)}</p>
-                  <div className="transition-transform duration-[var(--motion-state-duration)] ease-[var(--motion-state-easing)] group-hover:-translate-y-0.5">
-                    {visual[k]}
-                  </div>
-                </BlurFade>
+                  <div>{visual[k]}</div>
+                </div>
               </li>
             ))}
           </ol>
@@ -175,7 +191,7 @@ export function How({ locale }: { locale: Locale }) {
         <div className="mt-12 max-w-2xl">
           <Alert tone="attention" title={L("alert")} />
         </div>
-        <div className="mt-14">
+        <div className="mt-16 border-t border-line pt-12">
           <TriagePipeline locale={locale} />
         </div>
       </div>
@@ -196,8 +212,6 @@ export function Features({ locale, claims }: { locale: Locale; claims: LandingCl
     </>
   );
   const a = claims.voice ? "voice" : "typed";
-  const tileMotion =
-    "transition-transform duration-[var(--motion-state-duration)] ease-[var(--motion-state-easing)] hover:-translate-y-0.5";
 
   return (
     <section id="features" aria-labelledby="features-title" className="bg-paper">
@@ -207,10 +221,7 @@ export function Features({ locale, claims }: { locale: Locale; claims: LandingCl
         <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-12">
           <Tile
             tone="wash"
-            className={cn(
-              "flex flex-col justify-between gap-6 border-0 p-7 sm:p-8 md:col-span-2 lg:order-1 lg:col-span-7 lg:row-span-2",
-              tileMotion,
-            )}
+            className="flex flex-col justify-between gap-6 border-0 p-7 sm:p-8 md:col-span-2 lg:col-span-7 lg:row-span-2"
           >
             <div>
               <span className="mb-5 inline-flex size-11 items-center justify-center rounded-pill bg-surface text-indigo">
@@ -226,7 +237,7 @@ export function Features({ locale, claims }: { locale: Locale; claims: LandingCl
             </div>
           </Tile>
 
-          <Tile className={cn("flex flex-col justify-between gap-5 border-0 bg-sunken p-7 lg:order-2 lg:col-span-5", tileMotion)}>
+          <Tile className="flex flex-col justify-between gap-5 border-0 bg-sunken p-7 lg:col-span-5">
             <div>
               <span className="mb-5 inline-flex size-11 items-center justify-center rounded-pill bg-surface text-indigo">
                 <Route aria-hidden className="size-5" />
@@ -238,7 +249,7 @@ export function Features({ locale, claims }: { locale: Locale; claims: LandingCl
             </div>
           </Tile>
 
-          <Tile className={cn("flex flex-col justify-between gap-5 border-0 bg-sunken p-7 lg:order-3 lg:col-span-5", tileMotion)}>
+          <Tile className="flex flex-col justify-between gap-5 border-0 bg-sunken p-7 lg:col-span-5">
             <div>
               <span className="mb-5 inline-flex size-11 items-center justify-center rounded-pill bg-surface text-positive">
                 <ShieldCheck aria-hidden className="size-5" />
@@ -249,12 +260,9 @@ export function Features({ locale, claims }: { locale: Locale; claims: LandingCl
 
           <Tile
             tone="brand"
-            className={cn(
-              "flex flex-col justify-between gap-6 p-7 sm:p-8 lg:order-5 lg:col-span-8",
-              tileMotion,
-            )}
+            className="flex flex-col justify-between gap-6 p-7 sm:p-8 md:col-span-2 lg:col-span-12"
           >
-            <div>
+            <div className="max-w-2xl">
               <span className="mb-5 inline-flex size-11 items-center justify-center rounded-pill bg-surface/10 text-paddy">
                 <ArrowLeftRight aria-hidden className="size-5" />
               </span>
@@ -283,20 +291,8 @@ export function Features({ locale, claims }: { locale: Locale; claims: LandingCl
             </ol>
           </Tile>
 
-          <Tile className={cn("flex flex-col justify-between gap-5 border-0 bg-sunken p-7 lg:order-4 lg:col-span-4", tileMotion)}>
-            <div>
-              <span className="mb-5 inline-flex size-11 items-center justify-center rounded-pill bg-surface text-ochre">
-                <FileCheck2 aria-hidden className="size-5" />
-              </span>
-              {tileCopy("reports")}
-            </div>
-            <div>
-              <StatusBadge entity="document" state="EXTRACTED_UNVERIFIED" tone="draft" locale={locale} />
-            </div>
-          </Tile>
-
           {claims.offlineEmergency && (
-            <Tile className={cn("flex flex-col gap-4 border-0 bg-sunken p-7 sm:p-8 md:col-span-2 lg:order-6 lg:col-span-12", tileMotion)}>
+            <Tile className="flex flex-col gap-4 border-0 bg-sunken p-7 sm:p-8 md:col-span-2 lg:col-span-12">
               <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
                 <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-pill bg-signal-wash text-signal">
                   <WifiOff aria-hidden className="size-5" />
@@ -367,81 +363,49 @@ export function Safety({ locale, claims }: { locale: Locale; claims: LandingClai
   );
 }
 
-export function Audiences({ locale, claims }: { locale: Locale; claims: LandingClaims }) {
-  const P = (k: string) => t(locale, `landing.audiences.patient.${k}`);
+export function Audiences({ locale }: { locale: Locale; claims: LandingClaims }) {
   const S = (k: string) => t(locale, `landing.audiences.staff.${k}`);
   return (
-    <section id="for-doctors" aria-labelledby="for-doctors-title" className="relative overflow-hidden bg-paper">
-      <EditorialWave />
-      <div className={cn(wrap, sectionPad, "relative z-10")}>
-        <h2 id="for-doctors-title" className="sr-only">
-          {S("title")}
-        </h2>
-        <div className="grid gap-6 md:grid-cols-2">
-          <div className="flex flex-col justify-between gap-7 rounded-[28px] bg-indigo-wash p-8 sm:p-10">
-            <div className="flex flex-col gap-5">
-              <h3 className="m-0 font-serif text-title tracking-[-0.02em] text-ink">{P("title")}</h3>
-              <ul className="m-0 flex list-none flex-col gap-3 p-0 text-body text-ink">
-                {(["words", "find", "see", "control"] as const).map((k) => (
-                  <li key={k} className="flex items-start gap-3">
-                    <span className="mt-1 flex size-5 shrink-0 items-center justify-center rounded-pill bg-surface text-indigo">
-                      <Check aria-hidden className="size-3.5" strokeWidth={2.5} />
-                    </span>
-                    <span>{P(`points.${k}`)}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <a
-                href={`/${locale}/triage${claims.voice ? "?mode=voice" : ""}`}
-                className={buttonVariants({
-                  size: "lg",
-                  className: "group w-full sm:w-fit",
-                })}
-              >
-                {claims.voice && <Mic aria-hidden className="size-5 shrink-0" />}
-                <span>{claims.voice ? t(locale, "patient.startTalking") : t(locale, "shell.describeProblem")}</span>
-                {!claims.voice && (
-                  <ArrowRight
-                    aria-hidden
-                    className="size-4 shrink-0 transition-transform duration-[var(--motion-state-duration)] group-hover:translate-x-1"
-                  />
-                )}
-              </a>
-            </div>
+    <section id="for-doctors" aria-labelledby="for-doctors-title" className="bg-paper">
+      <div className={cn(wrap, sectionPad)}>
+        <div className="grid gap-8 rounded-[28px] bg-brand p-8 text-brand-foreground sm:p-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
+          <div className="flex flex-col gap-5">
+            <h2
+              id="for-doctors-title"
+              tabIndex={-1}
+              className="m-0 font-serif text-title tracking-[-0.02em] text-balance text-brand-foreground outline-none md:text-[36px] md:leading-[1.15]"
+            >
+              {S("title")}
+            </h2>
+            <ul className="m-0 grid list-none gap-3.5 p-0 text-body leading-relaxed text-brand-foreground/90">
+              {(["queue", "drafts", "ack", "emergency"] as const).map((k) => (
+                <li key={k} className="flex items-start gap-3">
+                  <span aria-hidden="true" className="mt-2 size-2 shrink-0 rounded-pill bg-paddy" />
+                  <span>{S(`points.${k}`)}</span>
+                </li>
+              ))}
+            </ul>
           </div>
-
-          <div className="flex flex-col justify-between gap-7 rounded-[28px] bg-sunken p-8 sm:p-10">
-            <div className="flex flex-col gap-5">
-              <h3 className="m-0 text-heading font-semibold text-ink">{S("title")}</h3>
-              <ul className="m-0 flex list-none flex-col gap-3 p-0 text-dense leading-relaxed text-ink">
-                {(["queue", "drafts", "ack", "emergency"] as const).map((k) => (
-                  <li key={k} className="flex items-start gap-3">
-                    <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-pill bg-indigo" />
-                    <span>{S(`points.${k}`)}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="flex flex-wrap items-center gap-4 pt-1">
+          <div className="flex flex-col gap-4 rounded-[20px] border border-surface/15 bg-surface/5 p-6 sm:p-7">
+            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
               <a
                 href={`/${locale}/login/staff`}
                 className={buttonVariants({
-                  variant: "secondary",
-                  size: "md",
+                  variant: "on-brand",
+                  size: "lg",
+                  className: "w-full sm:w-auto",
                 })}
               >
                 {t(locale, "shell.staffSignIn")}
               </a>
               <a
                 href={`/${locale}/access`}
-                className="group inline-flex min-h-11 items-center gap-1.5 text-dense font-semibold text-indigo underline underline-offset-4 transition-colors hover:text-indigo-hover"
+                className="group inline-flex min-h-11 items-center justify-center gap-1.5 px-2 text-body font-semibold text-paddy underline underline-offset-4 transition-opacity hover:opacity-85 sm:justify-start"
               >
                 <span>{S("access")}</span>
                 <ArrowRight
                   aria-hidden
-                  className="size-3.5 shrink-0 transition-transform duration-[var(--motion-state-duration)] group-hover:translate-x-1"
+                  className="size-4 shrink-0 transition-transform duration-[var(--motion-state-duration)] group-hover:translate-x-1"
                 />
               </a>
             </div>

@@ -12,9 +12,14 @@
     "label": "Page sections"
   },
   "hero": {
-    "headline": "Your care, handed over properly.",
-    "text": "Describe your problem in Bangla or English. We guide you to a suitable doctor, and you can always see who has your request.",
-    "sample": "App preview",
+    "eyebrow": "Healthcare guidance in Bangla & English",
+    "headline": "Not sure which doctor to see?",
+    "text": "Describe how you feel in Bangla or English. We guide you to a suitable doctor, and you can see who has your request at every step.",
+    "secondary": "See how it works",
+    "sample": "Example preview",
+    "routeStart": "Describe symptoms",
+    "routeCurrent": "With Dr. Rahima Khatun",
+    "routeEnd": "Confirmed",
     "sampleDoctor": "Dr. Rahima Khatun",
     "sampleFacility": "Tangail District Hospital",
     "samplePurpose": "Referral to a specialist",
@@ -67,6 +72,7 @@
       }
     },
     "pipeline": {
+      "disclosure": "Under the hood: how the guide checks medical reference books",
       "eyebrow": "Medical Knowledge RAG Pipeline",
       "title": "How the voice guide decides from medical reference books",
       "subtitle": "Every symptom you share is screened by fixed danger-sign rules first, then matched against approved medical book passages so the voice guide only speaks verified guidance.",
