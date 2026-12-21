@@ -64,7 +64,7 @@ class FacilityDirectorySerializer(serializers.ModelSerializer):
         model = Facility
         fields = ["id", "name", "name_bn", "type", "area_name", "area_name_bn", "address", "phone", "services", "latest_capacity"]
 
-    def get_latest_capacity(self, obj):
+    def get_latest_capacity(self, obj) -> dict | None:
         latest = obj.capacity_reports.first()
         if latest:
             return CapacityReportSerializer(latest).data
@@ -92,7 +92,7 @@ class PractitionerDirectorySerializer(serializers.ModelSerializer):
             "proximity",
         ]
 
-    def get_specialties(self, obj):
+    def get_specialties(self, obj) -> list[dict]:
         roles = [r for r in obj.roles.all() if r.active and r.specialty_id]
         seen = set()
         out = []
@@ -110,7 +110,7 @@ class PractitionerDirectorySerializer(serializers.ModelSerializer):
             )
         return out
 
-    def get_facilities(self, obj):
+    def get_facilities(self, obj) -> list[dict]:
         roles = [r for r in obj.roles.all() if r.active and r.facility_id]
         seen = set()
         out = []
@@ -132,7 +132,7 @@ class PractitionerDirectorySerializer(serializers.ModelSerializer):
             )
         return out
 
-    def get_proximity(self, obj):
+    def get_proximity(self, obj) -> dict | None:
         reference_area = self.context.get("reference_area")
         if not reference_area:
             return None

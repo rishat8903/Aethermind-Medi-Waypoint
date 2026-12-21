@@ -22,7 +22,7 @@ class ClinicalOrderSerializer(serializers.ModelSerializer):
             "created_at",
         ]
 
-    def get_ordered_by_name(self, obj):
+    def get_ordered_by_name(self, obj) -> str | None:
         if not obj.ordered_by:
             return None
         return getattr(obj.ordered_by, "name", None) or obj.ordered_by.email

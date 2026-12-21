@@ -57,13 +57,13 @@ class AppointmentSerializer(serializers.ModelSerializer):
             "updated_at",
         ]
 
-    def get_allowed_actions(self, obj):
+    def get_allowed_actions(self, obj) -> list[str]:
         request = self.context.get("request")
         user = getattr(request, "user", None) if request else None
         obj.TRANSITIONS = APPOINTMENT_TRANSITIONS
         return compute_allowed_actions(obj, user)
 
-    def get_history(self, obj):
+    def get_history(self, obj) -> list[dict]:
         entries = HistoryEntry.objects.filter(
             aggregate_type=obj._meta.model_name,
             aggregate_id=obj.public_id,

@@ -67,7 +67,7 @@ class AdminDoctorRoleSerializer(serializers.ModelSerializer):
             "leave_days",
         ]
 
-    def get_sessions(self, obj):
+    def get_sessions(self, obj) -> list[dict]:
         return ChamberSessionSerializer(obj.chamber_sessions.filter(active=True).order_by("weekday", "start_time"), many=True).data
 
 
@@ -128,10 +128,10 @@ class SerialRowSerializer(serializers.ModelSerializer):
             "created_at",
         ]
 
-    def get_patient_name(self, obj):
+    def get_patient_name(self, obj) -> str:
         return obj.contact_name or obj.patient.given_name
 
-    def get_phone(self, obj):
+    def get_phone(self, obj) -> str:
         return obj.contact_phone or obj.patient.phone
 
 

@@ -46,7 +46,7 @@ class KnowledgeDocumentSerializer(serializers.ModelSerializer):
             "retired_at", "created_at",
         ]
 
-    def get_approved_by_name(self, obj):
+    def get_approved_by_name(self, obj) -> str | None:
         return (obj.approved_by.display_name or obj.approved_by.email) if obj.approved_by else None
 
 

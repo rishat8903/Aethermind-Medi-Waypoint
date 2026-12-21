@@ -38,13 +38,13 @@ class PatientSerializer(serializers.ModelSerializer):
             "updated_at",
         ]
 
-    def get_system_id(self, obj):
+    def get_system_id(self, obj) -> str | None:
         for ident in obj.identifiers.all():
             if ident.system == "system_id":
                 return ident.value
         return None
 
-    def get_has_account(self, obj):
+    def get_has_account(self, obj) -> bool:
         return hasattr(obj, "account") and obj.account is not None
 
 

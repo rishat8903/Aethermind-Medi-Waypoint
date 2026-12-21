@@ -2,6 +2,8 @@ import sys
 from .base import *
 
 DEBUG = True
+# Local/dev: show the seed demo accounts on /api/docs/ so they can be tried right away.
+API_DOCS_DEMO_ACCOUNTS = env.bool("API_DOCS_DEMO_ACCOUNTS", default=True)
 ALLOWED_HOSTS = ["*"]
 
 CSRF_TRUSTED_ORIGINS = [

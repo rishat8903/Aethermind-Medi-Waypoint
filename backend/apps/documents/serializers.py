@@ -51,17 +51,17 @@ class DocumentSerializer(serializers.ModelSerializer):
     def _latest_job(self, obj):
         return obj.extraction_jobs.order_by("-created_at").first()
 
-    def get_ai_report(self, obj):
+    def get_ai_report(self, obj) -> dict | None:
         job = self._latest_job(obj)
         if not job or not job.ai_report:
             return None
         return job.ai_report
 
-    def get_fields_count(self, obj):
+    def get_fields_count(self, obj) -> int:
         job = self._latest_job(obj)
         return job.fields.exclude(status="rejected").count() if job else 0
 
-    def get_positive_count(self, obj):
+    def get_positive_count(self, obj) -> int:
         job = self._latest_job(obj)
         if not job:
             return 0
@@ -69,7 +69,7 @@ class DocumentSerializer(serializers.ModelSerializer):
             interpretation__in=("positive", "abnormal", "high", "low")
         ).count()
 
-    def get_uploaded_by_role(self, obj):
+    def get_uploaded_by_role(self, obj) -> str:
         user = obj.uploaded_by
         if not user:
             return "system"

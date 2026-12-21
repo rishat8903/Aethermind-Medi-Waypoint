@@ -177,18 +177,77 @@ REST_FRAMEWORK = {
     "EXCEPTION_HANDLER": "apps.common.exception_handler.custom_exception_handler",
     "DEFAULT_PAGINATION_CLASS": "apps.common.pagination.CursorPagination",
     "PAGE_SIZE": 20,
-    "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
+    "DEFAULT_SCHEMA_CLASS": "apps.common.schema.AutoSchema",
 }
 
 # drf-spectacular OpenAPI 3.1 configuration
 SPECTACULAR_SETTINGS = {
     "TITLE": "Medi Waypoint API",
-    "DESCRIPTION": "Healthcare referral, triage, and scheduling API for Bangladesh",
+    "DESCRIPTION": (
+        "Healthcare referral, triage, and scheduling API for Bangladesh. "
+        "Authentication uses a Django session cookie (`sessionid`) set by `POST /api/v1/auth/login`."
+    ),
     "VERSION": "1.0.0",
     "SERVE_INCLUDE_SCHEMA": False,
     "OAS_VERSION": "3.1.0",
     "COMPONENT_SPLIT_REQUEST": True,
+    # One name per shared choice set, instead of generated names like Sex30eEnum.
+    "ENUM_NAME_OVERRIDES": {
+        "LanguageEnum": ["bn", "en"],
+        "UserLanguageEnum": "apps.accounts.models.User.LANGUAGE_CHOICES",
+        "SexEnum": ["male", "female", "other", "unknown"],
+        "PatientSexEnum": "apps.identity.models.Patient.SEX_CHOICES",
+        "PractitionerTierEnum": "apps.organizations.models.Practitioner.TIER_CHOICES",
+        "ProfileTierEnum": ["medical_officer", "specialist", "senior", "professor"],
+        "AppointmentStateEnum": "apps.scheduling.models.Appointment.STATE_CHOICES",
+        "ReferralUrgencyEnum": "apps.referrals.models.Referral.URGENCY_CHOICES",
+        "WellnessEntrySourceEnum": "apps.wellness.models.SOURCE_CHOICES",
+        "WellnessGoalEnum": "apps.wellness.models.GOAL_CHOICES",
+        "WellnessGoalInputEnum": ["sleep", "activity", "nutrition", "hydration", "routine"],
+    },
+    "SWAGGER_UI_SETTINGS": {
+        "persistAuthorization": True,
+        "withCredentials": True,
+        "displayRequestDuration": True,
+        "filter": True,
+        "tryItOutEnabled": True,
+    },
+    "POSTPROCESSING_HOOKS": [
+        "drf_spectacular.hooks.postprocess_schema_enums",
+        "apps.common.schema.docs_intro_hook",
+    ],
+    "TAGS": [
+        {"name": "Authentication", "description": "Sign in, sign out and the current user. Start here."},
+        {"name": "Health", "description": "Service health. Public."},
+        {"name": "Directory", "description": "Areas, specialties, facilities and doctors. Any account."},
+        {"name": "Patients", "description": "Patient registry. Doctor or staff; a patient sees only their own record."},
+        {"name": "Clinical records", "description": "Charts, encounters, observations and orders. Doctor or staff."},
+        {"name": "Documents", "description": "Uploaded reports, OCR and prior results. Patient (own) or doctor."},
+        {"name": "Consent", "description": "Consent requests and grants. Patient grants; clinicians request."},
+        {"name": "Scheduling", "description": "Slots, appointments and serials. Patient books; staff and doctors manage."},
+        {"name": "Referrals", "description": "Referral workflow. Doctor; patients see their own."},
+        {"name": "Triage", "description": "AI triage sessions (patient) and call review (admin)."},
+        {"name": "Emergency department", "description": "ED visits. Doctor or staff."},
+        {"name": "Wellness", "description": "Personal wellness check-ins and meals. Patient."},
+        {"name": "Billing", "description": "Plans (public) and subscriptions (patient)."},
+        {"name": "Reviews", "description": "Doctor reviews. Patients write; admins moderate."},
+        {"name": "Notifications", "description": "The signed-in user's notifications. Any account."},
+        {"name": "AI assistant", "description": "In-app assistant commands. Any account."},
+        {"name": "Audit", "description": "Audit trail. Admin, or a patient for their own events."},
+        {"name": "Admin", "description": "Facility and platform administration. Admin."},
+        {"name": "Knowledge base", "description": "Hospital knowledge base for the AI agents. Admin (platform admin for documents)."},
+    ],
 }
+
+# API docs (/api/docs/, /api/redoc/, /api/schema/) are always on when DEBUG is on.
+# With DEBUG off they are off unless API_DOCS_ENABLED=true is set.
+API_DOCS_ENABLED = env.bool("API_DOCS_ENABLED", default=DEBUG)
+# Show the seed demo accounts (and their shared password) on the docs page and in the
+# login examples. Only for a throwaway demo database: turning it on in a deployed
+# environment publishes those passwords. Off unless set; config/settings/local.py turns it on.
+API_DOCS_DEMO_ACCOUNTS = env.bool("API_DOCS_DEMO_ACCOUNTS", default=False)
+# The password seed_bangladesh gives every seeded account (its --password default).
+API_DOCS_DEMO_PASSWORD = env.str("API_DOCS_DEMO_PASSWORD", default="Password123!")
 
 # Media and Object Storage (DEPLOYMENT §6)
 MEDIA_ROOT = BASE_DIR / "media"

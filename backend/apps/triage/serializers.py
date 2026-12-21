@@ -57,16 +57,16 @@ class TriageSessionSerializer(serializers.ModelSerializer):
             "ended_at",
         ]
 
-    def get_interview(self, obj):
+    def get_interview(self, obj) -> dict:
         from .dialogue import MAX_ANSWERS, TARGET_ANSWERS
         return {"target": TARGET_ANSWERS, "max": MAX_ANSWERS}
 
-    def get_turns(self, obj):
+    def get_turns(self, obj) -> list[dict]:
         if self.context.get("clinician_view"):
             return []
         return TurnSerializer(obj.turns.all(), many=True).data
 
-    def get_allowed_actions(self, obj):
+    def get_allowed_actions(self, obj) -> list[str]:
         if self.context.get("clinician_view"):
             return []
         request = self.context.get("request")
