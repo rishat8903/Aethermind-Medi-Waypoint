@@ -30,7 +30,7 @@ import type {
   AssistantMessage,
   AssistantRoleArea,
 } from "./types";
-import { speakText, stopSpeaking, useVoiceCommand } from "./useVoiceCommand";
+import { stopSpeaking, useVoiceCommand, type VapiVoiceCredentials } from "./useVoiceCommand";
 
 const PATIENT_CHIPS: Array<{ en: string; bn: string }> = [
   { en: "Schedule ride for my visit", bn: "ডাক্তারের কাছে রাইড বুক করো" },
@@ -115,6 +115,7 @@ export function MusaidAiWidget({
   messagesRef.current = messages;
   const chatOpenRef = useRef(chatOpen);
   chatOpenRef.current = chatOpen;
+  const speakRef = useRef<(text: string, lang: Locale, callbacks?: { onStart?: () => void; onEnd?: () => void }) => void>(() => {});
   const stopVoiceRef = useRef<() => void>(() => {});
 
   useEffect(() => {
@@ -147,7 +148,7 @@ export function MusaidAiWidget({
 
   const speakWithEchoGuard = useCallback((replyText: string, lang: Locale) => {
     if (!replyText.trim()) return;
-    speakText(replyText, lang, {
+    speakRef.current(replyText, lang, {
       onStart: () => setSpeaking(true),
       onEnd: () => setSpeaking(false),
     });
@@ -289,16 +290,24 @@ export function MusaidAiWidget({
     [roleArea],
   );
 
+  const loadVoiceCredentials = useCallback(
+    async () => (await api.get<VapiVoiceCredentials>("/ai/assistant/voice")).data,
+    [api],
+  );
+
   const voice = useVoiceCommand({
     voiceLang,
+    busy,
     paused: busy || speaking || chatOpen,
     initialActive: initialVoiceActive,
+    loadCredentials: loadVoiceCredentials,
     onActiveChange: handleVoiceActiveChange,
     onFinalTranscript: (transcript) => {
       void sendCommand(transcript, "voice");
     },
   });
 
+  speakRef.current = voice.speak;
   stopVoiceRef.current = voice.stopSession;
 
   async function handleConfirm(msgId: string, conf: AssistantConfirmation) {
@@ -436,6 +445,7 @@ export function MusaidAiWidget({
           aria-label="Musa'id AI voice status"
           data-testid="musaid-voice-overlay"
           data-voice-active={voice.sessionActive ? "true" : "false"}
+          data-voice-mode={voice.mode ?? "off"}
           className={cn(
             "w-[min(356px,calc(100vw-24px))] rounded-[18px] border bg-surface p-3.5 shadow-float",
             voiceToastMsg?.emergency
