@@ -31,6 +31,7 @@ class AppointmentSerializer(serializers.ModelSerializer):
     original_slot = SlotSerializer(read_only=True, allow_null=True)
     allowed_actions = serializers.SerializerMethodField()
     history = serializers.SerializerMethodField()
+    active_ride = serializers.SerializerMethodField()
 
     class Meta:
         model = Appointment
@@ -53,9 +54,29 @@ class AppointmentSerializer(serializers.ModelSerializer):
             "pending_action",
             "allowed_actions",
             "history",
+            "active_ride",
             "created_at",
             "updated_at",
         ]
+
+    def get_active_ride(self, obj):
+        from apps.rides.models import RideBooking
+        from apps.rides.serializers import RideSummarySerializer
+
+        ride = (
+            RideBooking.objects.select_related("driver")
+            .filter(appointment=obj, state__in=RideBooking.ACTIVE_STATES)
+            .order_by("-created_at")
+            .first()
+        )
+        if not ride:
+            ride = (
+                RideBooking.objects.select_related("driver")
+                .filter(appointment=obj, state="COMPLETED")
+                .order_by("-updated_at")
+                .first()
+            )
+        return RideSummarySerializer(ride).data if ride else None
 
     def get_allowed_actions(self, obj):
         request = self.context.get("request")

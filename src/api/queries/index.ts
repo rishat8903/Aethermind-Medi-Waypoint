@@ -27,4 +27,8 @@ export const queryKeys = {
   edVisits: (state?: string) => ["edVisits", state ?? "all"] as const,
   edVisit: (id: string) => ["edVisit", id] as const,
   encounterOrders: (encounterId: string) => ["encounters", encounterId, "orders"] as const,
+  rides: (filters?: Record<string, string>) => ["rides", "list", filters ?? {}] as const,
+  ride: (id: string) => ["rides", "detail", id] as const,
+  adminRidesOverview: ["rides", "admin", "overview"] as const,
+  adminRideDrivers: ["rides", "admin", "drivers"] as const,
 };
