@@ -98,6 +98,8 @@ LOCAL_APPS = [
     "apps.records",
     "apps.documents",
     "apps.triage",
+    "apps.wellness",
+    "apps.billing",
     "apps.fhir",
     "apps.ai",
     "apps.emergency_dept",
@@ -229,6 +231,7 @@ VOICE_PROVIDER = _clean_env_val(env("VOICE_PROVIDER", default="placeholder"))
 VAPI_PUBLIC_KEY = _clean_env_val(env("VAPI_PUBLIC_KEY", default=""))
 VAPI_PRIVATE_KEY = _clean_env_val(env("VAPI_PRIVATE_KEY", default=""))
 VAPI_ASSISTANT_ID = _clean_env_val(env("VAPI_ASSISTANT_ID", default=""))
+VAPI_WELLNESS_ASSISTANT_ID = _clean_env_val(env("VAPI_WELLNESS_ASSISTANT_ID", default=""))
 VAPI_WEBHOOK_SECRET = _clean_env_val(env("VAPI_WEBHOOK_SECRET", default=""))
 
 # Scheduled-job policies (BACKEND §7.2). 0 means the job does nothing. These are policy decisions that are still

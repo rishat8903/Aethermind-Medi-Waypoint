@@ -1,5 +1,8 @@
+from django.conf import settings
 from rest_framework import permissions, serializers, views
 from rest_framework.response import Response
+
+from apps.common.exceptions import ProviderUnavailableError
 
 from .assistant import execute_confirmed_action, process_assistant_command
 
@@ -60,3 +63,14 @@ class AssistantExecuteView(views.APIView):
             locale=data.get("locale", "en"),
         )
         return Response(result)
+
+
+class AssistantVoiceView(views.APIView):
+    """Vapi web-call credentials for Musa'id voice: Vapi only hears and speaks, Musa'id decides the reply."""
+    permission_classes = [permissions.IsAuthenticated]
+
+    def get(self, request):
+        if not settings.VAPI_PUBLIC_KEY or not settings.VAPI_ASSISTANT_ID:
+            raise ProviderUnavailableError("Voice is not available right now. You can type your command instead.")
+        # The public key is safe in the browser (Vapi restricts it by allowed origins).
+        return Response({"public_key": settings.VAPI_PUBLIC_KEY, "assistant_id": settings.VAPI_ASSISTANT_ID})

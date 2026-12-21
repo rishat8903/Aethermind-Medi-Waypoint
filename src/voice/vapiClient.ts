@@ -24,6 +24,7 @@ type VapiLike = {
     options?: Record<string, unknown>,
   ): Promise<unknown>;
   stop(): void | Promise<void>;
+  say(message: string, endCallAfterSpoken: boolean, interruptionsEnabled: boolean): void;
   setMuted(muted: boolean): void;
   on(event: string, cb: (...args: never[]) => void): void;
   removeAllListeners?(): void;
@@ -141,6 +142,7 @@ export class VapiVoiceClient implements VoiceClient {
       const assistantId = creds.assistantId;
       if (!assistantId) throw new Error("missing_assistant");
       const { default: Vapi } = await this.loadSdk();
+      if (this.ended) return;
       const vapi = new Vapi(creds.token);
       this.vapi = vapi;
 
@@ -180,6 +182,7 @@ export class VapiVoiceClient implements VoiceClient {
         // Guard against duplicate consecutive final events carrying the exact same text.
         if (this.lastFinalByRole[role] === text) return;
         this.lastFinalByRole[role] = text;
+        this.lastFinalByRole[role === "patient" ? "assistant" : "patient"] = "";
 
         this.emit("caption", {
           role,
@@ -230,9 +233,11 @@ export class VapiVoiceClient implements VoiceClient {
 
       // Disable Krisp WASM client-side noise cancellation (browser WebRTC already applies echo/noise suppression,
       // and Krisp often throws KrispInitError or clips soft Bangla speech).
-      await vapi.start(assistantId, overrides, undefined, undefined, undefined, {
+      const call = await vapi.start(assistantId, overrides, undefined, undefined, undefined, {
         clientSideNoiseCancellationEnabled: false,
       });
+      if (this.ended) await vapi.stop();
+      else if (call === null) throw new Error("call_start_failed");
     } catch (err) {
       if (this.ended) return;
       const info = describeVapiError(err);
@@ -242,6 +247,13 @@ export class VapiVoiceClient implements VoiceClient {
         message: info.detail || "Could not start the call.",
       });
       this.emit("state", "connection_lost");
+    }
+  }
+
+  speakReply(text: string): void {
+    if (!this.ended) {
+      this.lastFinalByRole.patient = "";
+      this.vapi?.say(text, false, true);
     }
   }
 

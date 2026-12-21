@@ -505,6 +505,10 @@ def _classify_patient_deterministic(text: str, current_path: str) -> Optional[Di
     if re.search(r"\b(find.*doctor|doctors?\s*tab|open doctors|go to doctors|nearest doctor|book.*doctor|browse doctors)\b|(ডাক্তার\s*(?:খোঁজ|খুঁজ|দেখাও|ট্যাব)|daktar)", low, re.I):
         return {"intent": "find_doctors", "params": {"specialty_obj": spec, "area_obj": area}}
 
+    # Wellness meal diary draft (confirmation-gated; Layer 0 emergency check always runs first)
+    if re.search(r"\b(log meal|add meal|meal diary|log my meal|i ate)\b|(খাবার\s*লগ|খাবারের\s*ডায়েরি|খেয়েছি)", low, re.I):
+        return {"intent": "log_meal_draft", "params": {"raw_text": (text or "").strip()}}
+
     # Simple tab navigations
     if re.search(r"\b(rides?|medi-?ride|transport|my rides)\b|(রাইড|যাতায়াত)", low, re.I):
         return {"intent": "navigate_rides", "params": {}}
@@ -585,6 +589,38 @@ def _handle_patient_command(user, text: str, ui_locale: str, current_path: str, 
 
     intent = classified["intent"]
     params = classified.get("params") or {}
+
+    if intent == "log_meal_draft":
+        raw_text = (params.get("raw_text") or text or "").strip()[:300]
+        low_meal = raw_text.lower()
+        meal_type = "lunch"
+        if any(k in low_meal for k in ("breakfast", "সকাল", "নাস্তা")):
+            meal_type = "breakfast"
+        elif any(k in low_meal for k in ("dinner", "রাত")):
+            meal_type = "dinner"
+        elif any(k in low_meal for k in ("snack", "বিকেল")):
+            meal_type = "snack"
+        return _build_response(
+            reply=(
+                f"আপনার খাবারের ডায়েরিতে «{raw_text}» (পরিমাণ আনুমানিক) সংরক্ষণ করতে নিশ্চিত করুন।"
+                if is_bn
+                else f"Please confirm saving \"{raw_text}\" (portion uncertain) to your personal meal diary."
+            ),
+            lang=lang,
+            role_area="patient",
+            intent="log_meal_draft",
+            confirmation={
+                "action_type": "log_wellness_meal",
+                "title": "খাবার সংরক্ষণ নিশ্চিত করুন" if is_bn else "Confirm meal diary entry",
+                "description": raw_text,
+                "confirm_label": "সংরক্ষণ করুন" if is_bn else "Save meal",
+                "params": {
+                    "description": raw_text,
+                    "meal_type": meal_type,
+                    "portion_certainty": "uncertain",
+                },
+            },
+        )
 
     if intent == "out_of_scope":
         return _build_response(
@@ -2120,6 +2156,40 @@ def execute_confirmed_action(
         if action_type == "revoke_consent":
             revoke_consent(user, params.get("consent_id"), request_id=request_id)
             return {"ok": True, "reply": "রেকর্ড শেয়ার বন্ধ করা হয়েছে।" if is_bn else "Record sharing access revoked.", "refresh": ["consents"]}
+
+        if action_type == "log_wellness_meal":
+            from apps.common.exceptions import ConsentRequiredError
+            from apps.wellness.models import MealEntry, WellnessProfile
+
+            profile = WellnessProfile.objects.filter(patient=patient, opted_in=True).first()
+            if not profile:
+                raise ConsentRequiredError("Opt in to personal wellness check-ins before saving a meal.")
+            description = str(params.get("description") or "").strip()[:300]
+            if not description:
+                raise ValidationError("Meal description is required.")
+            meal_type = params.get("meal_type") if params.get("meal_type") in {"breakfast", "lunch", "dinner", "snack"} else "lunch"
+            meal = MealEntry.objects.create(
+                patient=patient,
+                observed_date=timezone.localdate(),
+                meal_type=meal_type,
+                description=description,
+                portion_certainty="uncertain",
+                source="patient_manual",
+            )
+            record_audit_event(
+                action="wellness.meal.created",
+                object_type="MealEntry",
+                object_id=str(meal.public_id),
+                actor_user=user,
+                actor_role="patient",
+                patient_id=str(patient.public_id),
+                request_id=request_id,
+            )
+            return {
+                "ok": True,
+                "reply": "খাবারের ডায়েরিতে সংরক্ষিত হয়েছে।" if is_bn else "Saved to your meal diary.",
+                "refresh": ["wellness"],
+            }
 
         raise PermissionDeniedError("Action not permitted for patient assistant.")
 
