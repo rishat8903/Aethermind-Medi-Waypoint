@@ -1,6 +1,8 @@
+from drf_spectacular.utils import extend_schema, extend_schema_view
+from django.conf import settings
 from django.contrib import admin
-from django.urls import path, include
-from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
+from django.urls import include, path, re_path
+from drf_spectacular.views import SpectacularAPIView, SpectacularRedocView
 from apps.common.views import HealthCheckView
 from apps.scheduling.views import (
     PractitionerSlotsView,
@@ -44,8 +46,6 @@ urlpatterns = [
     path("admin/", admin.site.urls),
     path("health/", HealthCheckView.as_view(), name="health-check-root"),
     path("api/v1/health", HealthCheckView.as_view(), name="health-check"),
-    path("api/v1/schema/", SpectacularAPIView.as_view(), name="schema"),
-    path("api/v1/schema/swagger-ui/", SpectacularSwaggerView.as_view(url_name="schema"), name="swagger-ui"),
     path("api/v1/patients/<uuid:patient_id>/chart", PatientChartView.as_view(), name="canonical-patient-chart"),
     path("api/v1/patients/<uuid:patient_id>/encounters", PatientEncounterListCreateView.as_view(), name="canonical-patient-encounters"),
     path("api/v1/patients/<uuid:patient_id>/results", PatientPriorResultsView.as_view(), name="canonical-patient-results"),
@@ -58,7 +58,7 @@ urlpatterns = [
     path("api/v1/appointments", AppointmentListCreateView.as_view(), name="canonical-appointment-list-create"),
     path("api/v1/appointments/<uuid:public_id>", AppointmentDetailView.as_view(), name="canonical-appointment-detail"),
     path("api/v1/appointments/<uuid:public_id>/actions/<str:action>", AppointmentActionView.as_view(), name="canonical-appointment-action"),
-    path("api/v1/rides", RideListCreateView.as_view(), name="canonical-ride-list-create"),
+    path("api/v1/rides", extend_schema_view(get=extend_schema(operation_id="rides_list_canonical"), post=extend_schema(operation_id="rides_create_canonical"))(type("CanonicalRideListCreateView", (RideListCreateView,), {})).as_view(), name="canonical-ride-list-create"),
     path("api/v1/consent-requests/<uuid:public_id>", ConsentRequestDetailView.as_view(), name="canonical-consent-request-detail"),
     path("api/v1/consent-requests/<uuid:public_id>/grant", GrantConsentRequestView.as_view(), name="canonical-consent-request-grant"),
     path("api/v1/consent-requests/<uuid:public_id>/refuse", RefuseConsentRequestView.as_view(), name="canonical-consent-request-refuse"),
@@ -96,3 +96,17 @@ urlpatterns = [
     path("api/v1/ai/", include("apps.ai.urls")),
     path("api/v1/audit/", include("apps.audit.urls")),
 ]
+
+if settings.DEBUG or getattr(settings, "API_DOCS_ENABLED", False):
+    from apps.common.schema import SwaggerView
+
+    # The trailing slash is optional: the Next.js proxy on :3000 strips it, and a
+    # redirect back to the slash form would loop there.
+    urlpatterns += [
+        re_path(r"^api/schema/?$", SpectacularAPIView.as_view(), name="schema"),
+        re_path(r"^api/docs/?$", SwaggerView.as_view(url_name="schema"), name="swagger-ui"),
+        re_path(r"^api/redoc/?$", SpectacularRedocView.as_view(url_name="schema"), name="redoc"),
+        # Old locations, kept so existing links keep working.
+        path("api/v1/schema/", SpectacularAPIView.as_view(), name="schema-v1"),
+        path("api/v1/schema/swagger-ui/", SwaggerView.as_view(url_name="schema"), name="swagger-ui-v1"),
+    ]
