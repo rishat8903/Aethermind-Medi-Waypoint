@@ -8,6 +8,7 @@ from apps.scheduling.views import (
     AppointmentDetailView,
     AppointmentActionView,
 )
+from apps.rides.views import RideListCreateView
 from apps.records.views import (
     PatientChartView,
     PatientEncounterListCreateView,
@@ -57,6 +58,7 @@ urlpatterns = [
     path("api/v1/appointments", AppointmentListCreateView.as_view(), name="canonical-appointment-list-create"),
     path("api/v1/appointments/<uuid:public_id>", AppointmentDetailView.as_view(), name="canonical-appointment-detail"),
     path("api/v1/appointments/<uuid:public_id>/actions/<str:action>", AppointmentActionView.as_view(), name="canonical-appointment-action"),
+    path("api/v1/rides", RideListCreateView.as_view(), name="canonical-ride-list-create"),
     path("api/v1/consent-requests/<uuid:public_id>", ConsentRequestDetailView.as_view(), name="canonical-consent-request-detail"),
     path("api/v1/consent-requests/<uuid:public_id>/grant", GrantConsentRequestView.as_view(), name="canonical-consent-request-grant"),
     path("api/v1/consent-requests/<uuid:public_id>/refuse", RefuseConsentRequestView.as_view(), name="canonical-consent-request-refuse"),
@@ -81,6 +83,7 @@ urlpatterns = [
     path("api/v1/patients/", include("apps.identity.urls")),
     path("api/v1/directory/", include("apps.directory.urls")),
     path("api/v1/scheduling/", include("apps.scheduling.urls")),
+    path("api/v1/rides/", include("apps.rides.urls")),
     path("api/v1/referrals/", include("apps.referrals.urls")),
     path("api/v1/reputation/", include("apps.reputation.urls")),
     path("api/v1/consents/", include("apps.consent.urls")),

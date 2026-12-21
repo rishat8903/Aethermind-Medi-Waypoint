@@ -33,11 +33,11 @@ import type {
 import { stopSpeaking, useVoiceCommand, type VapiVoiceCredentials } from "./useVoiceCommand";
 
 const PATIENT_CHIPS: Array<{ en: string; bn: string }> = [
-  { en: "Go to Reports", bn: "রিপোর্ট ট্যাবে যাও" },
+  { en: "Schedule ride for my visit", bn: "ডাক্তারের কাছে রাইড বুক করো" },
+  { en: "Where is my ride?", bn: "আমার গাড়ি কোথায়?" },
   { en: "Find nearest Cardiologist", bn: "সবচেয়ে কাছের হৃদরোগের ডাক্তার" },
   { en: "When is my next appointment?", bn: "আমার পরের সাক্ষাৎ কবে?" },
-  { en: "Set my location to Savar", bn: "আমার এলাকা সাভার করো" },
-  { en: "Start symptom check", bn: "সমস্যা জানাতে চাই" },
+  { en: "Go to Reports", bn: "রিপোর্ট ট্যাবে যাও" },
   { en: "Start guide tour", bn: "গাইড ট্যুর চালু করো" },
 ];
 
@@ -52,6 +52,35 @@ const CLINICIAN_CHIPS: Array<{ en: string; bn: string }> = [
 
 function makeId(): string {
   return `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+}
+
+const VOICE_STOP_RE =
+  /^\s*(?:please\s+)?(?:stop(?:\s+listening|\s+voice|\s+musa'?id)?|turn\s+off(?:\s+voice|\s+mic|\s+microphone|\s+musa'?id)?|switch\s+off(?:\s+voice|\s+mic)?|shut\s+off|go\s+to\s+sleep|musa'?id\s+off|mic\s+off|stop\s+now)\s*[.!?]*$|^\s*(?:শোনা\s*বন্ধ\s*(?:করো|করুন)|বন্ধ\s*(?:করো|করুন)|মাইক\s*বন্ধ\s*(?:করো|করুন)|ভয়েস\s*বন্ধ\s*(?:করো|করুন)|থামো|থামুন|bondho\s*koro|mic\s*bondho|voice\s*bondho)\s*[.!?।]*$/i;
+
+function voiceStorageKey(roleArea: AssistantRoleArea): string {
+  return `mw_musaid_voice_active_${roleArea}`;
+}
+
+function readStoredVoiceActive(roleArea: AssistantRoleArea): boolean {
+  if (typeof window === "undefined") return false;
+  try {
+    return window.sessionStorage.getItem(voiceStorageKey(roleArea)) === "1";
+  } catch {
+    return false;
+  }
+}
+
+function writeStoredVoiceActive(roleArea: AssistantRoleArea, active: boolean): void {
+  if (typeof window === "undefined") return;
+  try {
+    if (active) {
+      window.sessionStorage.setItem(voiceStorageKey(roleArea), "1");
+    } else {
+      window.sessionStorage.removeItem(voiceStorageKey(roleArea));
+    }
+  } catch {
+    // Ignore storage quota / private mode restrictions
+  }
 }
 
 export function MusaidAiWidget({
@@ -72,19 +101,22 @@ export function MusaidAiWidget({
   const [chatOpen, setChatOpen] = useState(false);
   const [voiceLang, setVoiceLang] = useState<Locale>(locale);
   const [ttsEnabled, setTtsEnabled] = useState(true);
+  const [speaking, setSpeaking] = useState(false);
   const [inputText, setInputText] = useState("");
   const [busy, setBusy] = useState(false);
   const [voicePendingText, setVoicePendingText] = useState<string | null>(null);
   const [voiceToastId, setVoiceToastId] = useState<string | null>(null);
   const [executingId, setExecutingId] = useState<string | null>(null);
   const [messages, setMessages] = useState<AssistantMessage[]>([]);
+  const [initialVoiceActive] = useState<boolean>(() => readStoredVoiceActive(roleArea));
 
   const endRef = useRef<HTMLDivElement | null>(null);
   const messagesRef = useRef<AssistantMessage[]>([]);
   messagesRef.current = messages;
-  const speakRef = useRef<(text: string, lang: Locale) => void>(() => {});
   const chatOpenRef = useRef(chatOpen);
   chatOpenRef.current = chatOpen;
+  const speakRef = useRef<(text: string, lang: Locale, callbacks?: { onStart?: () => void; onEnd?: () => void }) => void>(() => {});
+  const stopVoiceRef = useRef<() => void>(() => {});
 
   useEffect(() => {
     setVoiceLang(locale);
@@ -114,10 +146,23 @@ export function MusaidAiWidget({
     return () => window.clearTimeout(timer);
   }, [voiceToastMsg, chatOpen]);
 
+  const speakWithEchoGuard = useCallback((replyText: string, lang: Locale) => {
+    if (!replyText.trim()) return;
+    speakRef.current(replyText, lang, {
+      onStart: () => setSpeaking(true),
+      onEnd: () => setSpeaking(false),
+    });
+  }, []);
+
   const dispatchAction = useCallback(
     (action: AssistantAction | null | undefined) => {
       if (!action) return;
       if (action.type === "navigate" && action.href) {
+        // Yield the microphone cleanly when entering the dedicated Voice Triage screen
+        if (action.href.includes("/triage")) {
+          writeStoredVoiceActive(roleArea, false);
+          stopVoiceRef.current();
+        }
         router.push(action.href);
         return;
       }
@@ -151,6 +196,23 @@ export function MusaidAiWidget({
     async (rawText: string, source: "voice" | "chat" = "chat") => {
       const text = rawText.trim();
       if (!text || busy) return;
+
+      // Instant hands-free voice stop command ("Stop listening", "Turn off", "বন্ধ করো", "মাইক বন্ধ করো")
+      if (source === "voice" && VOICE_STOP_RE.test(text)) {
+        writeStoredVoiceActive(roleArea, false);
+        stopVoiceRef.current();
+        setSpeaking(false);
+        const offId = makeId();
+        const offMsg =
+          locale === "bn" || /[\u0980-\u09FF]/.test(text)
+            ? "ভয়েস মোড বন্ধ করা হয়েছে।"
+            : "Continuous voice mode turned off.";
+        setMessages((prev) => [...prev, { id: offId, role: "assistant", text: offMsg }]);
+        if (!chatOpenRef.current) {
+          setVoiceToastId(offId);
+        }
+        return;
+      }
 
       const userMsg: AssistantMessage = { id: makeId(), role: "user", text };
       setMessages((prev) => [...prev, userMsg]);
@@ -196,7 +258,7 @@ export function MusaidAiWidget({
         }
 
         if (ttsEnabled && data.reply) {
-          speakRef.current(data.reply, data.language || voiceLang);
+          speakWithEchoGuard(data.reply, data.language || voiceLang);
         }
         if (data.action) {
           dispatchAction(data.action);
@@ -218,26 +280,43 @@ export function MusaidAiWidget({
         setVoicePendingText(null);
       }
     },
-    [api, busy, dispatchAction, locale, pathname, roleArea, ttsEnabled, voiceLang],
+    [api, busy, dispatchAction, locale, pathname, roleArea, speakWithEchoGuard, ttsEnabled, voiceLang],
+  );
+
+  const handleVoiceActiveChange = useCallback(
+    (active: boolean) => {
+      writeStoredVoiceActive(roleArea, active);
+    },
+    [roleArea],
   );
 
   const loadVoiceCredentials = useCallback(
     async () => (await api.get<VapiVoiceCredentials>("/ai/assistant/voice")).data,
     [api],
   );
+
   const voice = useVoiceCommand({
     voiceLang,
+    busy,
+    paused: busy || speaking || chatOpen,
+    initialActive: initialVoiceActive,
     loadCredentials: loadVoiceCredentials,
+    onActiveChange: handleVoiceActiveChange,
     onFinalTranscript: (transcript) => {
       void sendCommand(transcript, "voice");
     },
   });
+
   speakRef.current = voice.speak;
+  stopVoiceRef.current = voice.stopSession;
 
   async function handleConfirm(msgId: string, conf: AssistantConfirmation) {
     setExecutingId(msgId);
     try {
       if (conf.action_type === "client_sign_out") {
+        writeStoredVoiceActive(roleArea, false);
+        voice.stopSession();
+        setSpeaking(false);
         setMessages((prev) =>
           prev.map((m) => (m.id === msgId ? { ...m, confirmationState: "confirmed" } : m)),
         );
@@ -266,7 +345,7 @@ export function MusaidAiWidget({
         setVoiceToastId(doneId);
       }
       if (ttsEnabled && data.reply) {
-        voice.speak(data.reply, voiceLang);
+        speakWithEchoGuard(data.reply, voiceLang);
       }
       if (data.refresh?.includes("me")) {
         await refreshMe();
@@ -296,26 +375,31 @@ export function MusaidAiWidget({
   }
 
   function handleVoiceButtonClick() {
-    // Voice mode runs strictly hands-free without opening the chatbox.
-    // If the chatbox was open, close it so voice input never blocks the dashboard.
+    // Dynamic continuous voice mode: tap once to turn ON (stays ON across commands & pages
+    // without opening the chatbox), tap again anytime to turn OFF.
     setChatOpen(false);
     voice.setVoiceError(null);
-    if (voice.listening) {
-      voice.stopListening();
+    if (voice.sessionActive) {
+      voice.stopSession();
+      setSpeaking(false);
     } else {
       setVoiceToastId(null);
-      void voice.startListening();
+      voice.startSession();
     }
   }
 
   function handleChatToggleClick() {
     voice.setVoiceError(null);
     if (!chatOpen) {
-      if (voice.listening) voice.stopListening();
+      if (voice.sessionActive) {
+        voice.stopSession();
+        setSpeaking(false);
+      }
       setVoiceToastId(null);
       setChatOpen(true);
     } else {
       stopSpeaking();
+      setSpeaking(false);
       setChatOpen(false);
     }
   }
@@ -333,7 +417,23 @@ export function MusaidAiWidget({
 
   const showVoiceOverlay =
     !chatOpen &&
-    (voice.listening || Boolean(voice.voiceError) || Boolean(voicePendingText) || Boolean(voiceToastMsg));
+    (voice.sessionActive || Boolean(voice.voiceError) || Boolean(voicePendingText) || Boolean(voiceToastMsg));
+
+  const voicePhaseLabel = busy
+    ? voiceLang === "bn"
+      ? "কাজ করছে…"
+      : "Working…"
+    : speaking
+      ? voiceLang === "bn"
+        ? "বলছে…"
+        : "Speaking…"
+      : voice.listening
+        ? voiceLang === "bn"
+          ? "শুনছি…"
+          : "Listening…"
+        : voiceLang === "bn"
+          ? "ভয়েস চালু"
+          : "Voice live";
 
   return (
     <div className="fixed bottom-20 end-4 z-40 flex flex-col items-end gap-2.5 sm:end-6 lg:bottom-6">
@@ -344,185 +444,248 @@ export function MusaidAiWidget({
           aria-live="polite"
           aria-label="Musa'id AI voice status"
           data-testid="musaid-voice-overlay"
+          data-voice-active={voice.sessionActive ? "true" : "false"}
+          data-voice-mode={voice.mode ?? "off"}
           className={cn(
-            "w-[min(348px,calc(100vw-24px))] rounded-[18px] border bg-surface p-3.5 shadow-float",
+            "w-[min(356px,calc(100vw-24px))] rounded-[18px] border bg-surface p-3.5 shadow-float",
             voiceToastMsg?.emergency
               ? "border-2 border-signal bg-signal-wash"
-              : "border-line",
+              : voice.sessionActive
+                ? "border-indigo/40"
+                : "border-line",
           )}
         >
-          {voice.listening ? (
-            <div className="flex flex-col gap-2">
-              <div className="flex items-center justify-between gap-2">
-                <span className="flex items-center gap-2 text-dense font-semibold text-indigo">
-                  <span className="size-2.5 animate-pulse rounded-pill bg-signal" />
-                  <span>{voiceLang === "bn" ? "শুনছি…" : "Listening…"}</span>
-                </span>
-                <div className="flex items-center gap-1.5">
-                  <div
-                    role="group"
-                    aria-label="Voice language"
-                    className="inline-flex rounded-pill border border-line bg-paper p-0.5 text-[11px]"
-                  >
+          <div className="flex flex-col gap-2.5">
+            {/* Persistent Continuous-Mode Control Bar while voice session is ON */}
+            {voice.sessionActive && (
+              <div className="flex flex-col gap-2">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="flex min-w-0 items-center gap-2 text-dense font-semibold text-indigo">
+                    <span
+                      className={cn(
+                        "size-2.5 shrink-0 rounded-pill",
+                        busy
+                          ? "animate-pulse bg-ochre"
+                          : speaking
+                            ? "animate-pulse bg-positive"
+                            : "animate-pulse bg-signal",
+                      )}
+                    />
+                    <span className="truncate">{voicePhaseLabel}</span>
+                  </span>
+                  <div className="flex shrink-0 items-center gap-1.5">
+                    <div
+                      role="group"
+                      aria-label="Voice language"
+                      className="inline-flex rounded-pill border border-line bg-paper p-0.5 text-[11px]"
+                    >
+                      <button
+                        type="button"
+                        onClick={() => setVoiceLang("bn")}
+                        className={cn(
+                          "rounded-pill px-2 py-0.5 font-semibold transition-colors",
+                          voiceLang === "bn" ? "bg-indigo text-surface" : "text-ink-muted hover:text-ink",
+                        )}
+                      >
+                        বাংলা
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setVoiceLang("en")}
+                        className={cn(
+                          "rounded-pill px-2 py-0.5 font-semibold transition-colors",
+                          voiceLang === "en" ? "bg-indigo text-surface" : "text-ink-muted hover:text-ink",
+                        )}
+                      >
+                        EN
+                      </button>
+                    </div>
                     <button
                       type="button"
-                      onClick={() => setVoiceLang("bn")}
-                      className={cn(
-                        "rounded-pill px-2 py-0.5 font-semibold transition-colors",
-                        voiceLang === "bn" ? "bg-indigo text-surface" : "text-ink-muted hover:text-ink",
-                      )}
+                      onClick={() => {
+                        if (ttsEnabled || speaking) {
+                          stopSpeaking();
+                          setSpeaking(false);
+                        }
+                        setTtsEnabled((v) => !v);
+                      }}
+                      aria-label={ttsEnabled ? "Mute voice replies" : "Unmute voice replies"}
+                      title={ttsEnabled ? "Mute voice replies" : "Unmute voice replies"}
+                      className="flex size-7 items-center justify-center rounded-pill border border-line bg-paper text-ink-muted hover:bg-sunken hover:text-ink"
                     >
-                      বাংলা
+                      {ttsEnabled ? <Volume2 aria-hidden className="size-3.5" /> : <VolumeX aria-hidden className="size-3.5" />}
                     </button>
                     <button
                       type="button"
-                      onClick={() => setVoiceLang("en")}
-                      className={cn(
-                        "rounded-pill px-2 py-0.5 font-semibold transition-colors",
-                        voiceLang === "en" ? "bg-indigo text-surface" : "text-ink-muted hover:text-ink",
-                      )}
+                      data-testid="musaid-voice-stop"
+                      onClick={() => {
+                        voice.stopSession();
+                        setSpeaking(false);
+                      }}
+                      aria-label={isBnUi ? "ভয়েস মোড বন্ধ করুন" : "Turn off continuous voice"}
+                      className="inline-flex h-7 items-center gap-1 rounded-pill bg-signal px-2.5 text-[12px] font-semibold text-surface hover:opacity-90"
                     >
-                      EN
+                      <MicOff aria-hidden className="size-3" />
+                      <span>{isBnUi ? "বন্ধ করুন" : "Turn off"}</span>
                     </button>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => voice.stopListening()}
-                    aria-label="Stop listening"
-                    className="flex size-7 items-center justify-center rounded-pill bg-signal-wash text-signal hover:opacity-85"
-                  >
-                    <MicOff aria-hidden className="size-3.5" />
-                  </button>
                 </div>
+
+                {voicePendingText ? (
+                  <p className="m-0 truncate text-caption text-ink-muted">
+                    &ldquo;{voicePendingText}&rdquo; — {isBnUi ? "কাজ করছে…" : "Working…"}
+                  </p>
+                ) : (
+                  <p className="m-0 text-caption text-ink-muted">
+                    {voice.interimText
+                      ? `"${voice.interimText}"`
+                      : speaking
+                        ? voiceLang === "bn"
+                          ? "উত্তর বলার পর আবার শুনব…"
+                          : "Resuming mic right after reply…"
+                        : voiceLang === "bn"
+                          ? "চালু আছে — পরপর কমান্ড দিন, বা «বন্ধ করো» বলুন…"
+                          : "Continuous mode ON — keep giving commands, or say “Stop listening”…"}
+                  </p>
+                )}
               </div>
-              <p className="m-0 text-caption text-ink-muted">
-                {voice.interimText
-                  ? `"${voice.interimText}"`
-                  : voiceLang === "bn"
-                    ? "বাংলা বা ইংরেজিতে আপনার কমান্ড বলুন…"
-                    : "Speak your command in Bangla or English…"}
-              </p>
-            </div>
-          ) : voicePendingText ? (
-            <div className="flex items-center justify-between gap-2 text-caption text-ink-muted">
-              <span className="truncate">
-                &ldquo;{voicePendingText}&rdquo; — {isBnUi ? "কাজ করছে…" : "Working…"}
-              </span>
-            </div>
-          ) : voice.voiceError ? (
-            <div className="flex items-start justify-between gap-2 text-caption text-signal">
-              <span>{voice.voiceError}</span>
-              <button
-                type="button"
-                onClick={() => voice.setVoiceError(null)}
-                aria-label="Dismiss voice notice"
-                className="flex size-6 shrink-0 items-center justify-center rounded-pill text-ink-muted hover:bg-sunken hover:text-ink"
-              >
-                <X aria-hidden className="size-3.5" />
-              </button>
-            </div>
-          ) : voiceToastMsg ? (
-            <div className="flex flex-col gap-2">
-              <div className="flex items-start justify-between gap-2">
-                <div className="min-w-0 flex-1">
-                  {voiceToastMsg.emergency && (
-                    <div className="mb-1 flex items-center gap-1.5 text-caption font-bold text-signal">
-                      <AlertTriangle aria-hidden className="size-4 shrink-0" />
-                      <span>{isBnUi ? "জরুরি সতর্কতা" : "Emergency Alert"}</span>
-                    </div>
-                  )}
-                  <p className="m-0 text-dense leading-snug text-ink">{voiceToastMsg.text}</p>
-                  {voiceToastMsg.actionLabel && (
-                    <div className="mt-1.5 inline-flex items-center gap-1 rounded-pill bg-positive-wash px-2.5 py-0.5 text-caption font-semibold text-positive">
-                      <Check aria-hidden className="size-3" />
-                      <span>{voiceToastMsg.actionLabel}</span>
-                    </div>
-                  )}
-                </div>
+            )}
+
+            {/* Standalone Working Status if voice was toggled off mid-flight */}
+            {!voice.sessionActive && voicePendingText && (
+              <div className="flex items-center justify-between gap-2 text-caption text-ink-muted">
+                <span className="truncate">
+                  &ldquo;{voicePendingText}&rdquo; — {isBnUi ? "কাজ করছে…" : "Working…"}
+                </span>
+              </div>
+            )}
+
+            {/* Voice Error Notice */}
+            {voice.voiceError && (
+              <div className="flex items-start justify-between gap-2 text-caption text-signal">
+                <span>{voice.voiceError}</span>
                 <button
                   type="button"
-                  onClick={() => {
-                    stopSpeaking();
-                    setVoiceToastId(null);
-                  }}
-                  aria-label="Dismiss Musa'id AI status"
+                  onClick={() => voice.setVoiceError(null)}
+                  aria-label="Dismiss voice notice"
                   className="flex size-6 shrink-0 items-center justify-center rounded-pill text-ink-muted hover:bg-sunken hover:text-ink"
                 >
                   <X aria-hidden className="size-3.5" />
                 </button>
               </div>
+            )}
 
-              {voiceToastMsg.cards && voiceToastMsg.cards.length > 0 && (
-                <div className="flex flex-col gap-1.5">
-                  {voiceToastMsg.cards.slice(0, 3).map((card, idx) => (
-                    <button
-                      key={`toast-card-${idx}`}
-                      type="button"
-                      onClick={() => {
-                        if (card.href) router.push(card.href);
-                        setVoiceToastId(null);
-                      }}
-                      className="flex w-full items-center justify-between gap-2 rounded-panel border border-line bg-paper px-3 py-1.5 text-start transition-colors hover:border-indigo hover:bg-indigo-wash/40"
-                    >
-                      <div className="min-w-0">
-                        <p className="m-0 truncate text-caption font-semibold text-ink">{card.title}</p>
-                        {card.subtitle && (
-                          <p className="m-0 truncate text-[12px] text-ink-muted">{card.subtitle}</p>
-                        )}
+            {/* Latest Command Reply / Cards / Confirmation (shown neatly beneath Live bar if active) */}
+            {voiceToastMsg && (
+              <div className={cn("flex flex-col gap-2", voice.sessionActive && "border-t border-line pt-2.5")}>
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0 flex-1">
+                    {voiceToastMsg.emergency && (
+                      <div className="mb-1 flex items-center gap-1.5 text-caption font-bold text-signal">
+                        <AlertTriangle aria-hidden className="size-4 shrink-0" />
+                        <span>{isBnUi ? "জরুরি সতর্কতা" : "Emergency Alert"}</span>
                       </div>
-                      <ArrowUpRight aria-hidden className="size-3.5 shrink-0 text-indigo" />
-                    </button>
-                  ))}
+                    )}
+                    <p className="m-0 text-dense leading-snug text-ink">{voiceToastMsg.text}</p>
+                    {voiceToastMsg.actionLabel && (
+                      <div className="mt-1.5 inline-flex items-center gap-1 rounded-pill bg-positive-wash px-2.5 py-0.5 text-caption font-semibold text-positive">
+                        <Check aria-hidden className="size-3" />
+                        <span>{voiceToastMsg.actionLabel}</span>
+                      </div>
+                    )}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      stopSpeaking();
+                      setSpeaking(false);
+                      setVoiceToastId(null);
+                    }}
+                    aria-label="Dismiss Musa'id AI status"
+                    className="flex size-6 shrink-0 items-center justify-center rounded-pill text-ink-muted hover:bg-sunken hover:text-ink"
+                  >
+                    <X aria-hidden className="size-3.5" />
+                  </button>
                 </div>
-              )}
 
-              {voiceToastMsg.confirmation && (
-                <div className="rounded-panel border border-indigo/35 bg-paper p-2.5">
-                  <p className="m-0 text-caption font-semibold text-ink">{voiceToastMsg.confirmation.title}</p>
-                  <p className="m-0 mt-0.5 text-[12px] text-ink-muted">{voiceToastMsg.confirmation.description}</p>
-                  {voiceToastMsg.confirmationState === "pending" ? (
-                    <div className="mt-2 flex flex-wrap gap-2">
+                {voiceToastMsg.cards && voiceToastMsg.cards.length > 0 && (
+                  <div className="flex flex-col gap-1.5">
+                    {voiceToastMsg.cards.slice(0, 3).map((card, idx) => (
                       <button
+                        key={`toast-card-${idx}`}
                         type="button"
-                        disabled={executingId === voiceToastMsg.id}
-                        onClick={() => void handleConfirm(voiceToastMsg.id, voiceToastMsg.confirmation!)}
-                        className={cn(
-                          "h-8 rounded-pill px-3 text-caption font-semibold transition-colors disabled:opacity-50",
-                          voiceToastMsg.confirmation.destructive
-                            ? "bg-destructive text-surface hover:opacity-90"
-                            : "bg-indigo text-surface hover:bg-indigo-hover",
-                        )}
+                        onClick={() => {
+                          if (card.href) {
+                            if (card.href.includes("/triage")) {
+                              writeStoredVoiceActive(roleArea, false);
+                              voice.stopSession();
+                            }
+                            router.push(card.href);
+                          }
+                          setVoiceToastId(null);
+                        }}
+                        className="flex w-full items-center justify-between gap-2 rounded-panel border border-line bg-paper px-3 py-1.5 text-start transition-colors hover:border-indigo hover:bg-indigo-wash/40"
                       >
-                        {executingId === voiceToastMsg.id
+                        <div className="min-w-0">
+                          <p className="m-0 truncate text-caption font-semibold text-ink">{card.title}</p>
+                          {card.subtitle && (
+                            <p className="m-0 truncate text-[12px] text-ink-muted">{card.subtitle}</p>
+                          )}
+                        </div>
+                        <ArrowUpRight aria-hidden className="size-3.5 shrink-0 text-indigo" />
+                      </button>
+                    ))}
+                  </div>
+                )}
+
+                {voiceToastMsg.confirmation && (
+                  <div className="rounded-panel border border-indigo/35 bg-paper p-2.5">
+                    <p className="m-0 text-caption font-semibold text-ink">{voiceToastMsg.confirmation.title}</p>
+                    <p className="m-0 mt-0.5 text-[12px] text-ink-muted">{voiceToastMsg.confirmation.description}</p>
+                    {voiceToastMsg.confirmationState === "pending" ? (
+                      <div className="mt-2 flex flex-wrap gap-2">
+                        <button
+                          type="button"
+                          disabled={executingId === voiceToastMsg.id}
+                          onClick={() => void handleConfirm(voiceToastMsg.id, voiceToastMsg.confirmation!)}
+                          className={cn(
+                            "h-8 rounded-pill px-3 text-caption font-semibold transition-colors disabled:opacity-50",
+                            voiceToastMsg.confirmation.destructive
+                              ? "bg-destructive text-surface hover:opacity-90"
+                              : "bg-indigo text-surface hover:bg-indigo-hover",
+                          )}
+                        >
+                          {executingId === voiceToastMsg.id
+                            ? isBnUi
+                              ? "সম্পন্ন হচ্ছে..."
+                              : "Working..."
+                            : voiceToastMsg.confirmation.confirm_label}
+                        </button>
+                        <button
+                          type="button"
+                          disabled={executingId === voiceToastMsg.id}
+                          onClick={() => handleCancelConfirm(voiceToastMsg.id)}
+                          className="h-8 rounded-pill border border-line-strong bg-surface px-3 text-caption font-medium text-ink hover:bg-sunken"
+                        >
+                          {isBnUi ? "বাতিল" : "Cancel"}
+                        </button>
+                      </div>
+                    ) : (
+                      <p className="m-0 mt-1.5 text-caption font-semibold text-ink-muted">
+                        {voiceToastMsg.confirmationState === "confirmed"
                           ? isBnUi
-                            ? "সম্পন্ন হচ্ছে..."
-                            : "Working..."
-                          : voiceToastMsg.confirmation.confirm_label}
-                      </button>
-                      <button
-                        type="button"
-                        disabled={executingId === voiceToastMsg.id}
-                        onClick={() => handleCancelConfirm(voiceToastMsg.id)}
-                        className="h-8 rounded-pill border border-line-strong bg-surface px-3 text-caption font-medium text-ink hover:bg-sunken"
-                      >
-                        {isBnUi ? "বাতিল" : "Cancel"}
-                      </button>
-                    </div>
-                  ) : (
-                    <p className="m-0 mt-1.5 text-caption font-semibold text-ink-muted">
-                      {voiceToastMsg.confirmationState === "confirmed"
-                        ? isBnUi
-                          ? "✓ নিশ্চিত করা হয়েছে"
-                          : "✓ Confirmed"
-                        : isBnUi
-                          ? "বাতিল করা হয়েছে"
-                          : "Cancelled"}
-                    </p>
-                  )}
-                </div>
-              )}
-            </div>
-          ) : null}
+                            ? "✓ নিশ্চিত করা হয়েছে"
+                            : "✓ Confirmed"
+                          : isBnUi
+                            ? "বাতিল করা হয়েছে"
+                            : "Cancelled"}
+                      </p>
+                    )}
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
         </div>
       )}
 
@@ -800,40 +963,41 @@ export function MusaidAiWidget({
         </section>
       )}
 
-      {/* Floating Manual Split Dock: [ ✨ Musa'id AI 🎤 (Hands-Free Voice) | 💬 (Click-Only Chatbox) ] */}
+      {/* Floating Manual Split Dock: [ ✨ Musa'id AI 🎤 (Continuous Voice ON/OFF) | 💬 (Click-Only Chatbox) ] */}
       <div className="inline-flex h-12 items-center overflow-hidden rounded-pill bg-brand text-brand-foreground shadow-float">
         <button
           type="button"
           onClick={handleVoiceButtonClick}
-          aria-pressed={voice.listening}
-          aria-label={voice.listening ? "Stop voice input" : "Voice command with Musa'id AI"}
+          aria-pressed={voice.sessionActive}
+          aria-label={voice.sessionActive ? "Turn off continuous voice mode" : "Turn on continuous voice mode with Musa'id AI"}
           title={
-            voice.listening
+            voice.sessionActive
               ? isBnUi
-                ? "শোনা বন্ধ করুন"
-                : "Stop listening"
+                ? "ভয়েস মোড বন্ধ করুন"
+                : "Tap to turn OFF continuous voice"
               : isBnUi
-                ? "ভয়েস কমান্ড দিন (চ্যাটবক্স খুলবে না)"
-                : "Tap to speak a voice command"
+                ? "নিরবচ্ছিন্ন ভয়েস মোড চালু করুন (বন্ধ না করা পর্যন্ত চালু থাকবে)"
+                : "Tap to turn ON continuous voice mode (stays on until turned off)"
           }
           data-testid="musaid-voice-trigger"
+          data-voice-active={voice.sessionActive ? "true" : "false"}
           className={cn(
             "inline-flex h-full items-center gap-2 ps-3.5 pe-3 text-dense font-semibold transition-colors",
-            voice.listening ? "bg-signal text-surface" : "hover:bg-indigo-hover",
+            voice.sessionActive ? "bg-signal text-surface" : "hover:bg-indigo-hover",
           )}
         >
           <span
             className={cn(
               "flex size-6 items-center justify-center rounded-pill",
-              voice.listening ? "bg-surface/20 text-surface" : "bg-paddy/20 text-paddy",
+              voice.sessionActive ? "bg-surface/20 text-surface" : "bg-paddy/20 text-paddy",
             )}
           >
             <Sparkles aria-hidden className="size-3.5" />
           </span>
           <span>
-            {voice.listening ? (voiceLang === "bn" ? "শুনছি…" : "Listening…") : "Musa'id AI"}
+            {voice.sessionActive ? voicePhaseLabel : "Musa'id AI"}
           </span>
-          {voice.listening ? (
+          {voice.sessionActive ? (
             <MicOff aria-hidden className="size-4 animate-pulse" />
           ) : (
             <Mic aria-hidden className="size-4 opacity-90" />

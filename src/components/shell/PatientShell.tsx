@@ -36,6 +36,7 @@ export function PatientShell({ children }: { children: React.ReactNode }) {
   const unreadCount = (notifications.data?.results ?? []).filter((n) => !n.read_at && n.state !== "READ").length;
   const pendingConsentCount = (consents.data?.pending_requests ?? []).filter((r) => r.state === "PENDING").length;
   const items = isFocus ? [] : visibleNav(me, "patient");
+  const mobileItems = items.filter((item) => !item.desktopOnly);
   const isCurrent = (href: string) => pathname === `/${locale}${href}` || pathname.startsWith(`/${locale}${href}/`);
 
   if (isFocus) {
@@ -126,6 +127,7 @@ export function PatientShell({ children }: { children: React.ReactNode }) {
                     locale={locale}
                     area="patient"
                     extraItems={[
+                      { href: "/rides", label: t(locale, "nav.rides") },
                       { href: "/profile", label: t(locale, "nav.profile") },
                       { href: "/consents", label: t(locale, "nav.consents") },
                     ]}
@@ -159,9 +161,9 @@ export function PatientShell({ children }: { children: React.ReactNode }) {
 
       {isSignedInPatient && <MusaidAiWidget roleArea="patient" locale={locale} />}
 
-      {items.length > 0 && (
+      {mobileItems.length > 0 && (
         <nav aria-label={t(locale, "shell.mainNav")} className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-line bg-surface/95 px-2 pt-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))] backdrop-blur-sm lg:hidden">
-          {items.map((item) => (
+          {mobileItems.map((item) => (
             <Link
               key={item.id}
               href={`/${locale}${item.href}`}

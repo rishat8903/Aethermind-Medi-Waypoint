@@ -6,6 +6,7 @@ import { queryKeys } from "./index";
 import { useApi } from "./provider";
 import type {
   AccessRequestItem,
+  AdminRidesOverviewResponse,
   ApiExtractedField,
   Appointment,
   Chart,
@@ -20,6 +21,7 @@ import type {
   ExtractionResponse,
   NewClinicalOrder,
   NewEDVisit,
+  NewRideBookingPayload,
   NotificationItem,
   OrderCreateResponse,
   Page,
@@ -27,12 +29,28 @@ import type {
   PatientResultsResponse,
   QueryFilters,
   Referral,
+  RideBookingItem,
+  RideDriverItem,
+  RideEstimateResponse,
   Slot,
   TriageSessionDetail,
   TriageTurn,
   VoiceCredentialsResponse,
 } from "./types";
-export type { AccessRequestItem, EDVisitItem, NewEDVisit, PatientResultsResponse, ClinicalOrderItem, NewClinicalOrder, OrderCreateResponse } from "./types";
+export type {
+  AccessRequestItem,
+  AdminRidesOverviewResponse,
+  ClinicalOrderItem,
+  EDVisitItem,
+  NewClinicalOrder,
+  NewEDVisit,
+  NewRideBookingPayload,
+  OrderCreateResponse,
+  PatientResultsResponse,
+  RideBookingItem,
+  RideDriverItem,
+  RideEstimateResponse,
+} from "./types";
 
 /** Builds `?a=1&b=2`, skipping undefined and empty values. */
 export function withQuery(path: string, params?: QueryFilters): string {
@@ -872,6 +890,125 @@ export function useKnowledgeSearch() {
       const params = new URLSearchParams({ q: v.q });
       if (v.document) params.set("document", v.document);
       return (await api.get<{ results: KnowledgeHit[] }>(`/admin/knowledge/search?${params}`)).data.results;
+    },
+  });
+}
+
+// ---- Medi-Ride Medical Transport Scheduling & Dispatch ----
+
+export function useRides(filters?: QueryFilters, enabled = true) {
+  const api = useApi();
+  const clean: Record<string, string> = {};
+  for (const [k, v] of Object.entries(filters ?? {})) if (v) clean[k] = v;
+  return useQuery({
+    queryKey: queryKeys.rides(clean),
+    queryFn: async () => (await api.get<{ results: RideBookingItem[] }>(withQuery("/rides", clean))).data.results,
+    enabled,
+  });
+}
+
+export function useRideEstimate() {
+  const api = useApi();
+  return useMutation({
+    mutationFn: async (body: {
+      appointment_id?: string | null;
+      facility_id?: string | null;
+      pickup_area_id?: string | null;
+      round_trip?: boolean;
+      needs_wheelchair?: boolean;
+      needs_oxygen?: boolean;
+      attendant_count?: number;
+    }) => (await api.post<RideEstimateResponse>("/rides/estimate", { body })).data,
+  });
+}
+
+export function useCreateRide() {
+  const api = useApi();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (v: { body: NewRideBookingPayload; idempotencyKey?: string }) =>
+      (
+        await api.post<RideBookingItem>("/rides", {
+          body: v.body,
+          idempotencyKey: v.idempotencyKey ?? createIntentIdempotencyKey(),
+        })
+      ).data,
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["rides"] });
+      qc.invalidateQueries({ queryKey: ["scheduling"] });
+      qc.invalidateQueries({ queryKey: queryKeys.notifications });
+    },
+  });
+}
+
+export function useRideAction() {
+  const api = useApi();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (v: {
+      id: string;
+      action: string;
+      reason?: string;
+      driver_id?: string;
+      version?: number;
+      idempotencyKey?: string;
+    }) =>
+      (
+        await api.post<RideBookingItem>(`/rides/${v.id}/actions/${v.action}`, {
+          body: {
+            ...(v.reason ? { reason: v.reason } : {}),
+            ...(v.driver_id ? { driver_id: v.driver_id } : {}),
+          },
+          expectedVersion: v.version,
+          idempotencyKey: v.idempotencyKey ?? createIntentIdempotencyKey(),
+        })
+      ).data,
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["rides"] });
+      qc.invalidateQueries({ queryKey: ["scheduling"] });
+      qc.invalidateQueries({ queryKey: queryKeys.notifications });
+    },
+  });
+}
+
+export function useRateRide() {
+  const api = useApi();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (v: { id: string; rating: number; feedback?: string }) =>
+      (
+        await api.post<RideBookingItem>(`/rides/${v.id}/rate`, {
+          body: { rating: v.rating, feedback: v.feedback ?? "" },
+        })
+      ).data,
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["rides"] });
+    },
+  });
+}
+
+export function useAdminRidesOverview(enabled = true) {
+  return useGet<AdminRidesOverviewResponse>(queryKeys.adminRidesOverview, "/rides/admin/overview", enabled);
+}
+
+export function useAdminRideDrivers(enabled = true) {
+  const api = useApi();
+  return useQuery({
+    queryKey: queryKeys.adminRideDrivers,
+    queryFn: async () => (await api.get<{ results: RideDriverItem[] }>("/rides/admin/drivers")).data.results,
+    enabled,
+  });
+}
+
+export function useToggleRideDriver() {
+  const api = useApi();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (v: { id: string; active: boolean }) =>
+      (await api.patch<RideDriverItem>(`/rides/admin/drivers/${v.id}`, { body: { active: v.active } })).data,
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: queryKeys.adminRideDrivers });
+      qc.invalidateQueries({ queryKey: queryKeys.adminRidesOverview });
     },
   });
 }

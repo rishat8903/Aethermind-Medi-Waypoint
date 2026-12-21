@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { usePageLocale } from "../../../usePageLocale";
 import { formatDhakaDateTime, formatTimeAgo, t } from "../../../../i18n/format";
 import { asList, useNotifications, useMarkNotificationRead } from "../../../../api/queries/hooks";
@@ -69,8 +70,16 @@ export default function NotificationsPage() {
 
                 <p className="m-0 text-dense text-ink">{item.body}</p>
 
-                {!isRead && (
-                  <div className="pt-1">
+                <div className="flex flex-wrap items-center gap-3 pt-1">
+                  {item.type?.startsWith("ride.") && (
+                    <Link
+                      href={`/${locale}/rides`}
+                      className="text-caption font-semibold text-indigo underline underline-offset-2"
+                    >
+                      {t(locale, "nav.rides")}
+                    </Link>
+                  )}
+                  {!isRead && (
                     <Button
                       variant="quiet"
                       size="sm"
@@ -78,8 +87,8 @@ export default function NotificationsPage() {
                     >
                       {t(locale, "patientNotifications.markRead")}
                     </Button>
-                  </div>
-                )}
+                  )}
+                </div>
               </li>
             );
           })}

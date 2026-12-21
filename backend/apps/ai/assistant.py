@@ -75,7 +75,7 @@ _GENERAL_OFF_TOPIC_PATTERNS = [
     re.compile(
         r"\b(weather|forecast|temperature outside|write\s+(?:a\s+|me\s+a\s+)?(?:poem|story|essay|song|code|script|email)|"
         r"tell\s+(?:me\s+)?a\s+(?:joke|story)|joke|riddle|cricket|football|soccer|match\s+score|ipl|bpl|world\s+cup|"
-        r"movie|song|music|recipe|cook(?:ing)?|pizza|biryani|burger|order\s+(?:food|pizza|coffee|tea|biryani|uber|ride)|"
+        r"movie|song|music|recipe|cook(?:ing)?|pizza|biryani|burger|order\s+(?:food|pizza|coffee|tea|biryani|uber)|"
         r"youtube|facebook|instagram|tiktok|netflix|twitter|whatsapp|google\s+search|open\s+(?:youtube|google|facebook|instagram|netflix)|"
         r"python|javascript|java\s+code|html|css|sql\s+query|programming|stock\s+price|bitcoin|crypto|"
         r"capital\s+of|president\s+of|prime\s+minister|news\s+today|politics|translate\s+this|solve\s+\d)\b",
@@ -117,11 +117,13 @@ _CLINICAL_CROSS_DASHBOARD_PATTERNS = [
         r"(?:switch|go|navigate|take\s+me|open|move|login|log\s+in)\s+(?:to\s+|as\s+)?(?:the\s+)?(?:patient\s+(?:dashboard|home|portal|mode|side|view)|admin(?:istration)?|facility\s*admin|platform\s*admin)|"
         r"book\s+(?:an?\s+)?(?:appointment|doctor)\s+for\s+(?:me|myself)|find\s+(?:me\s+)?(?:a|the)?\s*nearest\s+(?:doctor|cardiologist|dermatologist|specialist)|"
         r"start\s+(?:my\s+)?symptom\s+check|my\s+sharing\s+permissions|my\s+consents|upload\s+my\s+report|"
+        r"(?:book|schedule|order|cancel)\s+(?:a\s+|my\s+)?(?:medical\s+)?ride|where\s+is\s+my\s+ride|open\s+(?:my\s+)?rides|"
         r"manage\s+staff|add\s+staff|approve\s+(?:book|knowledge)|audit\s+logs?|facility\s+settings)\b",
         re.I,
     ),
     re.compile(
         r"((?:রোগী|রোগীর|পেশেন্ট|অ্যাডমিন|এডমিন)\s*(?:ড্যাশবোর্ড|ড্যাশবোর্ডে|পোর্টাল|প্যানেল|হোম|অংশে?|মোড|ভিউ|হিসেবে)|"
+        r"(?:রাইড\s*(?:বুক|বাতিল|দেখাও)|আমার\s*(?:রাইড|গাড়ি\s*কোথায়))|"
         r"(?:স্টাফ\s*(?:যোগ|ম্যানেজ)|অডিট\s*লগ|বই\s*অনুমোদন|আমার\s*শেয়ারের\s*অনুমতি))",
         re.I,
     ),
@@ -318,6 +320,7 @@ def _route_with_llm(text: str, role_area: str, lang: str, current_path: str, his
     if role_area == "patient":
         allowed_intents = [
             "navigate_home", "navigate_appointments", "navigate_reports", "upload_report",
+            "navigate_rides", "schedule_ride", "ride_status", "cancel_ride",
             "navigate_consents", "navigate_notifications", "navigate_profile", "start_triage",
             "resume_triage", "find_doctors", "doctor_availability", "next_appointment",
             "rate_doctor", "reports_summary", "consents_summary", "notifications_summary",
@@ -407,6 +410,28 @@ def _classify_patient_deterministic(text: str, current_path: str) -> Optional[Di
             return {"intent": "update_location", "params": {"area_obj": area}}
         return {"intent": "navigate_profile", "params": {}}
 
+    # Cancel medical ride (check BEFORE generic cancel_appointment!)
+    if re.search(r"\b(cancel.*(?:ride|car|cng|ambulance|transport|pickup))\b|(রাইড\s*বাতিল|গাড়ি\s*বাতিল|অ্যাম্বুলেন্স\s*বাতিল)", low, re.I):
+        return {"intent": "cancel_ride", "params": {}}
+
+    # Ride status / driver info / boarding PIN Q&A
+    if re.search(
+        r"\b(where is my ride|my ride status|ride status|ride details|who is my driver|my driver|pickup pin|boarding pin|track.*ride)\b|"
+        r"(আমার\s*(?:রাইড|গাড়ি)\s*(?:কোথায়|অবস্থা)|ড্রাইভার\s*কে|পিকআপ\s*পিন|রাইড\s*ট্র্যাক)",
+        low,
+        re.I,
+    ):
+        return {"intent": "ride_status", "params": {}}
+
+    # Schedule / book a medical ride to doctor
+    if re.search(
+        r"\b((?:schedule|book|order|arrange|need|want|get)\s+(?:a\s+|my\s+)?(?:medical\s+)?(?:ride|cng|car|microbus|ambulance|transport)|ride\s+(?:to|for)\s+(?:my\s+)?(?:doctor|appointment|hospital|clinic))\b|"
+        r"(রাইড\s*(?:বুক|লাগবে|দরকার|শিডিউল|চাই)|(?:ডাক্তারের|হাসপাতালের|সাক্ষাতের)\s*(?:কাছে\s*)?(?:যেতে\s*)?(?:রাইড|গাড়ি|সিএনজি|অ্যাম্বুলেন্স)|গাড়ি\s*বুক)",
+        low,
+        re.I,
+    ):
+        return {"intent": "schedule_ride", "params": {}}
+
     # Cancel appointment
     if re.search(r"\b(cancel.*appointment|cancel.*visit|cancel.*booking)\b|(অ্যাপয়েন্টমেন্ট\s*বাতিল|সাক্ষাৎ\s*বাতিল|বুকিং\s*বাতিল|batil)", low, re.I):
         return {"intent": "cancel_appointment", "params": {}}
@@ -485,6 +510,8 @@ def _classify_patient_deterministic(text: str, current_path: str) -> Optional[Di
         return {"intent": "log_meal_draft", "params": {"raw_text": (text or "").strip()}}
 
     # Simple tab navigations
+    if re.search(r"\b(rides?|medi-?ride|transport|my rides)\b|(রাইড|যাতায়াত)", low, re.I):
+        return {"intent": "navigate_rides", "params": {}}
     if re.search(r"\b(report|reports|lab report)\b|(রিপোর্ট)", low, re.I):
         return {"intent": "navigate_reports", "params": {}}
     if re.search(r"\b(appointment|appointments|visits?|booking)\b|(অ্যাপয়েন্টমেন্ট|সাক্ষাৎ)", low, re.I):
@@ -606,9 +633,9 @@ def _handle_patient_command(user, text: str, ui_locale: str, current_path: str, 
     if intent == "help":
         return _build_response(
             reply=(
-                "আমি আপনাকে রিপোর্ট, অ্যাপয়েন্টমেন্ট, কাছের বিশেষজ্ঞ ডাক্তার খোঁজা, শেয়ারের অনুমতি, প্রোফাইল ও এলাকা আপডেট বা লক্ষণ যাচাইয়ে সাহায্য করতে পারি। আপনি কী করতে চান বলুন!"
+                "আমি আপনাকে রিপোর্ট, অ্যাপয়েন্টমেন্ট, ডাক্তারের কাছে যেতে রাইড বুকিং, কাছের বিশেষজ্ঞ ডাক্তার খোঁজা, শেয়ারের অনুমতি, প্রোফাইল ও এলাকা আপডেট বা লক্ষণ যাচাইয়ে সাহায্য করতে পারি। আপনি কী করতে চান বলুন!"
                 if is_bn
-                else "I can open your Reports, Appointments, Sharing Permissions, or Profile, find the nearest specialist doctor, check your next visit, update your location, or start a symptom check. What would you like to do?"
+                else "I can open your Reports, Appointments, Medi-Ride transport, Sharing Permissions, or Profile, schedule a ride to your doctor, find the nearest specialist, check your next visit, update your location, or start a symptom check. What would you like to do?"
             ),
             lang=lang,
             role_area="patient",
@@ -619,6 +646,7 @@ def _handle_patient_command(user, text: str, ui_locale: str, current_path: str, 
     simple_nav = {
         "navigate_home": (f"{base}/home", "হোম ড্যাশবোর্ডে যাচ্ছি।" if is_bn else "Opening your Home dashboard.", "হোম" if is_bn else "Home"),
         "navigate_appointments": (f"{base}/appointments", "আপনার অ্যাপয়েন্টমেন্ট তালিকা খুলছি।" if is_bn else "Opening your Appointments.", "অ্যাপয়েন্টমেন্ট" if is_bn else "Appointments"),
+        "navigate_rides": (f"{base}/rides", "আপনার মেডিকেল রাইড পাতা খুলছি।" if is_bn else "Opening Medi-Ride so you can view or schedule transport.", "রাইড" if is_bn else "Rides"),
         "navigate_reports": (f"{base}/reports", "আপনার মেডিকেল রিপোর্ট ট্যাব খুলছি।" if is_bn else "Opening your Medical Reports.", "রিপোর্ট" if is_bn else "Reports"),
         "upload_report": (f"{base}/reports?action=upload", "রিপোর্ট আপলোড করার পাতা খুলছি।" if is_bn else "Opening Reports so you can upload a file.", "রিপোর্ট আপলোড" if is_bn else "Upload Report"),
         "navigate_consents": (f"{base}/consents", "আপনার রেকর্ড শেয়ারের অনুমতি পাতা খুলছি।" if is_bn else "Opening your Sharing Permissions.", "শেয়ারের অনুমতি" if is_bn else "Sharing Permissions"),
@@ -771,6 +799,158 @@ def _handle_patient_command(user, text: str, ui_locale: str, current_path: str, 
             role_area="patient",
             intent=intent,
             action={"type": "navigate", "href": f"{base}/doctors", "label": doc_name},
+        )
+
+    if intent == "schedule_ride":
+        from apps.rides.models import RideBooking
+
+        appts = list(
+            Appointment.objects.filter(
+                patient=patient,
+                state__in=("REQUESTED", "ALTERNATE_SLOT_PROPOSED", "PATIENT_ACCEPTED", "CONFIRMED"),
+            )
+            .select_related("slot", "facility", "practitioner")
+            .order_by("slot__start")
+        )
+        target_appt = None
+        for a in appts:
+            if not RideBooking.objects.filter(appointment=a, state__in=RideBooking.ACTIVE_STATES).exists():
+                target_appt = a
+                break
+        if target_appt:
+            fac_name = target_appt.facility.name_bn if (is_bn and target_appt.facility.name_bn) else target_appt.facility.name
+            when_str = _fmt_dt(target_appt.slot.start, lang)
+            return _build_response(
+                reply=(
+                    f"{fac_name}-এ ({when_str}) আপনার সাক্ষাতের জন্য রাইড বুক করার ফর্ম খুলছি।"
+                    if is_bn
+                    else f"Opening the Medi-Ride scheduler pre-filled for your visit at {fac_name} ({when_str})."
+                ),
+                lang=lang,
+                role_area="patient",
+                intent=intent,
+                action={
+                    "type": "navigate",
+                    "href": f"{base}/rides?book=1&appointment={target_appt.public_id}",
+                    "label": "রাইড বুক করুন" if is_bn else "Schedule Ride",
+                },
+            )
+        return _build_response(
+            reply=(
+                "মেডিকেল রাইড বুকিং পাতা খুলছি। আপনি হাসপাতাল ও পিকআপ সময় বেছে নিতে পারবেন।"
+                if is_bn
+                else "Opening the Medi-Ride scheduler so you can choose your destination hospital and pickup time."
+            ),
+            lang=lang,
+            role_area="patient",
+            intent=intent,
+            action={
+                "type": "navigate",
+                "href": f"{base}/rides?book=1",
+                "label": "রাইড বুক করুন" if is_bn else "Schedule Ride",
+            },
+        )
+
+    if intent == "ride_status":
+        from apps.rides.models import RideBooking
+
+        ride = (
+            RideBooking.objects.filter(patient=patient, state__in=RideBooking.ACTIVE_STATES)
+            .select_related("driver", "destination_facility")
+            .order_by("scheduled_pickup_at")
+            .first()
+        )
+        if not ride:
+            return _build_response(
+                reply=(
+                    "আপনার বর্তমানে কোনো চলমান মেডিকেল রাইড নেই। ডাক্তারের কাছে যেতে একটি রাইড বুক করতে চান?"
+                    if is_bn
+                    else "You don't have an active medical ride right now. Would you like to schedule one for your next doctor visit?"
+                ),
+                lang=lang,
+                role_area="patient",
+                intent=intent,
+                cards=[
+                    {
+                        "title": "নতুন রাইড বুক করুন" if is_bn else "Schedule Medical Ride",
+                        "subtitle": "ভেরিফাইড ড্রাইভার ও সাশ্রয়ী ভাড়া" if is_bn else "Verified driver & live route tracker",
+                        "href": f"{base}/rides?book=1",
+                    }
+                ],
+            )
+        fac_name = ride.destination_facility.name_bn if (is_bn and ride.destination_facility.name_bn) else ride.destination_facility.name
+        when_str = _fmt_dt(ride.scheduled_pickup_at, lang)
+        drv_str = (
+            f"{ride.driver.name_bn or ride.driver.name} ({ride.driver.vehicle_plate})"
+            if (is_bn and ride.driver)
+            else f"{ride.driver.name} ({ride.driver.vehicle_plate})" if ride.driver else ("ড্রাইভার নির্ধারণ হচ্ছে" if is_bn else "assigning driver")
+        )
+        state_labels_bn = {
+            "SCHEDULED": "নির্ধারিত",
+            "DRIVER_ASSIGNED": "ড্রাইভার যুক্ত",
+            "DRIVER_EN_ROUTE": "ড্রাইভার আসছেন",
+            "ARRIVED_AT_PICKUP": "পিকআপ পয়েন্টে পৌঁছেছেন",
+            "IN_TRANSIT": "হাসপাতালের পথে",
+        }
+        st_lbl = state_labels_bn.get(ride.state, ride.state) if is_bn else ride.state.replace("_", " ").title()
+        reply = (
+            f"{fac_name}-এর জন্য আপনার রাইড এখন «{st_lbl}» অবস্থায় আছে। পিকআপ: {when_str}, ড্রাইভার: {drv_str}, বোর্ডিং পিন: {ride.pickup_pin}।"
+            if is_bn
+            else f"Your ride to {fac_name} is {st_lbl}. Pickup: {when_str}, Driver: {drv_str}, Boarding PIN: {ride.pickup_pin}."
+        )
+        return _build_response(
+            reply=reply,
+            lang=lang,
+            role_area="patient",
+            intent=intent,
+            cards=[
+                {
+                    "title": f"{fac_name} · PIN {ride.pickup_pin}",
+                    "subtitle": f"{drv_str} · {when_str}",
+                    "badge": ride.state,
+                    "href": f"{base}/rides",
+                }
+            ],
+        )
+
+    if intent == "cancel_ride":
+        from apps.rides.models import RideBooking
+
+        ride = (
+            RideBooking.objects.filter(
+                patient=patient,
+                state__in=("SCHEDULED", "DRIVER_ASSIGNED", "DRIVER_EN_ROUTE", "ARRIVED_AT_PICKUP"),
+            )
+            .select_related("destination_facility")
+            .order_by("scheduled_pickup_at")
+            .first()
+        )
+        if not ride:
+            return _build_response(
+                reply="বাতিল করার মতো কোনো চলমান রাইড পাওয়া যায়নি।" if is_bn else "No cancellable active ride was found.",
+                lang=lang,
+                role_area="patient",
+                intent=intent,
+            )
+        fac_name = ride.destination_facility.name_bn if (is_bn and ride.destination_facility.name_bn) else ride.destination_facility.name
+        when_str = _fmt_dt(ride.scheduled_pickup_at, lang)
+        return _build_response(
+            reply=(
+                f"{fac_name}-এর ({when_str}) মেডিকেল রাইডটি কি বাতিল করবেন? অনুগ্রহ করে নিশ্চিত করুন।"
+                if is_bn
+                else f"Are you sure you want to cancel your medical ride to {fac_name} scheduled for {when_str}?"
+            ),
+            lang=lang,
+            role_area="patient",
+            intent=intent,
+            confirmation={
+                "action_type": "cancel_ride",
+                "title": "মেডিকেল রাইড বাতিল করুন" if is_bn else "Cancel Medical Ride",
+                "description": f"{fac_name} · {when_str}",
+                "confirm_label": "রাইড বাতিল করুন" if is_bn else "Cancel Ride",
+                "destructive": True,
+                "params": {"ride_id": str(ride.public_id)},
+            },
         )
 
     if intent == "next_appointment":
@@ -1928,6 +2108,23 @@ def execute_confirmed_action(
                 "ok": True,
                 "reply": f"আপনার এলাকা «{lbl}» হিসেবে সংরক্ষিত হয়েছে।" if is_bn else f"Your location has been updated to {lbl}.",
                 "refresh": ["me", "profile", "practitioners"],
+            }
+
+        if action_type == "cancel_ride":
+            from apps.rides.services import execute_ride_transition
+
+            ride_id = params.get("ride_id")
+            execute_ride_transition(
+                user=user,
+                ride_public_id=ride_id,
+                action="cancel",
+                payload={"reason": "Cancelled via Musa'id AI"},
+                request_id=request_id,
+            )
+            return {
+                "ok": True,
+                "reply": "আপনার মেডিকেল রাইডটি বাতিল করা হয়েছে।" if is_bn else "Your medical ride has been cancelled.",
+                "refresh": ["rides", "appointments"],
             }
 
         if action_type == "cancel_appointment":

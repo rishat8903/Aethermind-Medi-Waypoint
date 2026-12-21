@@ -36,6 +36,18 @@ export interface HistoryEntry {
  * What the backend returns today (scheduling/serializers.py). MASTERPLAN §7 shows nested
  * `practitioner` and `facility` objects; the API returns flat ids and names (audit A-18).
  */
+export interface RideSummary {
+  id: string;
+  state: "SCHEDULED" | "DRIVER_ASSIGNED" | "DRIVER_EN_ROUTE" | "ARRIVED_AT_PICKUP" | "IN_TRANSIT" | "COMPLETED" | "CANCELLED";
+  vehicle_type: "cng" | "car" | "microbus" | "ambulance";
+  scheduled_pickup_at: string;
+  estimated_fare_bdt: number;
+  round_trip: boolean;
+  driver_name: string | null;
+  driver_name_bn: string | null;
+  vehicle_plate: string | null;
+}
+
 export interface Appointment extends Stateful {
   patient_id: string;
   practitioner_id: string;
@@ -49,6 +61,7 @@ export interface Appointment extends Stateful {
   triage_level?: "LOW" | "MODERATE" | "HIGH" | "EMERGENCY" | null;
   decline_reason?: string;
   expires_at?: string | null;
+  active_ride?: RideSummary | null;
   history: HistoryEntry[];
 }
 
@@ -603,6 +616,139 @@ export interface PatientResultsResponse {
   patient_id: string;
   results: TestResultTimelineItem[];
   timeline: TestTimelineGroup[];
+}
+
+export type RideVehicleType = "cng" | "car" | "microbus" | "ambulance";
+
+export type RideState =
+  | "SCHEDULED"
+  | "DRIVER_ASSIGNED"
+  | "DRIVER_EN_ROUTE"
+  | "ARRIVED_AT_PICKUP"
+  | "IN_TRANSIT"
+  | "COMPLETED"
+  | "CANCELLED";
+
+export interface RideAreaInfo {
+  id: string;
+  level: string;
+  name_en: string;
+  name_bn: string;
+  division_id: string | null;
+  district_id: string | null;
+  upazila_id: string | null;
+  label_en: string;
+  label_bn: string;
+}
+
+export interface RideDriverItem {
+  id: string;
+  name: string;
+  name_bn: string;
+  phone: string;
+  vehicle_type: RideVehicleType;
+  vehicle_model: string;
+  vehicle_plate: string;
+  area: RideAreaInfo | null;
+  wheelchair_accessible: boolean;
+  oxygen_equipped: boolean;
+  verified: boolean;
+  active: boolean;
+  rating_avg: string;
+  trips_completed: number;
+}
+
+export interface RideBookingItem {
+  id: string;
+  state: RideState;
+  patient_id: string;
+  patient_name: string;
+  appointment_id: string | null;
+  appointment_start: string | null;
+  appointment_state: string | null;
+  practitioner_name: string | null;
+  facility_id: string;
+  facility_name: string;
+  facility_name_bn: string;
+  facility_address: string;
+  facility_area: RideAreaInfo | null;
+  pickup_area: RideAreaInfo | null;
+  pickup_address: string;
+  pickup_phone: string;
+  scheduled_pickup_at: string;
+  vehicle_type: RideVehicleType;
+  round_trip: boolean;
+  needs_wheelchair: boolean;
+  needs_oxygen: boolean;
+  attendant_count: number;
+  notes: string;
+  driver: RideDriverItem | null;
+  pickup_pin: string;
+  estimated_distance_km: string;
+  estimated_duration_min: number;
+  estimated_fare_bdt: number;
+  proximity_tier: number;
+  cancel_reason: string;
+  driver_rating: number | null;
+  driver_feedback: string;
+  rated_at: string | null;
+  allowed_actions: string[];
+  next_demo_action: string | null;
+  version: number;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface RideVehicleQuote {
+  vehicle_type: RideVehicleType;
+  name_en: string;
+  name_bn: string;
+  subtitle_en: string;
+  subtitle_bn: string;
+  estimated_fare_bdt: number;
+  estimated_distance_km: number;
+  estimated_duration_min: number;
+  max_passengers: number;
+  supports_wheelchair: boolean;
+  supports_oxygen: boolean;
+  compatible: boolean;
+}
+
+export interface RideEstimateResponse {
+  facility_id: string;
+  facility_name: string;
+  facility_name_bn: string;
+  proximity: { tier: number; match: string; label_en: string; label_bn: string };
+  recommended_vehicle: RideVehicleType;
+  recommended_pickup_at: string | null;
+  options: RideVehicleQuote[];
+}
+
+export interface NewRideBookingPayload {
+  appointment_id?: string | null;
+  facility_id?: string | null;
+  pickup_area_id?: string | null;
+  pickup_address: string;
+  pickup_phone?: string;
+  scheduled_pickup_at?: string | null;
+  vehicle_type: RideVehicleType;
+  round_trip?: boolean;
+  needs_wheelchair?: boolean;
+  needs_oxygen?: boolean;
+  attendant_count?: number;
+  notes?: string;
+}
+
+export interface AdminRidesOverviewResponse {
+  stats: {
+    active: number;
+    in_transit: number;
+    completed_today: number;
+    total_rides: number;
+    drivers_online: number;
+    total_drivers: number;
+  };
+  results: RideBookingItem[];
 }
 
 export type QueryFilters = Record<string, string | undefined>;

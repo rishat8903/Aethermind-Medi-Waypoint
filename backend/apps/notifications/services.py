@@ -48,6 +48,18 @@ MESSAGES = {
                               "bn": ("অ্যাপয়েন্টমেন্ট বাতিল", "আপনার অ্যাপয়েন্টমেন্ট বাতিল করা হয়েছে।")},
     "appointment.expired": {"en": ("Appointment request expired", "Your appointment request expired without an answer."),
                             "bn": ("অ্যাপয়েন্টমেন্ট অনুরোধের মেয়াদ শেষ", "উত্তর ছাড়াই আপনার অ্যাপয়েন্টমেন্ট অনুরোধের মেয়াদ শেষ হয়েছে।")},
+    "ride.scheduled": {"en": ("Medical ride scheduled", "Your medical ride request has been scheduled. We will assign a verified driver shortly."),
+                       "bn": ("মেডিকেল রাইড বুক হয়েছে", "আপনার মেডিকেল রাইড নির্ধারিত হয়েছে। শীঘ্রই একজন যাচাইকৃত ড্রাইভার যুক্ত হবেন।")},
+    "ride.driver_assigned": {"en": ("Verified driver assigned", "A verified local driver has been assigned to your medical ride. Check your 4-digit boarding PIN before boarding."),
+                             "bn": ("যাচাইকৃত ড্রাইভার নির্ধারিত", "আপনার মেডিকেল রাইডের জন্য একজন যাচাইকৃত ড্রাইভার যুক্ত হয়েছেন। ওঠার আগে ৪-সংখ্যার পিন দেখে নিন।")},
+    "ride.driver_en_route": {"en": ("Driver is on the way", "Your driver has started heading to your pickup location."),
+                             "bn": ("ড্রাইভার আসছেন", "আপনার ড্রাইভার আপনার পিকআপ ঠিকানার উদ্দেশ্যে রওনা দিয়েছেন।")},
+    "ride.driver_arrived": {"en": ("Driver arrived at pickup", "Your driver has arrived at your pickup point. Share your 4-digit boarding PIN to begin the trip."),
+                            "bn": ("ড্রাইভার পৌঁছেছেন", "আপনার ড্রাইভার পিকআপ পয়েন্টে পৌঁছেছেন। যাত্রা শুরু করতে ৪-সংখ্যার পিন শেয়ার করুন।")},
+    "ride.completed": {"en": ("Arrived at hospital", "Your medical ride has been completed safely. You can rate your driver anytime from Rides."),
+                       "bn": ("হাসপাতালে পৌঁছেছেন", "আপনার মেডিকেল রাইড নিরাপদে সম্পন্ন হয়েছে। রাইড পাতা থেকে ড্রাইভারকে রেটিং দিতে পারবেন।")},
+    "ride.cancelled": {"en": ("Medical ride cancelled", "Your scheduled medical ride has been cancelled."),
+                       "bn": ("মেডিকেল রাইড বাতিল", "আপনার নির্ধারিত মেডিকেল রাইডটি বাতিল করা হয়েছে।")},
 }
 
 

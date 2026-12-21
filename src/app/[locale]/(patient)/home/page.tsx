@@ -2,10 +2,10 @@
 
 import React from "react";
 import Link from "next/link";
-import { Mic } from "lucide-react";
+import { Car, Mic } from "lucide-react";
 import { usePageLocale } from "../../../usePageLocale";
 import { t, formatDhakaDateTime, formatDisplayNumber } from "../../../../i18n/format";
-import { useAppointments, useChart, useConsents, useTriageSessions } from "../../../../api/queries/hooks";
+import { useAppointments, useChart, useConsents, useRides, useTriageSessions } from "../../../../api/queries/hooks";
 import { useMe } from "../../../../auth/me";
 import { pickNextStep } from "../../../../features/patient/nextStep";
 import { APPOINTMENT_IN_PROGRESS, fill } from "../../../../features/patient/display";
@@ -22,10 +22,12 @@ export default function PatientHomePage() {
   const { me } = useMe();
   const appts = useAppointments({ limit: "100" });
   const consents = useConsents();
+  const rides = useRides();
   const openTriage = useTriageSessions({ state: "ACTIVE,PAUSED,SUMMARY_PENDING_REVIEW", limit: "5" });
   const chart = useChart(me?.patient_id ?? "", Boolean(me?.patient_id));
   const L = (k: string) => t(locale, `home.${k}`);
   const base = `/${locale}`;
+  const activeRidesCount = (rides.data ?? []).filter((r) => !["COMPLETED", "CANCELLED"].includes(r.state)).length;
 
   const loading = appts.isLoading || consents.isLoading;
   const failed = appts.isError || consents.isError;
@@ -97,7 +99,18 @@ export default function PatientHomePage() {
         <div className="rounded-panel bg-surface p-4 text-ink">
           <HandoverTracker entity="appointment" currentState={a.state} objectId={a.id} locale={locale} holderName={a.practitioner_name} variant="clinical" />
         </div>
-        <Link href={`${base}/appointments/${a.id}`} className={buttonVariants({ variant: "on-brand", size: "lg", className: "w-full sm:w-fit" })}>{L(`${key}.button`)}</Link>
+        <div className="flex flex-wrap items-center gap-3">
+          <Link href={`${base}/appointments/${a.id}`} className={buttonVariants({ variant: "on-brand", size: "lg", className: "w-full sm:w-fit" })}>{L(`${key}.button`)}</Link>
+          <Link
+            href={a.active_ride ? `${base}/rides` : `${base}/rides?book=1&appointment=${a.id}`}
+            className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-pill border border-surface/35 bg-surface/10 px-5 text-dense font-semibold text-brand-foreground no-underline transition-colors hover:bg-surface/20 sm:w-fit"
+          >
+            <Car aria-hidden className="size-4 shrink-0" />
+            {a.active_ride
+              ? t(locale, `rides.states.${a.active_ride.state}`)
+              : t(locale, "rides.scheduleForVisit")}
+          </Link>
+        </div>
       </>
     );
   } else {
@@ -143,17 +156,28 @@ export default function PatientHomePage() {
             {start}
           </Tile>
         )}
-        <Tile data-tour="patient-card-appointments" href={`${base}/appointments`} className="border-0 bg-sunken p-7 lg:col-span-4">
+        <Tile data-tour="patient-card-appointments" href={`${base}/appointments`} className="border-0 bg-sunken p-6 lg:col-span-3">
           <h2 className="m-0 text-subheading font-semibold">{t(locale, "nav.appointments")}</h2>
           <p className="m-0 mt-2 text-dense leading-relaxed text-ink-muted">{inProgress > 0 ? fill(L("appointmentsInProgress"), { n: formatDisplayNumber(inProgress, locale) }) : L("appointmentsEmpty")}</p>
         </Tile>
-        <Tile data-tour="patient-card-reports" href={`${base}/reports`} className="border-0 bg-sunken p-7 lg:col-span-4">
+        <Tile data-tour="patient-card-rides" href={`${base}/rides`} className="border-0 bg-sunken p-6 lg:col-span-3">
+          <h2 className="m-0 flex items-center gap-2 text-subheading font-semibold">
+            <Car aria-hidden className="size-4 text-indigo" />
+            {t(locale, "rides.homeTileTitle")}
+          </h2>
+          <p className="m-0 mt-2 text-dense leading-relaxed text-ink-muted">
+            {activeRidesCount > 0
+              ? fill(t(locale, "rides.homeTileActive"), { n: formatDisplayNumber(activeRidesCount, locale) })
+              : t(locale, "rides.homeTileEmpty")}
+          </p>
+        </Tile>
+        <Tile data-tour="patient-card-reports" href={`${base}/reports`} className="border-0 bg-sunken p-6 lg:col-span-3">
           <h2 className="m-0 text-subheading font-semibold">{t(locale, "nav.reports")}</h2>
           <p className="m-0 mt-2 text-dense leading-relaxed text-ink-muted">
             {reportCount > 0 ? fill(L("reportsCount"), { n: formatDisplayNumber(reportCount, locale) }) : L("reportsEmpty")}
           </p>
         </Tile>
-        <Tile data-tour="patient-card-consents" href={`${base}/consents`} className="border-0 bg-sunken p-7 lg:col-span-4">
+        <Tile data-tour="patient-card-consents" href={`${base}/consents`} className="border-0 bg-sunken p-6 lg:col-span-3">
           <h2 className="m-0 text-subheading font-semibold">{t(locale, "nav.consents")}</h2>
           <p className="m-0 mt-2 text-dense leading-relaxed text-ink-muted">
             {waiting > 0 ? fill(L("consentsWaiting"), { n: formatDisplayNumber(waiting, locale) }) : active > 0 ? fill(L("consentsActive"), { n: formatDisplayNumber(active, locale) }) : L("consentsEmpty")}

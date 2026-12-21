@@ -1,6 +1,7 @@
 import {
   Activity,
   CalendarCheck2,
+  Car,
   ClipboardList,
   FileText,
   Inbox,
@@ -44,6 +45,16 @@ export const PATIENT_DASHBOARD_TOUR: TourStep[] = [
       "Track active and past appointment requests, follow doctor confirmations step-by-step, and rate your doctor after a completed visit.",
     placement: "top",
     icon: CalendarCheck2,
+    padding: 8,
+  },
+  {
+    id: "patient-rides",
+    target: '[data-tour="patient-card-rides"]',
+    title: "Medi-Ride to Your Doctor",
+    description:
+      "Schedule a verified CNG, AC car, microbus, or medical ambulance on appointment day—with transparent BDT fares, live route progress, and a 4-digit boarding PIN.",
+    placement: "top",
+    icon: Car,
     padding: 8,
   },
   {
