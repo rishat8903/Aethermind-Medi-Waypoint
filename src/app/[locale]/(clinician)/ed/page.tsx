@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { usePageLocale } from "../../../usePageLocale";
 import {
   asList,
@@ -24,9 +25,9 @@ function TriageBadge({ category, locale }: { category?: EDVisitItem["triage_cate
   if (!category) return <span className="text-caption text-ink-muted">—</span>;
 
   const styleMap = {
-    RED: "bg-negative-wash text-negative border-negative",
-    ORANGE: "bg-attention-wash text-attention border-attention",
-    YELLOW: "bg-attention-wash text-ink border-attention",
+    RED: "bg-signal-wash text-signal border-signal",
+    ORANGE: "bg-ochre-wash text-ochre border-ochre",
+    YELLOW: "bg-ochre-wash text-ink border-ochre",
     GREEN: "bg-positive-wash text-positive border-positive",
     BLUE: "bg-indigo-wash text-indigo border-indigo",
   };
@@ -57,9 +58,26 @@ export default function EDQueuePage() {
   const locale = usePageLocale(undefined, "en");
   const L = (k: string) => t(locale, `ed.${k}`);
   const toast = useToast();
-  const [tab, setTab] = useState<"active" | "all">("active");
-  const [registering, setRegistering] = useState(false);
+  let tabParam: string | null = null;
+  let actionParam: string | null = null;
+  try {
+    const sp = useSearchParams();
+    tabParam = sp?.get("tab") ?? null;
+    actionParam = sp?.get("action") ?? null;
+  } catch {
+    tabParam = null;
+  }
+  const [tab, setTab] = useState<"active" | "all">(tabParam === "all" ? "all" : "active");
+  const [registering, setRegistering] = useState(actionParam === "register");
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (tabParam === "all" || tabParam === "active") setTab(tabParam);
+  }, [tabParam]);
+
+  useEffect(() => {
+    if (actionParam === "register") setRegistering(true);
+  }, [actionParam]);
 
   const visitsQuery = useEDVisits(tab === "active" ? "ARRIVED,TRIAGED,UNDER_CARE" : undefined);
   const createVisit = useCreateEDVisit();

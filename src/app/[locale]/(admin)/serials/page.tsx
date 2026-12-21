@@ -1,6 +1,8 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { usePageLocale } from "../../../usePageLocale";
+import { PageHeader } from "../../../../components/ui/surfaces";
 
 interface SerialRow {
   id: string;
@@ -16,6 +18,13 @@ interface SerialRow {
   state: string;
 }
 
+function formatDoctorLabel(name: string, nameBn: string, locale: "bn" | "en"): string {
+  const raw = (locale === "bn" ? nameBn || name : name || nameBn).trim();
+  if (!raw) return "—";
+  if (/^(dr\.?|prof\.?|ডা[.:ঃ]?|অধ্যাপক)\s*/i.test(raw)) return raw;
+  return locale === "bn" ? `ডা. ${raw}` : `Dr. ${raw}`;
+}
+
 function getCsrfToken(): string {
   if (typeof document === "undefined") return "";
   const m = document.cookie.match(/csrftoken=([^;]+)/);
@@ -23,6 +32,8 @@ function getCsrfToken(): string {
 }
 
 export default function AdminSerialsPage() {
+  const locale = usePageLocale(undefined, "en");
+  const isBn = locale === "bn";
   const [date, setDate] = useState(() => new Date().toISOString().slice(0, 10));
   const [rows, setRows] = useState<SerialRow[]>([]);
 
@@ -37,7 +48,7 @@ export default function AdminSerialsPage() {
   };
 
   useEffect(() => {
-    load();
+    void load();
   }, [date]);
 
   const act = async (id: string, action: "seen" | "no_show" | "cancel") => {
@@ -50,61 +61,69 @@ export default function AdminSerialsPage() {
   };
 
   return (
-    <main className="mx-auto max-w-5xl space-y-5 px-4 py-6 text-ink">
-      <header className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-semibold">Serials</h1>
-          <p className="text-sm text-ink-muted">Voice, desk, and app appointments in serial order</p>
-        </div>
-        <input
-          type="date"
-          value={date}
-          onChange={(e) => setDate(e.target.value)}
-          className="min-h-12 rounded-xl border border-line bg-surface px-3 text-base"
-        />
-      </header>
+    <div className="mx-auto max-w-5xl space-y-5 text-ink">
+      <PageHeader
+        title={isBn ? "সিরিয়াল তালিকা" : "Serials"}
+        context={
+          isBn
+            ? "ভয়েস, ডেস্ক এবং অ্যাপ অ্যাপয়েন্টমেন্ট সিরিয়াল ক্রমানুসারে"
+            : "Voice, desk, and app appointments in serial order"
+        }
+        actions={
+          <input
+            type="date"
+            aria-label={isBn ? "তারিখ নির্বাচন করুন" : "Select date"}
+            value={date}
+            onChange={(e) => setDate(e.target.value)}
+            className="min-h-11 rounded-control border border-line-strong bg-surface px-3 text-dense text-ink"
+          />
+        }
+      />
 
       <section className="space-y-3">
         {rows.length === 0 && (
-          <div className="rounded-2xl border border-line bg-surface p-6 text-sm text-ink-muted">
-            No serials booked for {date}.
+          <div className="rounded-tile border border-line bg-surface p-6 text-dense text-ink-muted">
+            {isBn ? `${date} তারিখে কোনো সিরিয়াল বুক করা নেই।` : `No serials booked for ${date}.`}
           </div>
         )}
         {rows.map((r) => (
-          <div key={r.id} className="rounded-2xl border border-line bg-surface p-4 space-y-3">
-            <div className="flex items-start justify-between gap-3">
+          <div key={r.id} className="space-y-3 rounded-tile border border-line bg-surface p-4">
+            <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <p className="text-base font-semibold">
+                <p className="m-0 text-subheading font-semibold text-ink">
                   Serial #{r.serial_number} · {r.patient_name}
                 </p>
-                <p className="text-sm text-ink-muted">
-                  Dr. {r.doctor_name_bn || r.doctor_name} · {new Date(r.estimated_time).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
+                <p className="m-0 text-dense text-ink-muted">
+                  {formatDoctorLabel(r.doctor_name, r.doctor_name_bn, locale)} ·{" "}
+                  {new Date(r.estimated_time).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
                 </p>
-                <p className="text-xs text-ink-muted">
+                <p className="m-0 text-caption text-ink-muted">
                   Phone: {r.phone} · Code: {r.booking_code || "—"} · Source: {r.source}
                 </p>
               </div>
-              <span className="rounded-full border border-line px-2.5 py-1 text-xs font-medium">{r.state}</span>
+              <span className="rounded-pill border border-line px-2.5 py-1 text-caption font-medium text-ink">
+                {r.state}
+              </span>
             </div>
             <div className="flex flex-wrap gap-2">
               <button
                 type="button"
-                onClick={() => act(r.id, "seen")}
-                className="min-h-11 rounded-xl bg-indigo px-3 text-xs font-medium text-surface"
+                onClick={() => void act(r.id, "seen")}
+                className="min-h-10 rounded-pill bg-indigo px-4 text-caption font-semibold text-surface hover:bg-indigo-hover"
               >
                 Seen
               </button>
               <button
                 type="button"
-                onClick={() => act(r.id, "no_show")}
-                className="min-h-11 rounded-xl border border-line px-3 text-xs font-medium"
+                onClick={() => void act(r.id, "no_show")}
+                className="min-h-10 rounded-pill border border-line-strong bg-surface px-4 text-caption font-medium text-ink hover:bg-sunken"
               >
                 No-show
               </button>
               <button
                 type="button"
-                onClick={() => act(r.id, "cancel")}
-                className="min-h-11 rounded-xl border border-line px-3 text-xs font-medium"
+                onClick={() => void act(r.id, "cancel")}
+                className="min-h-10 rounded-pill border border-line-strong bg-surface px-4 text-caption font-medium text-ink hover:bg-sunken"
               >
                 Cancel
               </button>
@@ -112,6 +131,6 @@ export default function AdminSerialsPage() {
           </div>
         ))}
       </section>
-    </main>
+    </div>
   );
 }

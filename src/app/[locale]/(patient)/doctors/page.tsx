@@ -202,18 +202,26 @@ export default function DoctorDiscoveryPage() {
   const L = (k: string) => t(locale, `doctors.${k}`);
   const { me } = useMe();
   let initialSpecialty = "";
+  let initialArea: string | null = null;
   let triageSessionId: string | undefined;
   try {
     const sp = useSearchParams();
     initialSpecialty = sp?.get("specialty") ?? "";
+    initialArea = sp?.get("area") ?? null;
     triageSessionId = sp?.get("triage_session_id") ?? undefined;
   } catch {
     initialSpecialty = "";
+    initialArea = null;
     triageSessionId = undefined;
   }
-  const [area, setArea] = useState<string | null>(null);
+  const [area, setArea] = useState<string | null>(initialArea);
   const [specialty, setSpecialty] = useState(initialSpecialty);
   const [pickerKey, setPickerKey] = useState(0);
+
+  React.useEffect(() => {
+    setSpecialty(initialSpecialty);
+    setArea(initialArea);
+  }, [initialSpecialty, initialArea]);
   const filters = useMemo(
     () => ({
       ...(area ? { area, near_area: area } : me?.patient_area ? { near_area: "me" } : {}),

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { motion, useInView, useReducedMotion } from "motion/react";
 import { cn } from "../../lib/cn";
 
@@ -22,13 +22,14 @@ export function BlurFade({
   inView = true,
 }: BlurFadeProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const hasObserver = typeof globalThis !== "undefined" && typeof globalThis.IntersectionObserver !== "undefined";
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
   const inViewResult = useInView(ref, { once: true, amount: 0.02 });
-  const shouldAnimate = inView && hasObserver ? inViewResult : true;
+  const shouldAnimate = !mounted || !inView ? true : inViewResult;
   const prefersReduced = useReducedMotion();
 
-  if (prefersReduced || !inView) {
-    return <div className={className}>{children}</div>;
+  if (prefersReduced || !inView || !mounted) {
+    return <div ref={ref} className={className}>{children}</div>;
   }
 
   return (

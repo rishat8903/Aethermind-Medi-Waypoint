@@ -54,10 +54,10 @@ export default function AdminCallsPage() {
   }, [statusFilter]);
 
   return (
-    <main className="mx-auto max-w-5xl space-y-5 px-4 py-6 text-ink">
+    <div className="mx-auto max-w-5xl space-y-5 text-ink">
       <header>
-        <h1 className="text-2xl font-semibold">Calls</h1>
-        <p className="text-sm text-ink-muted">Live, completed, failed, and human-handoff calls</p>
+        <h1 className="m-0 text-title font-semibold text-ink">Calls</h1>
+        <p className="m-0 text-dense text-ink-muted">Live, completed, failed, and human-handoff calls</p>
       </header>
 
       <div className="flex flex-wrap gap-2">
@@ -66,10 +66,10 @@ export default function AdminCallsPage() {
             key={f.key}
             type="button"
             onClick={() => setStatusFilter(f.key)}
-            className={`min-h-11 rounded-full px-4 text-sm font-medium border ${
+            className={`min-h-10 rounded-pill px-4 text-dense font-medium border ${
               statusFilter === f.key
                 ? "border-indigo bg-indigo text-surface"
-                : "border-line bg-surface text-ink"
+                : "border-line-strong bg-surface text-ink hover:bg-sunken"
             }`}
           >
             {f.label}
@@ -77,9 +77,9 @@ export default function AdminCallsPage() {
         ))}
       </div>
 
-      <section className="rounded-2xl border border-line bg-surface divide-y divide-line">
-        {loading && <p className="p-4 text-sm text-ink-muted">Loading calls…</p>}
-        {!loading && rows.length === 0 && <p className="p-4 text-sm text-ink-muted">No matching calls.</p>}
+      <section className="divide-y divide-line rounded-tile border border-line bg-surface">
+        {loading && <p className="p-4 text-dense text-ink-muted">Loading calls…</p>}
+        {!loading && rows.length === 0 && <p className="p-4 text-dense text-ink-muted">No matching calls.</p>}
         {rows.map((r) => (
           <Link
             key={r.id}
@@ -87,21 +87,21 @@ export default function AdminCallsPage() {
             className="flex min-h-16 flex-col justify-between gap-2 p-4 text-ink no-underline hover:bg-sunken/40 sm:flex-row sm:items-center"
           >
             <div>
-              <p className="text-sm font-semibold">
+              <p className="m-0 text-dense font-semibold">
                 {r.id.slice(0, 8)}… · {r.mode === "voice" ? "Web call" : "Text"} ({r.language.toUpperCase()})
               </p>
-              <p className="text-xs text-ink-muted">
+              <p className="m-0 text-caption text-ink-muted">
                 {new Date(r.started_at).toLocaleString()}
                 {r.duration_seconds !== null ? ` · ${r.duration_seconds}s` : ""}
                 {r.handoff_reason ? ` · ${r.handoff_reason}` : ""}
               </p>
             </div>
-            <span className="self-start rounded-full border border-line px-3 py-1 text-xs font-medium sm:self-auto">
+            <span className="self-start rounded-pill border border-line px-3 py-1 text-caption font-medium sm:self-auto">
               {r.status.replace("_", " ")}
             </span>
           </Link>
         ))}
       </section>
-    </main>
+    </div>
   );
 }

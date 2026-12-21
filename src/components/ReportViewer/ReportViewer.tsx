@@ -105,6 +105,7 @@ export function ReportViewer({
       </TabsContent>
 
       <TabsContent value="values" forceMount className="m-0 rounded-panel border border-line bg-surface p-4 lg:block">
+        <div className="overflow-x-auto">
         <table className="w-full border-collapse text-dense [&_td]:border-b [&_td]:border-line [&_td]:p-2 [&_th]:border-b [&_th]:border-line [&_th]:p-2 [&_th]:text-start">
           <thead>
             <tr>
@@ -167,6 +168,7 @@ export function ReportViewer({
             })}
           </tbody>
         </table>
+        </div>
 
         <div className="mt-4 flex justify-end gap-3">
           {onReject && (

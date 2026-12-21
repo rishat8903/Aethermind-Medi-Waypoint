@@ -13,6 +13,7 @@ import { useMe } from "../../auth/me";
 import { cn } from "../../lib/cn";
 import { buttonVariants } from "../ui/button";
 import { LanguageSwitch } from "../LanguageSwitch/LanguageSwitch";
+import { MusaidAiWidget } from "../AiAssistant/MusaidAiWidget";
 import dynamic from "next/dynamic";
 import { CircleUser } from "lucide-react";
 import { NavGlyph } from "./icons";
@@ -48,18 +49,18 @@ export function PatientShell({ children }: { children: React.ReactNode }) {
           {t(locale, "shell.skipToContent")}
         </a>
         <header className="sticky top-0 z-30 bg-paper/95 backdrop-blur-sm">
-          <div className="mx-auto flex w-full max-w-[1040px] items-center justify-between gap-3 border-b border-line px-4 py-3 sm:px-6">
-            <Link href={exitHref} className="no-underline transition-opacity hover:opacity-80" aria-label="Medi Waypoint">
+          <div className="mx-auto flex w-full max-w-[1040px] items-center justify-between gap-1.5 border-b border-line px-3 py-2.5 sm:gap-3 sm:px-6 sm:py-3">
+            <Link href={exitHref} className="shrink-0 no-underline transition-opacity hover:opacity-80" aria-label="Medi Waypoint">
               <Wordmark />
             </Link>
-            <div data-tour="patient-header-controls" className="flex items-center gap-2">
+            <div data-tour="patient-header-controls" className="flex shrink-0 items-center gap-1.5 sm:gap-2">
               <LanguageSwitch locale={locale} size="sm" />
               {!me && (
-                <Link href={`/${locale}/login`} className={buttonVariants({ variant: "quiet", size: "sm" })}>
+                <Link href={`/${locale}/login`} className={buttonVariants({ variant: "quiet", size: "sm", className: "whitespace-nowrap shrink-0 px-2.5 sm:px-4" })}>
                   {t(locale, "shell.signIn")}
                 </Link>
               )}
-              <Link href={exitHref} className={buttonVariants({ variant: "secondary", size: "sm" })}>
+              <Link href={exitHref} className={buttonVariants({ variant: "secondary", size: "sm", className: "whitespace-nowrap shrink-0 px-2.5 text-caption sm:px-4 sm:text-dense" })}>
                 {t(locale, "shell.exitFocus")}
               </Link>
             </div>
@@ -81,8 +82,8 @@ export function PatientShell({ children }: { children: React.ReactNode }) {
         {t(locale, "shell.skipToContent")}
       </a>
       <header className="sticky top-0 z-30 bg-paper/95 backdrop-blur-sm">
-        <div className="mx-auto flex w-full max-w-[1040px] items-center justify-between gap-3 border-b border-line px-4 py-3 sm:px-6">
-          <Link href={`/${locale}${me ? "/home" : ""}`} className="no-underline transition-opacity hover:opacity-80" aria-label="Medi Waypoint">
+        <div className="mx-auto flex w-full max-w-[1040px] items-center justify-between gap-1.5 border-b border-line px-3 py-2.5 sm:gap-3 sm:px-6 sm:py-3">
+          <Link href={`/${locale}${me ? "/home" : ""}`} className="shrink-0 no-underline transition-opacity hover:opacity-80" aria-label="Medi Waypoint">
             <Wordmark />
           </Link>
           {items.length > 0 && (
@@ -102,14 +103,14 @@ export function PatientShell({ children }: { children: React.ReactNode }) {
               ))}
             </nav>
           )}
-          <div data-tour="patient-header-controls" className="flex items-center gap-2">
+          <div data-tour="patient-header-controls" className="flex shrink-0 items-center gap-1 sm:gap-2">
             <LanguageSwitch locale={locale} size="sm" />
             {me ? (
               <>
                 <Link
                   href={`/${locale}/notifications`}
                   aria-label={t(locale, "nav.notifications")}
-                  className="relative flex size-11 items-center justify-center rounded-pill transition-colors hover:bg-sunken"
+                  className="relative flex size-9 items-center justify-center rounded-pill transition-colors hover:bg-sunken sm:size-11"
                 >
                   <Bell aria-hidden className="size-5" />
                   {unreadCount > 0 && (
@@ -146,9 +147,17 @@ export function PatientShell({ children }: { children: React.ReactNode }) {
         </div>
       </header>
 
-      <main id="main" className={cn("mx-auto w-full max-w-[1040px] flex-1 px-4 pt-5 pb-8 sm:px-6", items.length > 0 && "pb-24 lg:pb-10")}>
+      <main
+        id="main"
+        className={cn(
+          "mx-auto w-full max-w-[1040px] flex-1 px-4 pt-5 pb-8 sm:px-6",
+          items.length > 0 && (isSignedInPatient ? "pb-36 lg:pb-24" : "pb-24 lg:pb-10"),
+        )}
+      >
         {children}
       </main>
+
+      {isSignedInPatient && <MusaidAiWidget roleArea="patient" locale={locale} />}
 
       {items.length > 0 && (
         <nav aria-label={t(locale, "shell.mainNav")} className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-line bg-surface/95 px-2 pt-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))] backdrop-blur-sm lg:hidden">

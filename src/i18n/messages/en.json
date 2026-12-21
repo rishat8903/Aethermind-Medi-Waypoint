@@ -677,8 +677,8 @@
     },
     "capacity": {
       "title": "Capacity reports",
-      "context": "Dated service capacity reports (never live per INV-14)",
-      "notice": "Capacity data always displays its timestamp and reporting source. It is never shown as live (INV-14).",
+      "context": "Dated service capacity reports (manually reported)",
+      "notice": "Capacity data always displays its timestamp and reporting source. It is manually reported and never shown as live.",
       "empty": "No capacity reports found for this facility.",
       "loading": "Loading capacity reports",
       "error": "Failed to load capacity reports.",

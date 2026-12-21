@@ -535,8 +535,15 @@ export interface AdminSchedule {
 
 export interface AdminCapacityReport {
   id: string;
-  facility: string;
-  facility_name?: string;
+  facility?: string;
+  facility_id?: string | null;
+  facility_name?: string | null;
+  facility_name_bn?: string | null;
+  service_code?: string | null;
+  service_name?: string | null;
+  reported_value?: Record<string, unknown> | null;
+  source?: string | null;
+  is_stale?: boolean;
   reported_at: string;
   service_capacities?: Record<string, unknown>;
   general_medicine_beds?: number;
@@ -823,11 +830,12 @@ export interface KnowledgeDocument {
 export interface KnowledgeHit { document_name: string; page_number: number; relevant_information: string; score: number }
 
 /** The list refreshes every 3 s while any book is still being processed. */
-export function useKnowledgeDocuments() {
+export function useKnowledgeDocuments(enabled = true) {
   const api = useApi();
   return useQuery({
     queryKey: ["admin", "knowledge"],
     queryFn: async () => (await api.get<{ results: KnowledgeDocument[] }>("/admin/knowledge/documents")).data.results,
+    enabled,
     refetchInterval: (q) => (q.state.data?.some((d) => d.status === "PROCESSING") ? 3000 : false),
   });
 }

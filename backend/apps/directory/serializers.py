@@ -30,13 +30,27 @@ class ServiceSerializer(serializers.ModelSerializer):
 
 class CapacityReportSerializer(serializers.ModelSerializer):
     id = serializers.UUIDField(source="public_id", read_only=True)
+    facility_id = serializers.UUIDField(source="facility.public_id", read_only=True, allow_null=True)
+    facility_name = serializers.CharField(source="facility.name", read_only=True, allow_null=True)
+    facility_name_bn = serializers.CharField(source="facility.name_bn", read_only=True, allow_null=True)
     service_code = serializers.CharField(source="service.code", read_only=True, allow_null=True)
     service_name = serializers.CharField(source="service.name", read_only=True, allow_null=True)
     is_stale = serializers.BooleanField(read_only=True)
 
     class Meta:
         model = CapacityReport
-        fields = ["id", "service_code", "service_name", "reported_value", "reported_at", "source", "is_stale"]
+        fields = [
+            "id",
+            "facility_id",
+            "facility_name",
+            "facility_name_bn",
+            "service_code",
+            "service_name",
+            "reported_value",
+            "reported_at",
+            "source",
+            "is_stale",
+        ]
 
 
 class FacilityDirectorySerializer(serializers.ModelSerializer):

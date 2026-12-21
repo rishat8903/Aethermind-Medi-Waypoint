@@ -124,6 +124,7 @@ export function PatientHeldSummary({
             {L("activeMedications")}
           </h2>
           {medications.length > 0 ? (
+            <div className="overflow-x-auto">
             <table className="w-full text-start text-dense border border-line">
               <thead className="bg-sunken border-b border-line text-caption font-semibold">
                 <tr>
@@ -144,6 +145,7 @@ export function PatientHeldSummary({
                 ))}
               </tbody>
             </table>
+            </div>
           ) : (
             <p className="m-0 text-caption text-ink-muted border border-line rounded-control p-2 bg-sunken">
               {L("noMedications")}
@@ -183,6 +185,7 @@ export function PatientHeldSummary({
             </span>
           </div>
           {testResults.length > 0 ? (
+            <div className="overflow-x-auto">
             <table className="w-full text-start text-dense border border-line">
               <thead className="bg-sunken border-b border-line text-caption font-semibold">
                 <tr>
@@ -210,6 +213,7 @@ export function PatientHeldSummary({
                 ))}
               </tbody>
             </table>
+            </div>
           ) : (
             <p className="m-0 text-caption text-ink-muted border border-line rounded-control p-2 bg-sunken">
               {L("noResults")}

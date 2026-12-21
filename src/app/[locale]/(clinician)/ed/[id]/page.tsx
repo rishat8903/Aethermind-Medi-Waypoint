@@ -40,9 +40,9 @@ function TriageBadge({ category, locale }: { category?: string | null; locale: "
   if (!category) return null;
 
   const styleMap: Record<string, string> = {
-    RED: "bg-negative-wash text-negative border-negative",
-    ORANGE: "bg-attention-wash text-attention border-attention",
-    YELLOW: "bg-attention-wash text-ink border-attention",
+    RED: "bg-signal-wash text-signal border-signal",
+    ORANGE: "bg-ochre-wash text-ochre border-ochre",
+    YELLOW: "bg-ochre-wash text-ink border-ochre",
     GREEN: "bg-positive-wash text-positive border-positive",
     BLUE: "bg-indigo-wash text-indigo border-indigo",
   };

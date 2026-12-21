@@ -72,7 +72,7 @@ export function DoctorReviewForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-xl border border-line bg-surface p-5 shadow-sm space-y-4"
+      className="space-y-4 rounded-panel border border-line bg-surface p-5 shadow-raised"
     >
       <div>
         <h3 className="m-0 text-subheading font-semibold text-ink">
@@ -98,9 +98,9 @@ export function DoctorReviewForm({
               onClick={() => setRating(star)}
               onMouseEnter={() => setHoverRating(star)}
               onMouseLeave={() => setHoverRating(0)}
-              className="appearance-none border-0 bg-transparent cursor-pointer text-2xl leading-none p-1 rounded focus:outline-none focus:ring-2 focus:ring-indigo transition-colors"
+              className="appearance-none border-0 bg-transparent cursor-pointer text-[24px] leading-none p-1 rounded-control focus:outline-none focus:ring-2 focus:ring-indigo transition-colors"
             >
-              <span className={active ? "text-amber-500" : "text-line-strong"}>★</span>
+              <span className={active ? "text-ochre" : "text-line-strong"} style={active ? { color: "#D97706" } : undefined}>★</span>
             </button>
           );
         })}

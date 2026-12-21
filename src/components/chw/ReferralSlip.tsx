@@ -66,7 +66,7 @@ export function ReferralSlip({
               <span className="text-caption font-semibold uppercase tracking-wider text-ink-muted">
                 {L("referenceCode")}
               </span>
-              <div className="font-mono text-2xl font-bold tracking-wider tabular-nums text-ink">
+              <div className="font-mono text-code font-bold tracking-wider tabular-nums text-ink">
                 {referenceCode}
               </div>
               <span className="font-mono text-caption text-ink-muted">{qrToken}</span>

@@ -408,7 +408,7 @@ export default function NewReferralPage() {
                 accept="application/pdf,image/*"
                 disabled={uploadDoc.isPending}
                 onChange={(e) => void onAttachReport(e.target.files?.[0])}
-                className="text-dense"
+                className="block w-full cursor-pointer text-dense text-ink-muted file:me-3 file:cursor-pointer file:rounded-pill file:border file:border-indigo/40 file:bg-indigo-wash file:px-4 file:py-2 file:text-dense file:font-semibold file:text-indigo hover:file:bg-indigo hover:file:text-surface"
               />
             )}
           </Field>
@@ -448,6 +448,7 @@ export default function NewReferralPage() {
         <h2 className="m-0 text-heading font-semibold">{L("urgencyStep")}</h2>
         <SegmentedControl
           label={L("urgency")}
+          className="w-fit"
           value={urgency}
           onValueChange={setUrgency}
           options={[

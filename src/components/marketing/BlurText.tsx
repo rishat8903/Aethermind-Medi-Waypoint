@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { cn } from "../../lib/cn";
 
@@ -11,10 +11,12 @@ export interface BlurTextProps {
 }
 
 export function BlurText({ text, className, delay = 0.08 }: BlurTextProps) {
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
   const prefersReduced = useReducedMotion();
   const words = text.split(" ");
 
-  if (prefersReduced) {
+  if (!mounted || prefersReduced) {
     return <span className={className}>{text}</span>;
   }
 

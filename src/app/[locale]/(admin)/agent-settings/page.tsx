@@ -1,6 +1,11 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { usePageLocale } from "../../../usePageLocale";
+import { hasRole } from "../../../../auth/access";
+import { useMe } from "../../../../auth/me";
+import { EmptyState } from "../../../../components/ui/states";
+import { PageHeader } from "../../../../components/ui/surfaces";
 
 interface AgentSettingsForm {
   service_name: string;
@@ -19,6 +24,10 @@ function getCsrfToken(): string {
 }
 
 export default function AdminAgentSettingsPage() {
+  const locale = usePageLocale(undefined, "en");
+  const isBn = locale === "bn";
+  const { me } = useMe();
+  const isPlatformAdmin = hasRole(me, "platform_admin");
   const [form, setForm] = useState<AgentSettingsForm>({
     service_name: "",
     agent_name: "",
@@ -31,10 +40,23 @@ export default function AdminAgentSettingsPage() {
   const [status, setStatus] = useState<string | null>(null);
 
   useEffect(() => {
+    if (!isPlatformAdmin) return;
     fetch("/api/v1/triage/admin/agent-settings", { credentials: "same-origin" })
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => d && setForm(d));
-  }, []);
+  }, [isPlatformAdmin]);
+
+  if (!isPlatformAdmin) {
+    return (
+      <EmptyState
+        message={
+          isBn
+            ? "কেবল প্ল্যাটফর্ম অ্যাডমিন এআই এজেন্ট সেটিংস পরিবর্তন করতে পারবেন।"
+            : "Only a platform admin can configure AI voice agent settings."
+        }
+      />
+    );
+  }
 
   const save = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -45,92 +67,96 @@ export default function AdminAgentSettingsPage() {
       headers: { "Content-Type": "application/json", "X-CSRFToken": getCsrfToken() },
       body: JSON.stringify(form),
     });
-    setStatus(res.ok ? "Saved." : "Could not save settings. Check extension digits.");
+    setStatus(res.ok ? (isBn ? "সংরক্ষিত হয়েছে।" : "Saved.") : (isBn ? "সংরক্ষণ করা যায়নি।" : "Could not save settings. Check extension digits."));
   };
 
   return (
-    <main className="mx-auto max-w-2xl space-y-6 px-4 py-6 text-ink">
-      <header>
-        <h1 className="text-2xl font-semibold">Agent Settings</h1>
-        <p className="text-sm text-ink-muted">Configure greeting, desk number, extension, and guardrails</p>
-      </header>
+    <div className="mx-auto max-w-2xl space-y-6 text-ink">
+      <PageHeader
+        title={isBn ? "এজেন্ট সেটিংস" : "Agent Settings"}
+        context={
+          isBn
+            ? "অভিবাদন, ফ্রন্ট-ডেস্ক নম্বর, এক্সটেনশন এবং নিরাপত্তা নির্দেশিকা নির্ধারণ করুন"
+            : "Configure greeting, desk number, extension, and guardrails"
+        }
+      />
 
-      <form onSubmit={save} className="space-y-4 rounded-2xl border border-line bg-surface p-4">
-        <label className="block space-y-1 text-sm">
+      <form onSubmit={save} className="space-y-4 rounded-tile border border-line bg-surface p-4 sm:p-5">
+        <label className="block space-y-1 text-dense">
           <span className="font-medium">Service name</span>
           <input
             value={form.service_name}
             onChange={(e) => setForm({ ...form, service_name: e.target.value })}
-            className="min-h-12 w-full rounded-xl border border-line px-3 text-base"
+            className="min-h-12 w-full rounded-control border border-line-strong bg-paper px-3 text-body"
           />
         </label>
 
-        <label className="block space-y-1 text-sm">
+        <label className="block space-y-1 text-dense">
           <span className="font-medium">Agent name</span>
           <input
             value={form.agent_name}
             onChange={(e) => setForm({ ...form, agent_name: e.target.value })}
-            className="min-h-12 w-full rounded-xl border border-line px-3 text-base"
+            className="min-h-12 w-full rounded-control border border-line-strong bg-paper px-3 text-body"
           />
         </label>
 
-        <label className="block space-y-1 text-sm">
+        <label className="block space-y-1 text-dense">
           <span className="font-medium">Bengali greeting</span>
           <textarea
             rows={3}
             value={form.greeting_bn}
             onChange={(e) => setForm({ ...form, greeting_bn: e.target.value })}
-            className="w-full rounded-xl border border-line p-3 text-base leading-relaxed"
+            className="w-full rounded-control border border-line-strong bg-paper p-3 text-body leading-relaxed"
           />
         </label>
 
-        <label className="block space-y-1 text-sm">
+        <label className="block space-y-1 text-dense">
           <span className="font-medium">English greeting</span>
           <textarea
             rows={3}
             value={form.greeting_en}
             onChange={(e) => setForm({ ...form, greeting_en: e.target.value })}
-            className="w-full rounded-xl border border-line p-3 text-base"
+            className="w-full rounded-control border border-line-strong bg-paper p-3 text-body leading-relaxed"
           />
         </label>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <label className="block space-y-1 text-sm">
+          <label className="block space-y-1 text-dense">
             <span className="font-medium">Front-desk phone</span>
             <input
               value={form.front_desk_number}
               onChange={(e) => setForm({ ...form, front_desk_number: e.target.value })}
-              className="min-h-12 w-full rounded-xl border border-line px-3 text-base"
+              className="min-h-12 w-full rounded-control border border-line-strong bg-paper px-3 text-body"
             />
           </label>
-          <label className="block space-y-1 text-sm">
+          <label className="block space-y-1 text-dense">
             <span className="font-medium">Extension (digits only)</span>
             <input
               inputMode="numeric"
               value={form.front_desk_extension}
               onChange={(e) => setForm({ ...form, front_desk_extension: e.target.value })}
-              className="min-h-12 w-full rounded-xl border border-line px-3 text-base"
+              className="min-h-12 w-full rounded-control border border-line-strong bg-paper px-3 text-body"
             />
           </label>
         </div>
 
-        <label className="block space-y-1 text-sm">
+        <label className="block space-y-1 text-dense">
           <span className="font-medium">Extra guardrails (private)</span>
           <textarea
             rows={3}
             value={form.extra_rules}
             onChange={(e) => setForm({ ...form, extra_rules: e.target.value })}
-            className="w-full rounded-xl border border-line p-3 text-base"
+            className="w-full rounded-control border border-line-strong bg-paper p-3 text-body"
           />
         </label>
 
-        <div className="flex items-center justify-between pt-2">
-          <span className="text-sm text-ink-muted">{status}</span>
-          <button type="submit" className="min-h-12 rounded-xl bg-indigo px-6 text-sm font-medium text-surface">
-            Save settings
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
+          <span className="text-dense text-ink-muted">{status}</span>
+          <button type="submit" className="min-h-11 rounded-pill bg-indigo px-6 text-dense font-semibold text-surface hover:bg-indigo-hover">
+            {isBn ? "সেটিংস সংরক্ষণ করুন" : "Save settings"}
           </button>
         </div>
       </form>
-    </main>
+    </div>
   );
 }

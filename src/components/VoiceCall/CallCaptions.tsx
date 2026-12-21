@@ -65,7 +65,7 @@ export function CallCaptions({
                   "flex min-w-0 max-w-[85%] flex-col gap-1.5 rounded-[20px] px-4 py-3",
                   isAssistant
                     ? isLatestAssistant
-                      ? "border border-indigo/25 bg-paper text-ink shadow-xs"
+                      ? "border border-indigo/25 bg-paper text-ink shadow-raised"
                       : "bg-sunken/75 text-ink"
                     : "bg-indigo-wash text-ink",
                 )}

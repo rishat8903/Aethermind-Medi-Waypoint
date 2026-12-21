@@ -4,10 +4,33 @@ import React from "react";
 import { AlertCircle } from "lucide-react";
 import { usePageLocale } from "../../../usePageLocale";
 import { formatDhakaDateTime, formatTimeAgo, t } from "../../../../i18n/format";
-import { asList, useAdminCapacityReports } from "../../../../api/queries/hooks";
+import { asList, useAdminCapacityReports, type AdminCapacityReport } from "../../../../api/queries/hooks";
 import { PageHeader } from "../../../../components/ui/surfaces";
 import { Table, TableCell, TableHead, TableHeaderCell, TableRow } from "../../../../components/ui/table";
 import { EmptyState, ErrorState, Skeleton } from "../../../../components/ui/states";
+
+function formatCapacitySummary(rep: AdminCapacityReport): string {
+  const parts: string[] = [];
+  if (rep.service_name) {
+    parts.push(rep.service_name);
+  }
+  if (rep.reported_value && typeof rep.reported_value === "object") {
+    const details = Object.entries(rep.reported_value)
+      .filter(([, v]) => v !== null && v !== undefined && v !== "")
+      .map(([k, v]) => `${k.replace(/_/g, " ")}: ${String(v)}`);
+    if (details.length > 0) parts.push(details.join(", "));
+  }
+  if (parts.length > 0) {
+    return rep.source ? `${parts.join(" — ")} (${rep.source})` : parts.join(" — ");
+  }
+  if (rep.service_capacities && Object.keys(rep.service_capacities).length > 0) {
+    return Object.entries(rep.service_capacities).map(([k, v]) => `${k}: ${String(v)}`).join("; ");
+  }
+  if (rep.general_medicine_beds !== undefined) {
+    return `General Medicine beds: ${rep.general_medicine_beds}`;
+  }
+  return "—";
+}
 
 export default function AdminCapacityPage() {
   const locale = usePageLocale(undefined, "en");
@@ -15,7 +38,7 @@ export default function AdminCapacityPage() {
   const reports = asList(data);
 
   return (
-    <main className="flex flex-col gap-4 p-4 lg:p-6">
+    <div className="flex flex-col gap-4">
       <PageHeader
         title={t(locale, "admin.capacity.title")}
         context={t(locale, "admin.capacity.context")}
@@ -52,26 +75,25 @@ export default function AdminCapacityPage() {
             {reports.map((rep) => {
               const timeAgo = formatTimeAgo(rep.reported_at, locale);
               const formattedTime = formatDhakaDateTime(rep.reported_at, locale);
+              const facilityLabel =
+                (locale === "bn" && rep.facility_name_bn) ||
+                rep.facility_name ||
+                rep.facility ||
+                "—";
               return (
                 <TableRow key={rep.id}>
-                  <TableCell className="font-semibold text-ink">{rep.facility_name || rep.facility}</TableCell>
+                  <TableCell className="font-semibold text-ink">{facilityLabel}</TableCell>
                   <TableCell className="text-dense text-ink">
                     <div>{formattedTime}</div>
                     <div className="text-caption text-ink-muted">({timeAgo})</div>
                   </TableCell>
-                  <TableCell className="text-ink-muted">
-                    {rep.service_capacities && Object.keys(rep.service_capacities).length > 0
-                      ? Object.entries(rep.service_capacities).map(([k, v]) => `${k}: ${v}`).join("; ")
-                      : rep.general_medicine_beds !== undefined
-                        ? `General Medicine beds: ${rep.general_medicine_beds}`
-                        : "—"}
-                  </TableCell>
+                  <TableCell className="text-ink-muted">{formatCapacitySummary(rep)}</TableCell>
                 </TableRow>
               );
             })}
           </tbody>
         </Table>
       )}
-    </main>
+    </div>
   );
 }
