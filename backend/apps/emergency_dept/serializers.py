@@ -76,16 +76,16 @@ class EDVisitSerializer(serializers.ModelSerializer):
             "created_at",
         ]
 
-    def get_patient_name(self, obj):
+    def get_patient_name(self, obj) -> str:
         return f"{obj.patient.given_name} {obj.patient.family_name}".strip()
 
-    def get_observations(self, obj):
+    def get_observations(self, obj) -> list[dict]:
         if not obj.encounter:
             return []
         obs = obj.encounter.observations.all()
         return ObservationSerializer(obs, many=True).data
 
-    def get_allowed_actions(self, obj):
+    def get_allowed_actions(self, obj) -> list[str]:
         request = self.context.get("request")
         user = request.user if request else None
         obj.TRANSITIONS = ED_VISIT_TRANSITIONS

@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Medi-Waypoint API</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5.17.14/swagger-ui.css">
+</head><body><div id="swagger-ui"></div>
+<script src="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5.17.14/swagger-ui-bundle.js"></script>
+<script>
+function getCookie(n){var m=document.cookie.match('(?:^|; )'+n+'=([^;]*)');return m?decodeURIComponent(m[1]):null;}
+window.ui=SwaggerUIBundle({url:"openapi.json",dom_id:"#swagger-ui",deepLinking:true,withCredentials:true,
+ persistAuthorization:true,displayRequestDuration:true,
+ requestInterceptor:function(req){req.credentials="include";var t=getCookie("csrftoken");if(t){req.headers["X-CSRFToken"]=t;}return req;}});
+</script></body></html>

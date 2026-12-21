@@ -75,34 +75,34 @@ class ReferralSerializer(serializers.ModelSerializer):
             "escalated_at",
         ]
 
-    def get_patient_system_id(self, obj):
+    def get_patient_system_id(self, obj) -> str | None:
         ident = obj.patient.identifiers.filter(system="system_id").first()
         return ident.value if ident else None
 
-    def get_patient_has_account(self, obj):
+    def get_patient_has_account(self, obj) -> bool:
         return hasattr(obj.patient, "account") and obj.patient.account is not None
 
-    def get_consent_state(self, obj):
+    def get_consent_state(self, obj) -> str:
         if obj.emergency_mode and not obj.consent:
             return "emergency_exception_pending_policy"
         if not obj.consent:
             return "not_requested"
         return obj.consent.state.lower()
 
-    def get_allowed_actions(self, obj):
+    def get_allowed_actions(self, obj) -> list[str]:
         request = self.context.get("request")
         user = getattr(request, "user", None) if request else None
         obj.TRANSITIONS = REFERRAL_TRANSITIONS
         return compute_allowed_actions(obj, user)
 
-    def get_history(self, obj):
+    def get_history(self, obj) -> list[dict]:
         entries = HistoryEntry.objects.filter(
             aggregate_type=obj._meta.model_name,
             aggregate_id=obj.public_id,
         )
         return HistoryEntrySerializer(entries, many=True).data
 
-    def get_report_history(self, obj):
+    def get_report_history(self, obj) -> dict:
         from apps.ai.report_analysis import get_or_build_patient_report_history
 
         return get_or_build_patient_report_history(obj.patient)

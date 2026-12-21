@@ -1,6 +1,8 @@
 """REST API views for Medi-Ride scheduling, tracking, rating, and admin dispatch."""
 from rest_framework import permissions, status, views
 from rest_framework.response import Response
+from drf_spectacular.types import OpenApiTypes
+from drf_spectacular.utils import extend_schema
 
 from apps.common.exceptions import NotFoundError, PermissionDeniedError, ValidationError
 from .models import RideDriver
@@ -32,6 +34,7 @@ from .transitions import is_dispatch_admin
 class RideEstimateView(views.APIView):
     permission_classes = [permissions.IsAuthenticated]
 
+    @extend_schema(tags=["Rides"], request=OpenApiTypes.OBJECT, responses=OpenApiTypes.OBJECT)
     def post(self, request):
         serializer = RideEstimateRequestSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
@@ -42,6 +45,7 @@ class RideEstimateView(views.APIView):
 class RideListCreateView(views.APIView):
     permission_classes = [permissions.IsAuthenticated]
 
+    @extend_schema(tags=["Rides"], request=OpenApiTypes.OBJECT, responses=OpenApiTypes.OBJECT)
     def get(self, request):
         state = request.query_params.get("state")
         appointment_id = request.query_params.get("appointment")
@@ -57,6 +61,7 @@ class RideListCreateView(views.APIView):
         data = RideBookingSerializer(qs[:100], many=True, context={"request": request}).data
         return Response({"results": data})
 
+    @extend_schema(tags=["Rides"], request=OpenApiTypes.OBJECT, responses=OpenApiTypes.OBJECT)
     def post(self, request):
         serializer = RideCreateSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
@@ -75,6 +80,7 @@ class RideListCreateView(views.APIView):
 class RideDetailView(views.APIView):
     permission_classes = [permissions.IsAuthenticated]
 
+    @extend_schema(tags=["Rides"], request=OpenApiTypes.OBJECT, responses=OpenApiTypes.OBJECT)
     def get(self, request, public_id):
         ride = get_ride_by_public_id(request.user, public_id)
         return Response(RideBookingSerializer(ride, context={"request": request}).data)
@@ -83,6 +89,7 @@ class RideDetailView(views.APIView):
 class RideActionView(views.APIView):
     permission_classes = [permissions.IsAuthenticated]
 
+    @extend_schema(tags=["Rides"], request=OpenApiTypes.OBJECT, responses=OpenApiTypes.OBJECT)
     def post(self, request, public_id, action):
         serializer = RideActionSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
@@ -122,6 +129,7 @@ class RideActionView(views.APIView):
 class RideRateView(views.APIView):
     permission_classes = [permissions.IsAuthenticated]
 
+    @extend_schema(tags=["Rides"], request=OpenApiTypes.OBJECT, responses=OpenApiTypes.OBJECT)
     def post(self, request, public_id):
         serializer = RideRateSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
@@ -139,6 +147,7 @@ class RideRateView(views.APIView):
 class AdminRidesOverviewView(views.APIView):
     permission_classes = [permissions.IsAuthenticated]
 
+    @extend_schema(tags=["Rides"], request=OpenApiTypes.OBJECT, responses=OpenApiTypes.OBJECT)
     def get(self, request):
         overview = get_admin_rides_overview(request.user)
         return Response(
@@ -154,6 +163,7 @@ class AdminRidesOverviewView(views.APIView):
 class AdminDriversListView(views.APIView):
     permission_classes = [permissions.IsAuthenticated]
 
+    @extend_schema(tags=["Rides"], request=OpenApiTypes.OBJECT, responses=OpenApiTypes.OBJECT)
     def get(self, request):
         vehicle_type = request.query_params.get("vehicle_type")
         active_only = request.query_params.get("active") == "true"
@@ -164,6 +174,7 @@ class AdminDriversListView(views.APIView):
 class AdminDriverToggleView(views.APIView):
     permission_classes = [permissions.IsAuthenticated]
 
+    @extend_schema(tags=["Rides"], request=OpenApiTypes.OBJECT, responses=OpenApiTypes.OBJECT)
     def patch(self, request, public_id):
         if not is_dispatch_admin(request.user, None, {}):
             raise PermissionDeniedError("Admin access is required to update driver availability.")

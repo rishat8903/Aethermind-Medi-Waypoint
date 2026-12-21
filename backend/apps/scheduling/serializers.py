@@ -59,7 +59,7 @@ class AppointmentSerializer(serializers.ModelSerializer):
             "updated_at",
         ]
 
-    def get_active_ride(self, obj):
+    def get_active_ride(self, obj) -> dict | None:
         from apps.rides.models import RideBooking
         from apps.rides.serializers import RideSummarySerializer
 
@@ -78,13 +78,13 @@ class AppointmentSerializer(serializers.ModelSerializer):
             )
         return RideSummarySerializer(ride).data if ride else None
 
-    def get_allowed_actions(self, obj):
+    def get_allowed_actions(self, obj) -> list[str]:
         request = self.context.get("request")
         user = getattr(request, "user", None) if request else None
         obj.TRANSITIONS = APPOINTMENT_TRANSITIONS
         return compute_allowed_actions(obj, user)
 
-    def get_history(self, obj):
+    def get_history(self, obj) -> list[dict]:
         entries = HistoryEntry.objects.filter(
             aggregate_type=obj._meta.model_name,
             aggregate_id=obj.public_id,

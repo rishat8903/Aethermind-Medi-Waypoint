@@ -32,7 +32,7 @@ AUDIT_OPENINGS = {
 class WellnessProfileSerializer(serializers.ModelSerializer):
     opening = serializers.SerializerMethodField()
 
-    def get_opening(self, obj):
+    def get_opening(self, obj) -> dict:
         return AUDIT_OPENINGS[obj.primary_goal]
 
     id = serializers.UUIDField(source="public_id", read_only=True)
