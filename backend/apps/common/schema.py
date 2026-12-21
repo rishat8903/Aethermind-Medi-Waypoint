@@ -60,6 +60,8 @@ class AutoSchema(SpectacularAutoSchema):
 
     def get_operation_id(self):
         operation_id = super().get_operation_id()
+        if self.path == "/api/v1/rides":  # canonical no-slash alias of /api/v1/rides/
+            operation_id = f"{operation_id}_canonical"
         if isinstance(self.view, GenericAPIView):
             return operation_id
         params = re.findall(r"\{(\w+)\}", self.path)
