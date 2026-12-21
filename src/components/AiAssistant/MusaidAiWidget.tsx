@@ -30,7 +30,7 @@ import type {
   AssistantMessage,
   AssistantRoleArea,
 } from "./types";
-import { speakText, stopSpeaking, useVoiceCommand } from "./useVoiceCommand";
+import { stopSpeaking, useVoiceCommand, type VapiVoiceCredentials } from "./useVoiceCommand";
 
 const PATIENT_CHIPS: Array<{ en: string; bn: string }> = [
   { en: "Go to Reports", bn: "রিপোর্ট ট্যাবে যাও" },
@@ -82,6 +82,7 @@ export function MusaidAiWidget({
   const endRef = useRef<HTMLDivElement | null>(null);
   const messagesRef = useRef<AssistantMessage[]>([]);
   messagesRef.current = messages;
+  const speakRef = useRef<(text: string, lang: Locale) => void>(() => {});
   const chatOpenRef = useRef(chatOpen);
   chatOpenRef.current = chatOpen;
 
@@ -195,7 +196,7 @@ export function MusaidAiWidget({
         }
 
         if (ttsEnabled && data.reply) {
-          speakText(data.reply, data.language || voiceLang);
+          speakRef.current(data.reply, data.language || voiceLang);
         }
         if (data.action) {
           dispatchAction(data.action);
@@ -220,12 +221,18 @@ export function MusaidAiWidget({
     [api, busy, dispatchAction, locale, pathname, roleArea, ttsEnabled, voiceLang],
   );
 
+  const loadVoiceCredentials = useCallback(
+    async () => (await api.get<VapiVoiceCredentials>("/ai/assistant/voice")).data,
+    [api],
+  );
   const voice = useVoiceCommand({
     voiceLang,
+    loadCredentials: loadVoiceCredentials,
     onFinalTranscript: (transcript) => {
       void sendCommand(transcript, "voice");
     },
   });
+  speakRef.current = voice.speak;
 
   async function handleConfirm(msgId: string, conf: AssistantConfirmation) {
     setExecutingId(msgId);
@@ -259,7 +266,7 @@ export function MusaidAiWidget({
         setVoiceToastId(doneId);
       }
       if (ttsEnabled && data.reply) {
-        speakText(data.reply, voiceLang);
+        voice.speak(data.reply, voiceLang);
       }
       if (data.refresh?.includes("me")) {
         await refreshMe();
@@ -297,7 +304,7 @@ export function MusaidAiWidget({
       voice.stopListening();
     } else {
       setVoiceToastId(null);
-      voice.startListening();
+      void voice.startListening();
     }
   }
 
