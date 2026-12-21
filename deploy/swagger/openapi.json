@@ -3,7 +3,7 @@
   "info": {
     "title": "Medi Waypoint API",
     "version": "1.0.0",
-    "description": "Healthcare referral, triage, and scheduling API for Bangladesh. Authentication uses a Django session cookie (`sessionid`) set by `POST /api/v1/auth/login`.\n\n## How to try the API from this page\n1. Open **Authentication > POST /api/v1/auth/login**, click *Try it out*, pick a demo account from the *Examples* list and click *Execute*.\n2. The response sets the `sessionid` cookie in this browser. Swagger UI sends it with every later request, plus the `X-CSRFToken` header that POST, PUT, PATCH and DELETE need. There is nothing to paste into *Authorize*.\n3. Every other endpoint now runs as that account. Check with **GET /api/v1/auth/me**.\n4. To switch role, call **POST /api/v1/auth/logout**, then log in again with another account.\n\nEach operation says which account to use. In short: patient for Wellness, Billing subscriptions and the patient's own data; doctor or staff for clinical work (Patients, Clinical records, Referrals, Scheduling serials); admin for everything under `/admin/` (Admin, Knowledge base, triage call review). Directory, Health and the billing plans list are public.\n\n### Demo accounts\nAsk the team for demo credentials."
+    "description": "Healthcare referral, triage, and scheduling API for Bangladesh. Authentication uses a Django session cookie (`sessionid`) set by `POST /api/v1/auth/login`.\n\n## How to try the API from this page\n1. Open **Authentication > POST /api/v1/auth/login**, click *Try it out*, pick a demo account from the *Examples* list and click *Execute*.\n2. The response sets the `sessionid` cookie in this browser. Swagger UI sends it with every later request, plus the `X-CSRFToken` header that POST, PUT, PATCH and DELETE need. There is nothing to paste into *Authorize*.\n3. Every other endpoint now runs as that account. Check with **GET /api/v1/auth/me**.\n4. To switch role, call **POST /api/v1/auth/logout**, then log in again with another account.\n\nEach operation says which account to use. In short: patient for Wellness, Billing subscriptions and the patient's own data; doctor or staff for clinical work (Patients, Clinical records, Referrals, Scheduling serials); admin for everything under `/admin/` (Admin, Knowledge base, triage call review). Directory, Health and the billing plans list are public.\n\n### Demo accounts (seed data only)\n| Role | Email | Use it for |\n|---|---|---|\n| patient | `patient0001@seed.medi-waypoint.test` | Patient views: own records, appointments, consents, wellness, billing. |\n| doctor | `doctor0001@seed.medi-waypoint.test` | Clinician views: patients, encounters, referrals, serials. |\n| staff | `staff0001@seed.medi-waypoint.test` | Facility staff (front desk): patient registration, scheduling. |\n| admin | `admin@demo.com` | Admin endpoints under /admin/ (staff, facilities, schedules, triage calls). |\n\nAll of them use the password `Password123!`. They exist only in the demo database."
   },
   "paths": {
     "/api/v1/access-requests": {
@@ -383,7 +383,7 @@
                           "id": "7e67cab3-be89-415f-9284-d5efc9803bce",
                           "facility_id": "98b6665a-a833-44be-909f-5459cfa5ad9e",
                           "facility_name": "Sylhet MAG Osmani Medical College Hospital",
-                          "facility_name_bn": "\u09b8\u09bf\u09b2\u09c7\u099f \u098f\u09ae.\u098f.\u099c\u09bf. \u0993\u09b8\u09ae\u09be\u09a8\u09c0 \u09ae\u09c7\u09a1\u09bf\u0995\u09c7\u09b2 \u0995\u09b2\u09c7\u099c \u09b9\u09be\u09b8\u09aa\u09be\u09a4\u09be\u09b2",
+                          "facility_name_bn": "সিলেট এম.এ.জি. ওসমানী মেডিকেল কলেজ হাসপাতাল",
                           "service_code": "outpatient",
                           "service_name": "Outpatient Clinic",
                           "reported_value": {
@@ -455,10 +455,10 @@
                         {
                           "id": "86b4b482-d4d1-4ab7-a165-7a3ecdd0342f",
                           "name": "Bagerhat District Hospital",
-                          "name_bn": "\u09ac\u09be\u0997\u09c7\u09b0\u09b9\u09be\u099f \u099c\u09c7\u09b2\u09be \u09b9\u09be\u09b8\u09aa\u09be\u09a4\u09be\u09b2",
+                          "name_bn": "বাগেরহাট জেলা হাসপাতাল",
                           "type": "district_hospital",
                           "area_name": "Bagerhat District",
-                          "area_name_bn": "\u09ac\u09be\u0997\u09c7\u09b0\u09b9\u09be\u099f \u099c\u09c7\u09b2\u09be",
+                          "area_name_bn": "বাগেরহাট জেলা",
                           "address": "Hospital Road, Bagerhat Sadar, Bagerhat",
                           "phone": "+8801500500030",
                           "services": [
@@ -466,14 +466,14 @@
                               "id": "a353314f-e7d4-4a37-9f83-9662f1d9a045",
                               "code": "emergency",
                               "name": "24/7 Emergency Care",
-                              "name_bn": "\u09e8\u09ea \u0998\u09a3\u09cd\u099f\u09be \u099c\u09b0\u09c1\u09b0\u09bf \u09b8\u09c7\u09ac\u09be"
+                              "name_bn": "২৪ ঘণ্টা জরুরি সেবা"
                             }
                           ],
                           "latest_capacity": {
                             "id": "7d6a3481-9cac-4cfb-8b64-a6336bb89d10",
                             "facility_id": "86b4b482-d4d1-4ab7-a165-7a3ecdd0342f",
                             "facility_name": "Bagerhat District Hospital",
-                            "facility_name_bn": "\u09ac\u09be\u0997\u09c7\u09b0\u09b9\u09be\u099f \u099c\u09c7\u09b2\u09be \u09b9\u09be\u09b8\u09aa\u09be\u09a4\u09be\u09b2",
+                            "facility_name_bn": "বাগেরহাট জেলা হাসপাতাল",
                             "service_code": "outpatient",
                             "service_name": "Outpatient Clinic",
                             "reported_value": {
@@ -1774,7 +1774,7 @@
                           "id": "7b7467c1-1537-4559-bd5f-a35828d38254",
                           "registration_number": "BMDC-A-45892",
                           "name": "Dr. Anisur Rahman",
-                          "name_bn": "\u09a1\u09be\u0983 \u0986\u09a8\u09bf\u09b8\u09c1\u09b0 \u09b0\u09b9\u09ae\u09be\u09a8",
+                          "name_bn": "ডাঃ আনিসুর রহমান",
                           "designation": "",
                           "qualifications": "",
                           "tier": "specialist",
@@ -1783,17 +1783,17 @@
                               "id": "ba3232b0-9720-4535-9950-e0410d561260",
                               "code": "general_medicine",
                               "name_en": "General Medicine",
-                              "name_bn": "\u09b8\u09be\u09a7\u09be\u09b0\u09a3 \u09ae\u09c7\u09a1\u09bf\u09b8\u09bf\u09a8"
+                              "name_bn": "সাধারণ মেডিসিন"
                             }
                           ],
                           "facilities": [
                             {
                               "id": "5de8175e-196d-4d3b-a184-6a336482d4fe",
                               "name": "Savar Upazila Health Complex",
-                              "name_bn": "\u09b8\u09be\u09ad\u09be\u09b0 \u0989\u09aa\u099c\u09c7\u09b2\u09be \u09b8\u09cd\u09ac\u09be\u09b8\u09cd\u09a5\u09cd\u09af \u0995\u09ae\u09aa\u09cd\u09b2\u09c7\u0995\u09cd\u09b8",
+                              "name_bn": "সাভার উপজেলা স্বাস্থ্য কমপ্লেক্স",
                               "type": "upazila_health_complex",
                               "area_name": "Savar, Dhaka District, Dhaka Division",
-                              "area_name_bn": "\u09b8\u09be\u09ad\u09be\u09b0, \u09a2\u09be\u0995\u09be \u099c\u09c7\u09b2\u09be, \u09a2\u09be\u0995\u09be \u09ac\u09bf\u09ad\u09be\u0997"
+                              "area_name_bn": "সাভার, ঢাকা জেলা, ঢাকা বিভাগ"
                             }
                           ],
                           "proximity": null
@@ -3344,11 +3344,32 @@
                 "$ref": "#/components/schemas/LoginRequest"
               },
               "examples": {
-                "credentials": {
-                  "summary": "Your account",
+                "patient": {
+                  "summary": "patient: patient0001@seed.medi-waypoint.test",
                   "value": {
-                    "email": "you@example.com",
-                    "password": "ask the team"
+                    "email": "patient0001@seed.medi-waypoint.test",
+                    "password": "Password123!"
+                  }
+                },
+                "doctor": {
+                  "summary": "doctor: doctor0001@seed.medi-waypoint.test",
+                  "value": {
+                    "email": "doctor0001@seed.medi-waypoint.test",
+                    "password": "Password123!"
+                  }
+                },
+                "staff": {
+                  "summary": "staff: staff0001@seed.medi-waypoint.test",
+                  "value": {
+                    "email": "staff0001@seed.medi-waypoint.test",
+                    "password": "Password123!"
+                  }
+                },
+                "admin": {
+                  "summary": "admin: admin@demo.com",
+                  "value": {
+                    "email": "admin@demo.com",
+                    "password": "Password123!"
                   }
                 }
               }
@@ -3358,11 +3379,32 @@
                 "$ref": "#/components/schemas/LoginRequest"
               },
               "examples": {
-                "credentials": {
-                  "summary": "Your account",
+                "patient": {
+                  "summary": "patient: patient0001@seed.medi-waypoint.test",
                   "value": {
-                    "email": "you@example.com",
-                    "password": "ask the team"
+                    "email": "patient0001@seed.medi-waypoint.test",
+                    "password": "Password123!"
+                  }
+                },
+                "doctor": {
+                  "summary": "doctor: doctor0001@seed.medi-waypoint.test",
+                  "value": {
+                    "email": "doctor0001@seed.medi-waypoint.test",
+                    "password": "Password123!"
+                  }
+                },
+                "staff": {
+                  "summary": "staff: staff0001@seed.medi-waypoint.test",
+                  "value": {
+                    "email": "staff0001@seed.medi-waypoint.test",
+                    "password": "Password123!"
+                  }
+                },
+                "admin": {
+                  "summary": "admin: admin@demo.com",
+                  "value": {
+                    "email": "admin@demo.com",
+                    "password": "Password123!"
                   }
                 }
               }
@@ -3372,11 +3414,32 @@
                 "$ref": "#/components/schemas/LoginRequest"
               },
               "examples": {
-                "credentials": {
-                  "summary": "Your account",
+                "patient": {
+                  "summary": "patient: patient0001@seed.medi-waypoint.test",
                   "value": {
-                    "email": "you@example.com",
-                    "password": "ask the team"
+                    "email": "patient0001@seed.medi-waypoint.test",
+                    "password": "Password123!"
+                  }
+                },
+                "doctor": {
+                  "summary": "doctor: doctor0001@seed.medi-waypoint.test",
+                  "value": {
+                    "email": "doctor0001@seed.medi-waypoint.test",
+                    "password": "Password123!"
+                  }
+                },
+                "staff": {
+                  "summary": "staff: staff0001@seed.medi-waypoint.test",
+                  "value": {
+                    "email": "staff0001@seed.medi-waypoint.test",
+                    "password": "Password123!"
+                  }
+                },
+                "admin": {
+                  "summary": "admin: admin@demo.com",
+                  "value": {
+                    "email": "admin@demo.com",
+                    "password": "Password123!"
                   }
                 }
               }
@@ -3482,12 +3545,12 @@
                         "id": "519f25f7-067e-4abf-aea3-5d73c62d8198",
                         "level": "district",
                         "name_en": "Barguna District",
-                        "name_bn": "\u09ac\u09b0\u0997\u09c1\u09a8\u09be \u099c\u09c7\u09b2\u09be",
+                        "name_bn": "বরগুনা জেলা",
                         "division_id": "a1f686d6-dfb5-4013-9a2c-2121636264df",
                         "district_id": "519f25f7-067e-4abf-aea3-5d73c62d8198",
                         "upazila_id": null,
                         "label_en": "Barguna District, Barishal Division",
-                        "label_bn": "\u09ac\u09b0\u0997\u09c1\u09a8\u09be \u099c\u09c7\u09b2\u09be, \u09ac\u09b0\u09bf\u09b6\u09be\u09b2 \u09ac\u09bf\u09ad\u09be\u0997"
+                        "label_bn": "বরগুনা জেলা, বরিশাল বিভাগ"
                       },
                       "practitioner_id": null,
                       "email": "patient0001@seed.medi-waypoint.test",
@@ -3641,7 +3704,7 @@
                         "id": "b3378c4d-904c-4987-9d6b-0fbfaebfba7d",
                         "given_name": "Rina",
                         "family_name": "Mollah",
-                        "name_bn": "\u09b0\u09bf\u09a8\u09be \u09ae\u09cb\u09b2\u09cd\u09b2\u09be",
+                        "name_bn": "রিনা মোল্লা",
                         "phone": "+8801400000001",
                         "sex": "female",
                         "birth_date": "1996-07-23",
@@ -3650,12 +3713,12 @@
                           "id": "519f25f7-067e-4abf-aea3-5d73c62d8198",
                           "level": "district",
                           "name_en": "Barguna District",
-                          "name_bn": "\u09ac\u09b0\u0997\u09c1\u09a8\u09be \u099c\u09c7\u09b2\u09be",
+                          "name_bn": "বরগুনা জেলা",
                           "division_id": "a1f686d6-dfb5-4013-9a2c-2121636264df",
                           "district_id": "519f25f7-067e-4abf-aea3-5d73c62d8198",
                           "upazila_id": null,
                           "label_en": "Barguna District, Barishal Division",
-                          "label_bn": "\u09ac\u09b0\u0997\u09c1\u09a8\u09be \u099c\u09c7\u09b2\u09be, \u09ac\u09b0\u09bf\u09b6\u09be\u09b2 \u09ac\u09bf\u09ad\u09be\u0997"
+                          "label_bn": "বরগুনা জেলা, বরিশাল বিভাগ"
                         }
                       },
                       "practitioner": null
@@ -3766,7 +3829,7 @@
                         "id": "b3378c4d-904c-4987-9d6b-0fbfaebfba7d",
                         "given_name": "Rina",
                         "family_name": "Mollah",
-                        "name_bn": "\u09b0\u09bf\u09a8\u09be \u09ae\u09cb\u09b2\u09cd\u09b2\u09be",
+                        "name_bn": "রিনা মোল্লা",
                         "phone": "+8801400000001",
                         "sex": "female",
                         "birth_date": "1996-07-23",
@@ -3775,12 +3838,12 @@
                           "id": "519f25f7-067e-4abf-aea3-5d73c62d8198",
                           "level": "district",
                           "name_en": "Barguna District",
-                          "name_bn": "\u09ac\u09b0\u0997\u09c1\u09a8\u09be \u099c\u09c7\u09b2\u09be",
+                          "name_bn": "বরগুনা জেলা",
                           "division_id": "a1f686d6-dfb5-4013-9a2c-2121636264df",
                           "district_id": "519f25f7-067e-4abf-aea3-5d73c62d8198",
                           "upazila_id": null,
                           "label_en": "Barguna District, Barishal Division",
-                          "label_bn": "\u09ac\u09b0\u0997\u09c1\u09a8\u09be \u099c\u09c7\u09b2\u09be, \u09ac\u09b0\u09bf\u09b6\u09be\u09b2 \u09ac\u09bf\u09ad\u09be\u0997"
+                          "label_bn": "বরগুনা জেলা, বরিশাল বিভাগ"
                         }
                       },
                       "practitioner": null
@@ -4947,7 +5010,7 @@
       "post": {
         "operationId": "api_v1_devices_revoke_create_by_public_id",
         "description": "**Account to use:** admin (platform or facility admin).",
-        "summary": "Revoke an enrolled offline device (MASTERPLAN \u00a76.3, Q-09).",
+        "summary": "Revoke an enrolled offline device (MASTERPLAN §6.3, Q-09).",
         "parameters": [
           {
             "in": "path",
@@ -5025,7 +5088,7 @@
       "post": {
         "operationId": "api_v1_devices_enroll_create",
         "description": "**Account to use:** admin (platform or facility admin).",
-        "summary": "Enroll a facility device for offline emergency mode (MASTERPLAN \u00a76.3, gated behind Q-09 FEATURE_OFFLINE_EMERGENCY).",
+        "summary": "Enroll a facility device for offline emergency mode (MASTERPLAN §6.3, gated behind Q-09 FEATURE_OFFLINE_EMERGENCY).",
         "tags": [
           "Admin"
         ],
@@ -5127,7 +5190,7 @@
                           "level": "district",
                           "parent_id": "dbd0bd14-1127-4056-9091-43ee50e8a30e",
                           "name_en": "Bagerhat District",
-                          "name_bn": "\u09ac\u09be\u0997\u09c7\u09b0\u09b9\u09be\u099f \u099c\u09c7\u09b2\u09be",
+                          "name_bn": "বাগেরহাট জেলা",
                           "code": "BD-BAGERHAT-DIST"
                         }
                       ]
@@ -5210,10 +5273,10 @@
                         {
                           "id": "98b6665a-a833-44be-909f-5459cfa5ad9e",
                           "name": "Sylhet MAG Osmani Medical College Hospital",
-                          "name_bn": "\u09b8\u09bf\u09b2\u09c7\u099f \u098f\u09ae.\u098f.\u099c\u09bf. \u0993\u09b8\u09ae\u09be\u09a8\u09c0 \u09ae\u09c7\u09a1\u09bf\u0995\u09c7\u09b2 \u0995\u09b2\u09c7\u099c \u09b9\u09be\u09b8\u09aa\u09be\u09a4\u09be\u09b2",
+                          "name_bn": "সিলেট এম.এ.জি. ওসমানী মেডিকেল কলেজ হাসপাতাল",
                           "type": "medical_college_hospital",
                           "area_name": "Sylhet District",
-                          "area_name_bn": "\u09b8\u09bf\u09b2\u09c7\u099f \u099c\u09c7\u09b2\u09be",
+                          "area_name_bn": "সিলেট জেলা",
                           "address": "Medical College Road, Sylhet",
                           "phone": "+8801300600063",
                           "services": [
@@ -5221,14 +5284,14 @@
                               "id": "d6109d7a-cedf-4aac-8322-4410ecc528ec",
                               "code": "emergency",
                               "name": "24/7 Emergency Care",
-                              "name_bn": "\u09e8\u09ea \u0998\u09a3\u09cd\u099f\u09be \u099c\u09b0\u09c1\u09b0\u09bf \u09b8\u09c7\u09ac\u09be"
+                              "name_bn": "২৪ ঘণ্টা জরুরি সেবা"
                             }
                           ],
                           "latest_capacity": {
                             "id": "7e67cab3-be89-415f-9284-d5efc9803bce",
                             "facility_id": "98b6665a-a833-44be-909f-5459cfa5ad9e",
                             "facility_name": "Sylhet MAG Osmani Medical College Hospital",
-                            "facility_name_bn": "\u09b8\u09bf\u09b2\u09c7\u099f \u098f\u09ae.\u098f.\u099c\u09bf. \u0993\u09b8\u09ae\u09be\u09a8\u09c0 \u09ae\u09c7\u09a1\u09bf\u0995\u09c7\u09b2 \u0995\u09b2\u09c7\u099c \u09b9\u09be\u09b8\u09aa\u09be\u09a4\u09be\u09b2",
+                            "facility_name_bn": "সিলেট এম.এ.জি. ওসমানী মেডিকেল কলেজ হাসপাতাল",
                             "service_code": "outpatient",
                             "service_name": "Outpatient Clinic",
                             "reported_value": {
@@ -5330,7 +5393,7 @@
                           "id": "b2d2c57f-b9c3-4244-a545-464f117ede7d",
                           "registration_number": "BMDC-SEED-00713",
                           "name": "Dr. Asif Khatun",
-                          "name_bn": "\u09a1\u09be. \u0986\u09b8\u09bf\u09ab \u0996\u09be\u09a4\u09c1\u09a8",
+                          "name_bn": "ডা. আসিফ খাতুন",
                           "designation": "",
                           "qualifications": "",
                           "tier": "specialist",
@@ -5339,24 +5402,24 @@
                               "id": "acd5af36-7641-4e2f-83e6-dfc3a36fcc40",
                               "code": "radiology",
                               "name_en": "Radiology",
-                              "name_bn": "\u09b0\u09c7\u09a1\u09bf\u0993\u09b2\u099c\u09bf"
+                              "name_bn": "রেডিওলজি"
                             }
                           ],
                           "facilities": [
                             {
                               "id": "397a6a68-5c37-4b4c-ac7b-172ed9b5f349",
                               "name": "Barguna District Hospital",
-                              "name_bn": "\u09ac\u09b0\u0997\u09c1\u09a8\u09be \u099c\u09c7\u09b2\u09be \u09b9\u09be\u09b8\u09aa\u09be\u09a4\u09be\u09b2",
+                              "name_bn": "বরগুনা জেলা হাসপাতাল",
                               "type": "district_hospital",
                               "area_name": "Barguna District, Barishal Division",
-                              "area_name_bn": "\u09ac\u09b0\u0997\u09c1\u09a8\u09be \u099c\u09c7\u09b2\u09be, \u09ac\u09b0\u09bf\u09b6\u09be\u09b2 \u09ac\u09bf\u09ad\u09be\u0997"
+                              "area_name_bn": "বরগুনা জেলা, বরিশাল বিভাগ"
                             }
                           ],
                           "proximity": {
                             "tier": 1,
                             "match": "same_district",
                             "label_en": "Same District",
-                            "label_bn": "\u098f\u0995\u0987 \u099c\u09c7\u09b2\u09be"
+                            "label_bn": "একই জেলা"
                           }
                         }
                       ],
@@ -5414,7 +5477,7 @@
                           "id": "2b83cbf2-ba53-440d-a62f-951c62b621c1",
                           "code": "anesthesiology",
                           "name_en": "Anesthesiology",
-                          "name_bn": "\u0985\u09cd\u09af\u09be\u09a8\u09c7\u09b8\u09cd\u09a5\u09c7\u09b8\u09bf\u0993\u09b2\u099c\u09bf"
+                          "name_bn": "অ্যানেস্থেসিওলজি"
                         }
                       ]
                     ],
@@ -5579,7 +5642,7 @@
       "post": {
         "operationId": "api_v1_documents_actions_retry_ocr_create_by_public_id",
         "description": "**Account to use:** doctor (clinician).",
-        "summary": "Retry OCR on an OCR_FAILED document (MASTERPLAN \u00a75.4 retry_ocr).",
+        "summary": "Retry OCR on an OCR_FAILED document (MASTERPLAN §5.4 retry_ocr).",
         "parameters": [
           {
             "in": "path",
@@ -5722,7 +5785,7 @@
       "post": {
         "operationId": "api_v1_documents_download_link_create_by_public_id",
         "description": "**Account to use:** any signed-in account; the view checks access for each record.",
-        "summary": "Short-lived signed download link bound to the session (MASTERPLAN \u00a76.3, SECURITY \u00a76.2).",
+        "summary": "Short-lived signed download link bound to the session (MASTERPLAN §6.3, SECURITY §6.2).",
         "parameters": [
           {
             "in": "path",
@@ -6285,10 +6348,10 @@
                       "id": "e7f1be27-1131-4d1d-874d-cb36116a4297",
                       "facility_id": "98b6665a-a833-44be-909f-5459cfa5ad9e",
                       "facility_name": "Sylhet MAG Osmani Medical College Hospital",
-                      "facility_name_bn": "\u09b8\u09bf\u09b2\u09c7\u099f \u098f\u09ae.\u098f.\u099c\u09bf. \u0993\u09b8\u09ae\u09be\u09a8\u09c0 \u09ae\u09c7\u09a1\u09bf\u0995\u09c7\u09b2 \u0995\u09b2\u09c7\u099c \u09b9\u09be\u09b8\u09aa\u09be\u09a4\u09be\u09b2",
+                      "facility_name_bn": "সিলেট এম.এ.জি. ওসমানী মেডিকেল কলেজ হাসপাতাল",
                       "patient_id": "693b6c69-7837-4252-afa8-bef7770babce",
                       "patient_name": "Rafiq Ahmed",
-                      "patient_name_bn": "\u09b0\u09ab\u09bf\u0995 \u0986\u09b9\u09ae\u09c7\u09a6",
+                      "patient_name_bn": "রফিক আহমেদ",
                       "patient_phone": "+8801300000896",
                       "patient_sex": "male",
                       "encounter_id": null,
@@ -7301,7 +7364,7 @@
       "get": {
         "operationId": "api_v1_health_retrieve",
         "description": "**Account to use:** any signed-in account (patient, doctor, staff or admin). Results are scoped to the caller.",
-        "summary": "Service health check endpoint (DEPLOYMENT \u00a73, \u00a77; MASTERPLAN \u00a76.3).",
+        "summary": "Service health check endpoint (DEPLOYMENT §3, §7; MASTERPLAN §6.3).",
         "tags": [
           "Health"
         ],
@@ -7359,7 +7422,7 @@
       "get": {
         "operationId": "api_v1_integrations_fhir_retrieve_by_resource_path",
         "description": "**Account to use:** admin (platform or facility admin).",
-        "summary": "Controlled FHIR boundary for approved external systems (MASTERPLAN \u00a76.3, DEPLOYMENT \u00a72).",
+        "summary": "Controlled FHIR boundary for approved external systems (MASTERPLAN §6.3, DEPLOYMENT §2).",
         "parameters": [
           {
             "in": "path",
@@ -7642,7 +7705,7 @@
                           "has_account": true,
                           "given_name": "Rina",
                           "family_name": "Mollah",
-                          "name_bn": "\u09b0\u09bf\u09a8\u09be \u09ae\u09cb\u09b2\u09cd\u09b2\u09be",
+                          "name_bn": "রিনা মোল্লা",
                           "birth_date": "1996-07-23",
                           "estimated_age": null,
                           "sex": "female",
@@ -7766,7 +7829,7 @@
                       "has_account": true,
                       "given_name": "Rina",
                       "family_name": "Mollah",
-                      "name_bn": "\u09b0\u09bf\u09a8\u09be \u09ae\u09cb\u09b2\u09cd\u09b2\u09be",
+                      "name_bn": "রিনা মোল্লা",
                       "birth_date": "1996-07-23",
                       "estimated_age": null,
                       "sex": "female",
@@ -7920,27 +7983,27 @@
                           "mode": "text",
                           "triage_level": "MODERATE",
                           "summary": {
-                            "patient_words": "\u09e9 \u09a6\u09bf\u09a8 \u09a7\u09b0\u09c7 \u099c\u09cd\u09ac\u09b0 \u0986\u09b0 \u09ae\u09be\u09a5\u09be\u09ac\u09cd\u09af\u09a5\u09be | \u099c\u09cd\u09ac\u09b0 \u09ac\u09be\u09a1\u09bc\u099b\u09c7, \u09e7\u09e6\u09e8 \u09a1\u09bf\u0997\u09cd\u09b0\u09bf\u09b0 \u09ae\u09a4\u09cb | \u0985\u09a8\u09cd\u09af \u0995\u09cb\u09a8\u09cb \u0985\u09b8\u09c1\u0996 \u09a8\u09c7\u0987, \u0995\u09cb\u09a8\u09cb \u0993\u09b7\u09c1\u09a7 \u0996\u09be\u0987 \u09a8\u09be",
+                            "patient_words": "৩ দিন ধরে জ্বর আর মাথাব্যথা | জ্বর বাড়ছে, ১০২ ডিগ্রির মতো | অন্য কোনো অসুখ নেই, কোনো ওষুধ খাই না",
                             "structured_fields": {
                               "report": {
                                 "health_assessment": {
-                                  "disclaimer": "\u098f\u0987 \u098f\u0986\u0987-\u09a4\u09c8\u09b0\u09bf \u09aa\u09cd\u09b0\u09a4\u09bf\u09ac\u09c7\u09a6\u09a8 \u09b8\u09cd\u09ac\u09be\u09b8\u09cd\u09a5\u09cd\u09af\u09b8\u09c7\u09ac\u09be \u09a8\u09bf\u09b0\u09cd\u09a6\u09c7\u09b6\u09a8\u09be \u0993 \u099f\u09cd\u09b0\u09be\u09af\u09bc\u09be\u099c \u09b8\u09b9\u09be\u09af\u09bc\u09a4\u09be\u09b0 \u099c\u09a8\u09cd\u09af\u0964 \u098f\u099f\u09bf \u09a8\u09bf\u09b6\u09cd\u099a\u09bf\u09a4 \u099a\u09bf\u0995\u09bf\u09ce\u09b8\u09be \u09b0\u09cb\u0997 \u09a8\u09bf\u09b0\u09cd\u09a3\u09af\u09bc \u09a8\u09af\u09bc \u098f\u09ac\u0982 \u09af\u09cb\u0997\u09cd\u09af \u09b8\u09cd\u09ac\u09be\u09b8\u09cd\u09a5\u09cd\u09af\u09b8\u09c7\u09ac\u09be \u09aa\u09c7\u09b6\u09be\u09a6\u09be\u09b0\u09c7\u09b0 \u09aa\u09b0\u09be\u09ae\u09b0\u09cd\u09b6\u09c7\u09b0 \u09ac\u09bf\u0995\u09b2\u09cd...",
+                                  "disclaimer": "এই এআই-তৈরি প্রতিবেদন স্বাস্থ্যসেবা নির্দেশনা ও ট্রায়াজ সহায়তার জন্য। এটি নিশ্চিত চিকিৎসা রোগ নির্ণয় নয় এবং যোগ্য স্বাস্থ্যসেবা পেশাদারের পরামর্শের বিকল্...",
                                   "triage_level": "MODERATE",
                                   "warning_signs": [
-                                    "\u099c\u09cd\u09ac\u09b0 \u0986\u09b0\u0993 \u09ac\u09be\u09a1\u09bc\u09b2\u09c7 (\u09e7\u09e6\u09ea \u09a1\u09bf\u0997\u09cd\u09b0\u09bf \u09ac\u09be \u09a4\u09be\u09b0 \u09ac\u09c7\u09b6\u09bf)"
+                                    "জ্বর আরও বাড়লে (১০৪ ডিগ্রি বা তার বেশি)"
                                   ],
-                                  "primary_concern": "\u09e9 \u09a6\u09bf\u09a8 \u09a7\u09b0\u09c7 \u09e7\u09e6\u09e8 \u09a1\u09bf\u0997\u09cd\u09b0\u09bf \u09a4\u09be\u09aa\u09ae\u09be\u09a4\u09cd\u09b0\u09be\u09b0 \u099c\u09cd\u09ac\u09b0 \u098f\u09ac\u0982 \u09ae\u09be\u09a5\u09be\u09ac\u09cd\u09af\u09a5\u09be",
+                                  "primary_concern": "৩ দিন ধরে ১০২ ডিগ্রি তাপমাত্রার জ্বর এবং মাথাব্যথা",
                                   "medical_evidence": [],
-                                  "triage_reasoning": "\u09e7\u09e6\u09e8 \u09a1\u09bf\u0997\u09cd\u09b0\u09bf \u09a4\u09be\u09aa\u09ae\u09be\u09a4\u09cd\u09b0\u09be\u09b0 \u099c\u09cd\u09ac\u09b0 \u098f\u09ac\u0982 \u09e9 \u09a6\u09bf\u09a8 \u09a7\u09b0\u09c7 \u099f\u09bf\u0995\u09c7 \u09a5\u09be\u0995\u09be \u09b2\u0995\u09cd\u09b7\u09a3\u0997\u09c1\u09b2\u09cb\u09b0 \u099c\u09a8\u09cd\u09af \u099a\u09bf\u0995\u09bf\u09ce\u09b8\u0995\u09c7\u09b0 \u09aa\u09b0\u09be\u09ae\u09b0\u09cd\u09b6 \u09aa\u09cd\u09b0\u09af\u09bc\u09cb\u099c\u09a8\u0964 \u09af\u09a6\u09bf\u0993 \u0995\u09cb\u09a8\u09cb \u099c\u09b0\u09c1\u09b0\u09bf \u09b2\u09be\u09b2 \u09aa\u09a4\u09be\u0995\u09be (red flag) \u099a\u09bf\u09b9\u09cd\u09a8\u09bf\u09a4 \u09b9\u09af\u09bc\u09a8\u09bf, \u0989\u099a\u09cd\u099a \u09a4\u09be\u09aa\u09ae\u09be...",
+                                  "triage_reasoning": "১০২ ডিগ্রি তাপমাত্রার জ্বর এবং ৩ দিন ধরে টিকে থাকা লক্ষণগুলোর জন্য চিকিৎসকের পরামর্শ প্রয়োজন। যদিও কোনো জরুরি লাল পতাকা (red flag) চিহ্নিত হয়নি, উচ্চ তাপমা...",
                                   "reported_symptoms": [
-                                    "\u099c\u09cd\u09ac\u09b0 (\u09e7\u09e6\u09e8 \u09a1\u09bf\u0997\u09cd\u09b0\u09bf)"
+                                    "জ্বর (১০২ ডিগ্রি)"
                                   ],
-                                  "follow_up_guidance": "\u099a\u09bf\u0995\u09bf\u09ce\u09b8\u0995\u09c7\u09b0 \u09aa\u09b0\u09be\u09ae\u09b0\u09cd\u09b6 \u0985\u09a8\u09c1\u09af\u09be\u09af\u09bc\u09c0 \u099a\u09bf\u0995\u09bf\u09ce\u09b8\u09be \u09b8\u09ae\u09cd\u09aa\u09a8\u09cd\u09a8 \u0995\u09b0\u09c1\u09a8\u0964 \u09af\u09a6\u09bf \u09b2\u0995\u09cd\u09b7\u09a3\u0997\u09c1\u09b2\u09cb \u09e8\u09ea-\u09ea\u09ee \u0998\u09a3\u09cd\u099f\u09be\u09b0 \u09ae\u09a7\u09cd\u09af\u09c7 \u0989\u09a8\u09cd\u09a8\u09a4\u09bf \u09a8\u09be \u09b9\u09af\u09bc \u09ac\u09be \u0996\u09be\u09b0\u09be\u09aa \u09b9\u09af\u09bc, \u09a4\u09ac\u09c7 \u0986\u09ac\u09be\u09b0 \u099a\u09bf\u0995\u09bf\u09ce\u09b8\u0995\u09c7\u09b0 \u09b8\u09be\u09a5\u09c7 \u09af\u09cb\u0997\u09be\u09af\u09cb\u0997 \u0995\u09b0\u09c1\u09a8\u0964",
+                                  "follow_up_guidance": "চিকিৎসকের পরামর্শ অনুযায়ী চিকিৎসা সম্পন্ন করুন। যদি লক্ষণগুলো ২৪-৪৮ ঘণ্টার মধ্যে উন্নতি না হয় বা খারাপ হয়, তবে আবার চিকিৎসকের সাথে যোগাযোগ করুন।",
                                   "missing_information": [
-                                    "\u09b0\u09cb\u0997\u09c0\u09b0 \u09ac\u09af\u09bc\u09b8"
+                                    "রোগীর বয়স"
                                   ],
                                   "recommended_actions": [
-                                    "\u09a6\u09cd\u09b0\u09c1\u09a4 \u098f\u0995\u099c\u09a8 \u09b8\u09be\u09a7\u09be\u09b0\u09a3 \u099a\u09bf\u0995\u09bf\u09ce\u09b8\u0995\u09c7\u09b0 (General Medicine) \u09b8\u09be\u09a5\u09c7 \u09a6\u09c7\u0996\u09be \u0995\u09b0\u09c1\u09a8\u0964"
+                                    "দ্রুত একজন সাধারণ চিকিৎসকের (General Medicine) সাথে দেখা করুন।"
                                   ],
                                   "possible_explanations": [],
                                   "emergency_instructions": null,
@@ -7950,45 +8013,45 @@
                                 },
                                 "conversation_summary": {
                                   "language": "bn",
-                                  "overview": "\u09b0\u09cb\u0997\u09c0 \u09e9 \u09a6\u09bf\u09a8 \u09a7\u09b0\u09c7 \u099c\u09cd\u09ac\u09b0 \u098f\u09ac\u0982 \u09ae\u09be\u09a5\u09be\u09ac\u09cd\u09af\u09a5\u09be\u09b0 \u09b8\u09ae\u09b8\u09cd\u09af\u09be\u09af\u09bc \u09ad\u09c1\u0997\u099b\u09c7\u09a8\u0964 \u099c\u09cd\u09ac\u09b0\u09c7\u09b0 \u09a4\u09be\u09aa\u09ae\u09be\u09a4\u09cd\u09b0\u09be \u09e7\u09e6\u09e8 \u09a1\u09bf\u0997\u09cd\u09b0\u09bf \u09aa\u09b0\u09cd\u09af\u09a8\u09cd\u09a4 \u09aa\u09cc\u0981\u099b\u09c7\u099b\u09c7\u0964 \u09b0\u09cb\u0997\u09c0 \u099c\u09be\u09a8\u09bf\u09af\u09bc\u09c7\u099b\u09c7\u09a8 \u09af\u09c7 \u09a4\u09be\u09b0 \u0985\u09a8\u09cd\u09af \u0995\u09cb\u09a8\u09cb \u0985\u09b8\u09c1\u0996 \u09a8\u09c7\u0987 \u098f\u09ac\u0982 \u09a4\u09bf\u09a8\u09bf \u0995\u09cb\u09a8\u09cb \u0993\u09b7\u09c1\u09a7...",
-                                  "severity": "\u09ae\u09be\u099d\u09be\u09b0\u09bf / Moderate",
+                                  "overview": "রোগী ৩ দিন ধরে জ্বর এবং মাথাব্যথার সমস্যায় ভুগছেন। জ্বরের তাপমাত্রা ১০২ ডিগ্রি পর্যন্ত পৌঁছেছে। রোগী জানিয়েছেন যে তার অন্য কোনো অসুখ নেই এবং তিনি কোনো ওষুধ...",
+                                  "severity": "মাঝারি / Moderate",
                                   "advice_given": [],
                                   "medical_history": [
-                                    "\u0985\u09a8\u09cd\u09af \u0995\u09cb\u09a8\u09cb \u0985\u09b8\u09c1\u0996 \u09a8\u09c7\u0987"
+                                    "অন্য কোনো অসুখ নেই"
                                   ],
-                                  "symptom_duration": "\u09e9 \u09a6\u09bf\u09a8",
-                                  "primary_complaint": "\u09e9 \u09a6\u09bf\u09a8 \u09a7\u09b0\u09c7 \u099c\u09cd\u09ac\u09b0 \u098f\u09ac\u0982 \u09ae\u09be\u09a5\u09be\u09ac\u09cd\u09af\u09a5\u09be",
+                                  "symptom_duration": "৩ দিন",
+                                  "primary_complaint": "৩ দিন ধরে জ্বর এবং মাথাব্যথা",
                                   "reported_symptoms": [
-                                    "\u099c\u09cd\u09ac\u09b0"
+                                    "জ্বর"
                                   ],
                                   "missing_information": [
-                                    "\u09b0\u09cb\u0997\u09c0\u09b0 \u09ac\u09af\u09bc\u09b8"
+                                    "রোগীর বয়স"
                                   ],
-                                  "referral_information": "\u09b8\u09be\u09a7\u09be\u09b0\u09a3 \u099a\u09bf\u0995\u09bf\u09ce\u09b8\u0995 (General Medicine)",
+                                  "referral_information": "সাধারণ চিকিৎসক (General Medicine)",
                                   "important_questions_and_answers": [
-                                    "\u0986\u09aa\u09a8\u09be\u09b0 \u0995\u09c0 \u09b8\u09ae\u09b8\u09cd\u09af\u09be \u09b9\u099a\u09cd\u099b\u09c7? \u2014 \u09e9 \u09a6\u09bf\u09a8 \u09a7\u09b0\u09c7 \u099c\u09cd\u09ac\u09b0 \u0986\u09b0 \u09ae\u09be\u09a5\u09be\u09ac\u09cd\u09af\u09a5\u09be"
+                                    "আপনার কী সমস্যা হচ্ছে? — ৩ দিন ধরে জ্বর আর মাথাব্যথা"
                                   ]
                                 }
                               },
-                              "duration": "\u09e9 \u09a6\u09bf\u09a8",
-                              "severity": "\u09ae\u09be\u099d\u09be\u09b0\u09bf / Moderate",
+                              "duration": "৩ দিন",
+                              "severity": "মাঝারি / Moderate",
                               "triage_level": "MODERATE",
                               "report_status": "ready",
                               "red_flag_check": "No deterministic red flags triggered (INV-8)",
-                              "chief_complaint": "\u09e9 \u09a6\u09bf\u09a8 \u09a7\u09b0\u09c7 \u099c\u09cd\u09ac\u09b0 \u098f\u09ac\u0982 \u09ae\u09be\u09a5\u09be\u09ac\u09cd\u09af\u09a5\u09be",
-                              "additional_notes": "\u0985\u09a8\u09cd\u09af \u0995\u09cb\u09a8\u09cb \u0985\u09b8\u09c1\u0996 \u09a8\u09c7\u0987; \u0995\u09cb\u09a8\u09cb \u0993\u09b7\u09c1\u09a7 \u0996\u09be\u099a\u09cd\u099b\u09c7\u09a8 \u09a8\u09be",
+                              "chief_complaint": "৩ দিন ধরে জ্বর এবং মাথাব্যথা",
+                              "additional_notes": "অন্য কোনো অসুখ নেই; কোনো ওষুধ খাচ্ছেন না",
                               "guidance_sources": [
                                 {
-                                  "title": "PLACEHOLDER \u2014 NOT CLINICALLY APPROVED: Outpatient Wayfinding Guide",
+                                  "title": "PLACEHOLDER — NOT CLINICALLY APPROVED: Outpatient Wayfinding Guide",
                                   "version": "0.1-placeholder",
                                   "publisher": "Medi Waypoint Pilot Review Board (Pending Q-06)"
                                 }
                               ],
-                              "suggested_specialty_bn": "\u09b8\u09be\u09a7\u09be\u09b0\u09a3 \u09ae\u09c7\u09a1\u09bf\u09b8\u09bf\u09a8",
+                              "suggested_specialty_bn": "সাধারণ মেডিসিন",
                               "suggested_specialty_en": "General Medicine",
                               "suggested_specialty_code": "general_medicine"
                             },
-                            "guidance_given": "\u09aa\u09b0\u09be\u09ae\u09b0\u09cd\u09b6: \u09b8\u09be\u09a7\u09be\u09b0\u09a3 \u09ae\u09c7\u09a1\u09bf\u09b8\u09bf\u09a8 (General Medicine) \u09ac\u09bf\u09ad\u09be\u0997\u09c7 \u09ac\u09b9\u09bf\u09b0\u09cd\u09ac\u09bf\u09ad\u09be\u0997\u09c0\u09af\u09bc \u09a1\u09be\u0995\u09cd\u09a4\u09be\u09b0\u09c7\u09b0 \u09aa\u09b0\u09be\u09ae\u09b0\u09cd\u09b6 \u09a8\u09bf\u09a8\u0964 \u09aa\u09c2\u09b0\u09cd\u09ac\u09ac\u09b0\u09cd\u09a4\u09c0 \u09b0\u09bf\u09aa\u09cb\u09b0\u09cd\u099f \u09a5\u09be\u0995\u09b2\u09c7 \u09b8\u09be\u09a5\u09c7 \u09b0\u09be\u0996\u09c1\u09a8\u0964",
+                            "guidance_given": "পরামর্শ: সাধারণ মেডিসিন (General Medicine) বিভাগে বহির্বিভাগীয় ডাক্তারের পরামর্শ নিন। পূর্ববর্তী রিপোর্ট থাকলে সাথে রাখুন।",
                             "patient_confirmed_at": "2026-12-21T11:13:56.930447+06:00",
                             "patient_edits": {}
                           }
@@ -8296,7 +8359,7 @@
       "get": {
         "operationId": "api_v1_patients_results_retrieve_by_patient_id",
         "description": "**Account to use:** patient, doctor, staff (checked against the seed accounts).",
-        "summary": "Prior verified results with date and lab; never suppresses tests (MASTERPLAN \u00a76.3, INV-15).",
+        "summary": "Prior verified results with date and lab; never suppresses tests (MASTERPLAN §6.3, INV-15).",
         "parameters": [
           {
             "in": "path",
@@ -8454,7 +8517,7 @@
                       "has_account": true,
                       "given_name": "Rina",
                       "family_name": "Mollah",
-                      "name_bn": "\u09b0\u09bf\u09a8\u09be \u09ae\u09cb\u09b2\u09cd\u09b2\u09be",
+                      "name_bn": "রিনা মোল্লা",
                       "birth_date": "1996-07-23",
                       "estimated_age": null,
                       "sex": "female",
@@ -9514,27 +9577,27 @@
                           "mode": "text",
                           "triage_level": "MODERATE",
                           "summary": {
-                            "patient_words": "\u09e9 \u09a6\u09bf\u09a8 \u09a7\u09b0\u09c7 \u099c\u09cd\u09ac\u09b0 \u0986\u09b0 \u09ae\u09be\u09a5\u09be\u09ac\u09cd\u09af\u09a5\u09be | \u099c\u09cd\u09ac\u09b0 \u09ac\u09be\u09a1\u09bc\u099b\u09c7, \u09e7\u09e6\u09e8 \u09a1\u09bf\u0997\u09cd\u09b0\u09bf\u09b0 \u09ae\u09a4\u09cb | \u0985\u09a8\u09cd\u09af \u0995\u09cb\u09a8\u09cb \u0985\u09b8\u09c1\u0996 \u09a8\u09c7\u0987, \u0995\u09cb\u09a8\u09cb \u0993\u09b7\u09c1\u09a7 \u0996\u09be\u0987 \u09a8\u09be",
+                            "patient_words": "৩ দিন ধরে জ্বর আর মাথাব্যথা | জ্বর বাড়ছে, ১০২ ডিগ্রির মতো | অন্য কোনো অসুখ নেই, কোনো ওষুধ খাই না",
                             "structured_fields": {
                               "report": {
                                 "health_assessment": {
-                                  "disclaimer": "\u098f\u0987 \u098f\u0986\u0987-\u09a4\u09c8\u09b0\u09bf \u09aa\u09cd\u09b0\u09a4\u09bf\u09ac\u09c7\u09a6\u09a8 \u09b8\u09cd\u09ac\u09be\u09b8\u09cd\u09a5\u09cd\u09af\u09b8\u09c7\u09ac\u09be \u09a8\u09bf\u09b0\u09cd\u09a6\u09c7\u09b6\u09a8\u09be \u0993 \u099f\u09cd\u09b0\u09be\u09af\u09bc\u09be\u099c \u09b8\u09b9\u09be\u09af\u09bc\u09a4\u09be\u09b0 \u099c\u09a8\u09cd\u09af\u0964 \u098f\u099f\u09bf \u09a8\u09bf\u09b6\u09cd\u099a\u09bf\u09a4 \u099a\u09bf\u0995\u09bf\u09ce\u09b8\u09be \u09b0\u09cb\u0997 \u09a8\u09bf\u09b0\u09cd\u09a3\u09af\u09bc \u09a8\u09af\u09bc \u098f\u09ac\u0982 \u09af\u09cb\u0997\u09cd\u09af \u09b8\u09cd\u09ac\u09be\u09b8\u09cd\u09a5\u09cd\u09af\u09b8\u09c7\u09ac\u09be \u09aa\u09c7\u09b6\u09be\u09a6\u09be\u09b0\u09c7\u09b0 \u09aa\u09b0\u09be\u09ae\u09b0\u09cd\u09b6\u09c7\u09b0 \u09ac\u09bf\u0995\u09b2\u09cd...",
+                                  "disclaimer": "এই এআই-তৈরি প্রতিবেদন স্বাস্থ্যসেবা নির্দেশনা ও ট্রায়াজ সহায়তার জন্য। এটি নিশ্চিত চিকিৎসা রোগ নির্ণয় নয় এবং যোগ্য স্বাস্থ্যসেবা পেশাদারের পরামর্শের বিকল্...",
                                   "triage_level": "MODERATE",
                                   "warning_signs": [
-                                    "\u099c\u09cd\u09ac\u09b0 \u0986\u09b0\u0993 \u09ac\u09be\u09a1\u09bc\u09b2\u09c7 (\u09e7\u09e6\u09ea \u09a1\u09bf\u0997\u09cd\u09b0\u09bf \u09ac\u09be \u09a4\u09be\u09b0 \u09ac\u09c7\u09b6\u09bf)"
+                                    "জ্বর আরও বাড়লে (১০৪ ডিগ্রি বা তার বেশি)"
                                   ],
-                                  "primary_concern": "\u09e9 \u09a6\u09bf\u09a8 \u09a7\u09b0\u09c7 \u09e7\u09e6\u09e8 \u09a1\u09bf\u0997\u09cd\u09b0\u09bf \u09a4\u09be\u09aa\u09ae\u09be\u09a4\u09cd\u09b0\u09be\u09b0 \u099c\u09cd\u09ac\u09b0 \u098f\u09ac\u0982 \u09ae\u09be\u09a5\u09be\u09ac\u09cd\u09af\u09a5\u09be",
+                                  "primary_concern": "৩ দিন ধরে ১০২ ডিগ্রি তাপমাত্রার জ্বর এবং মাথাব্যথা",
                                   "medical_evidence": [],
-                                  "triage_reasoning": "\u09e7\u09e6\u09e8 \u09a1\u09bf\u0997\u09cd\u09b0\u09bf \u09a4\u09be\u09aa\u09ae\u09be\u09a4\u09cd\u09b0\u09be\u09b0 \u099c\u09cd\u09ac\u09b0 \u098f\u09ac\u0982 \u09e9 \u09a6\u09bf\u09a8 \u09a7\u09b0\u09c7 \u099f\u09bf\u0995\u09c7 \u09a5\u09be\u0995\u09be \u09b2\u0995\u09cd\u09b7\u09a3\u0997\u09c1\u09b2\u09cb\u09b0 \u099c\u09a8\u09cd\u09af \u099a\u09bf\u0995\u09bf\u09ce\u09b8\u0995\u09c7\u09b0 \u09aa\u09b0\u09be\u09ae\u09b0\u09cd\u09b6 \u09aa\u09cd\u09b0\u09af\u09bc\u09cb\u099c\u09a8\u0964 \u09af\u09a6\u09bf\u0993 \u0995\u09cb\u09a8\u09cb \u099c\u09b0\u09c1\u09b0\u09bf \u09b2\u09be\u09b2 \u09aa\u09a4\u09be\u0995\u09be (red flag) \u099a\u09bf\u09b9\u09cd\u09a8\u09bf\u09a4 \u09b9\u09af\u09bc\u09a8\u09bf, \u0989\u099a\u09cd\u099a \u09a4\u09be\u09aa\u09ae\u09be...",
+                                  "triage_reasoning": "১০২ ডিগ্রি তাপমাত্রার জ্বর এবং ৩ দিন ধরে টিকে থাকা লক্ষণগুলোর জন্য চিকিৎসকের পরামর্শ প্রয়োজন। যদিও কোনো জরুরি লাল পতাকা (red flag) চিহ্নিত হয়নি, উচ্চ তাপমা...",
                                   "reported_symptoms": [
-                                    "\u099c\u09cd\u09ac\u09b0 (\u09e7\u09e6\u09e8 \u09a1\u09bf\u0997\u09cd\u09b0\u09bf)"
+                                    "জ্বর (১০২ ডিগ্রি)"
                                   ],
-                                  "follow_up_guidance": "\u099a\u09bf\u0995\u09bf\u09ce\u09b8\u0995\u09c7\u09b0 \u09aa\u09b0\u09be\u09ae\u09b0\u09cd\u09b6 \u0985\u09a8\u09c1\u09af\u09be\u09af\u09bc\u09c0 \u099a\u09bf\u0995\u09bf\u09ce\u09b8\u09be \u09b8\u09ae\u09cd\u09aa\u09a8\u09cd\u09a8 \u0995\u09b0\u09c1\u09a8\u0964 \u09af\u09a6\u09bf \u09b2\u0995\u09cd\u09b7\u09a3\u0997\u09c1\u09b2\u09cb \u09e8\u09ea-\u09ea\u09ee \u0998\u09a3\u09cd\u099f\u09be\u09b0 \u09ae\u09a7\u09cd\u09af\u09c7 \u0989\u09a8\u09cd\u09a8\u09a4\u09bf \u09a8\u09be \u09b9\u09af\u09bc \u09ac\u09be \u0996\u09be\u09b0\u09be\u09aa \u09b9\u09af\u09bc, \u09a4\u09ac\u09c7 \u0986\u09ac\u09be\u09b0 \u099a\u09bf\u0995\u09bf\u09ce\u09b8\u0995\u09c7\u09b0 \u09b8\u09be\u09a5\u09c7 \u09af\u09cb\u0997\u09be\u09af\u09cb\u0997 \u0995\u09b0\u09c1\u09a8\u0964",
+                                  "follow_up_guidance": "চিকিৎসকের পরামর্শ অনুযায়ী চিকিৎসা সম্পন্ন করুন। যদি লক্ষণগুলো ২৪-৪৮ ঘণ্টার মধ্যে উন্নতি না হয় বা খারাপ হয়, তবে আবার চিকিৎসকের সাথে যোগাযোগ করুন।",
                                   "missing_information": [
-                                    "\u09b0\u09cb\u0997\u09c0\u09b0 \u09ac\u09af\u09bc\u09b8"
+                                    "রোগীর বয়স"
                                   ],
                                   "recommended_actions": [
-                                    "\u09a6\u09cd\u09b0\u09c1\u09a4 \u098f\u0995\u099c\u09a8 \u09b8\u09be\u09a7\u09be\u09b0\u09a3 \u099a\u09bf\u0995\u09bf\u09ce\u09b8\u0995\u09c7\u09b0 (General Medicine) \u09b8\u09be\u09a5\u09c7 \u09a6\u09c7\u0996\u09be \u0995\u09b0\u09c1\u09a8\u0964"
+                                    "দ্রুত একজন সাধারণ চিকিৎসকের (General Medicine) সাথে দেখা করুন।"
                                   ],
                                   "possible_explanations": [],
                                   "emergency_instructions": null,
@@ -9544,45 +9607,45 @@
                                 },
                                 "conversation_summary": {
                                   "language": "bn",
-                                  "overview": "\u09b0\u09cb\u0997\u09c0 \u09e9 \u09a6\u09bf\u09a8 \u09a7\u09b0\u09c7 \u099c\u09cd\u09ac\u09b0 \u098f\u09ac\u0982 \u09ae\u09be\u09a5\u09be\u09ac\u09cd\u09af\u09a5\u09be\u09b0 \u09b8\u09ae\u09b8\u09cd\u09af\u09be\u09af\u09bc \u09ad\u09c1\u0997\u099b\u09c7\u09a8\u0964 \u099c\u09cd\u09ac\u09b0\u09c7\u09b0 \u09a4\u09be\u09aa\u09ae\u09be\u09a4\u09cd\u09b0\u09be \u09e7\u09e6\u09e8 \u09a1\u09bf\u0997\u09cd\u09b0\u09bf \u09aa\u09b0\u09cd\u09af\u09a8\u09cd\u09a4 \u09aa\u09cc\u0981\u099b\u09c7\u099b\u09c7\u0964 \u09b0\u09cb\u0997\u09c0 \u099c\u09be\u09a8\u09bf\u09af\u09bc\u09c7\u099b\u09c7\u09a8 \u09af\u09c7 \u09a4\u09be\u09b0 \u0985\u09a8\u09cd\u09af \u0995\u09cb\u09a8\u09cb \u0985\u09b8\u09c1\u0996 \u09a8\u09c7\u0987 \u098f\u09ac\u0982 \u09a4\u09bf\u09a8\u09bf \u0995\u09cb\u09a8\u09cb \u0993\u09b7\u09c1\u09a7...",
-                                  "severity": "\u09ae\u09be\u099d\u09be\u09b0\u09bf / Moderate",
+                                  "overview": "রোগী ৩ দিন ধরে জ্বর এবং মাথাব্যথার সমস্যায় ভুগছেন। জ্বরের তাপমাত্রা ১০২ ডিগ্রি পর্যন্ত পৌঁছেছে। রোগী জানিয়েছেন যে তার অন্য কোনো অসুখ নেই এবং তিনি কোনো ওষুধ...",
+                                  "severity": "মাঝারি / Moderate",
                                   "advice_given": [],
                                   "medical_history": [
-                                    "\u0985\u09a8\u09cd\u09af \u0995\u09cb\u09a8\u09cb \u0985\u09b8\u09c1\u0996 \u09a8\u09c7\u0987"
+                                    "অন্য কোনো অসুখ নেই"
                                   ],
-                                  "symptom_duration": "\u09e9 \u09a6\u09bf\u09a8",
-                                  "primary_complaint": "\u09e9 \u09a6\u09bf\u09a8 \u09a7\u09b0\u09c7 \u099c\u09cd\u09ac\u09b0 \u098f\u09ac\u0982 \u09ae\u09be\u09a5\u09be\u09ac\u09cd\u09af\u09a5\u09be",
+                                  "symptom_duration": "৩ দিন",
+                                  "primary_complaint": "৩ দিন ধরে জ্বর এবং মাথাব্যথা",
                                   "reported_symptoms": [
-                                    "\u099c\u09cd\u09ac\u09b0"
+                                    "জ্বর"
                                   ],
                                   "missing_information": [
-                                    "\u09b0\u09cb\u0997\u09c0\u09b0 \u09ac\u09af\u09bc\u09b8"
+                                    "রোগীর বয়স"
                                   ],
-                                  "referral_information": "\u09b8\u09be\u09a7\u09be\u09b0\u09a3 \u099a\u09bf\u0995\u09bf\u09ce\u09b8\u0995 (General Medicine)",
+                                  "referral_information": "সাধারণ চিকিৎসক (General Medicine)",
                                   "important_questions_and_answers": [
-                                    "\u0986\u09aa\u09a8\u09be\u09b0 \u0995\u09c0 \u09b8\u09ae\u09b8\u09cd\u09af\u09be \u09b9\u099a\u09cd\u099b\u09c7? \u2014 \u09e9 \u09a6\u09bf\u09a8 \u09a7\u09b0\u09c7 \u099c\u09cd\u09ac\u09b0 \u0986\u09b0 \u09ae\u09be\u09a5\u09be\u09ac\u09cd\u09af\u09a5\u09be"
+                                    "আপনার কী সমস্যা হচ্ছে? — ৩ দিন ধরে জ্বর আর মাথাব্যথা"
                                   ]
                                 }
                               },
-                              "duration": "\u09e9 \u09a6\u09bf\u09a8",
-                              "severity": "\u09ae\u09be\u099d\u09be\u09b0\u09bf / Moderate",
+                              "duration": "৩ দিন",
+                              "severity": "মাঝারি / Moderate",
                               "triage_level": "MODERATE",
                               "report_status": "ready",
                               "red_flag_check": "No deterministic red flags triggered (INV-8)",
-                              "chief_complaint": "\u09e9 \u09a6\u09bf\u09a8 \u09a7\u09b0\u09c7 \u099c\u09cd\u09ac\u09b0 \u098f\u09ac\u0982 \u09ae\u09be\u09a5\u09be\u09ac\u09cd\u09af\u09a5\u09be",
-                              "additional_notes": "\u0985\u09a8\u09cd\u09af \u0995\u09cb\u09a8\u09cb \u0985\u09b8\u09c1\u0996 \u09a8\u09c7\u0987; \u0995\u09cb\u09a8\u09cb \u0993\u09b7\u09c1\u09a7 \u0996\u09be\u099a\u09cd\u099b\u09c7\u09a8 \u09a8\u09be",
+                              "chief_complaint": "৩ দিন ধরে জ্বর এবং মাথাব্যথা",
+                              "additional_notes": "অন্য কোনো অসুখ নেই; কোনো ওষুধ খাচ্ছেন না",
                               "guidance_sources": [
                                 {
-                                  "title": "PLACEHOLDER \u2014 NOT CLINICALLY APPROVED: Outpatient Wayfinding Guide",
+                                  "title": "PLACEHOLDER — NOT CLINICALLY APPROVED: Outpatient Wayfinding Guide",
                                   "version": "0.1-placeholder",
                                   "publisher": "Medi Waypoint Pilot Review Board (Pending Q-06)"
                                 }
                               ],
-                              "suggested_specialty_bn": "\u09b8\u09be\u09a7\u09be\u09b0\u09a3 \u09ae\u09c7\u09a1\u09bf\u09b8\u09bf\u09a8",
+                              "suggested_specialty_bn": "সাধারণ মেডিসিন",
                               "suggested_specialty_en": "General Medicine",
                               "suggested_specialty_code": "general_medicine"
                             },
-                            "guidance_given": "\u09aa\u09b0\u09be\u09ae\u09b0\u09cd\u09b6: \u09b8\u09be\u09a7\u09be\u09b0\u09a3 \u09ae\u09c7\u09a1\u09bf\u09b8\u09bf\u09a8 (General Medicine) \u09ac\u09bf\u09ad\u09be\u0997\u09c7 \u09ac\u09b9\u09bf\u09b0\u09cd\u09ac\u09bf\u09ad\u09be\u0997\u09c0\u09af\u09bc \u09a1\u09be\u0995\u09cd\u09a4\u09be\u09b0\u09c7\u09b0 \u09aa\u09b0\u09be\u09ae\u09b0\u09cd\u09b6 \u09a8\u09bf\u09a8\u0964 \u09aa\u09c2\u09b0\u09cd\u09ac\u09ac\u09b0\u09cd\u09a4\u09c0 \u09b0\u09bf\u09aa\u09cb\u09b0\u09cd\u099f \u09a5\u09be\u0995\u09b2\u09c7 \u09b8\u09be\u09a5\u09c7 \u09b0\u09be\u0996\u09c1\u09a8\u0964",
+                            "guidance_given": "পরামর্শ: সাধারণ মেডিসিন (General Medicine) বিভাগে বহির্বিভাগীয় ডাক্তারের পরামর্শ নিন। পূর্ববর্তী রিপোর্ট থাকলে সাথে রাখুন।",
                             "patient_confirmed_at": "2026-12-21T11:13:56.930447+06:00",
                             "patient_edits": {}
                           }
@@ -10551,7 +10614,7 @@
       "post": {
         "operationId": "api_v1_referrals_generate_draft_create_by_public_id",
         "description": "**Account to use:** doctor (clinician).",
-        "summary": "Queue AI summary draft generation for a DRAFT referral (MASTERPLAN \u00a76.3, INV-7).",
+        "summary": "Queue AI summary draft generation for a DRAFT referral (MASTERPLAN §6.3, INV-7).",
         "parameters": [
           {
             "in": "path",
@@ -11508,7 +11571,7 @@
                         {
                           "practitioner_id": "b8c48d72-73a2-4750-b49a-0f3f143d5d1a",
                           "practitioner_name": "Dr. Abdul Biswas",
-                          "practitioner_name_bn": "\u09a1\u09be. \u0986\u09ac\u09a6\u09c1\u09b2 \u09ac\u09bf\u09b6\u09cd\u09ac\u09be\u09b8",
+                          "practitioner_name_bn": "ডা. আবদুল বিশ্বাস",
                           "registration_number": "BMDC-SEED-00233",
                           "score": 100,
                           "internal_band": "standard",
@@ -11585,7 +11648,7 @@
                     "value": {
                       "practitioner_id": "7b7467c1-1537-4559-bd5f-a35828d38254",
                       "practitioner_name": "Dr. Anisur Rahman",
-                      "practitioner_name_bn": "\u09a1\u09be\u0983 \u0986\u09a8\u09bf\u09b8\u09c1\u09b0 \u09b0\u09b9\u09ae\u09be\u09a8",
+                      "practitioner_name_bn": "ডাঃ আনিসুর রহমান",
                       "average_rating": null,
                       "review_count": 0,
                       "distribution": {
@@ -12549,14 +12612,14 @@
                         {
                           "id": "9f76ca2a-1892-4dad-818e-6e69535ba61c",
                           "name": "Dr. Anisur Mollah",
-                          "name_bn": "\u09a1\u09be. \u0986\u09a8\u09bf\u09b8\u09c1\u09b0 \u09ae\u09cb\u09b2\u09cd\u09b2\u09be",
+                          "name_bn": "ডা. আনিসুর মোল্লা",
                           "registration_number": "BMDC-SEED-00595",
                           "designation": "",
                           "qualifications": "",
                           "tier": "specialist",
                           "specialty_id": "2b83cbf2-ba53-440d-a62f-951c62b621c1",
                           "specialty_name": "Anesthesiology",
-                          "specialty_name_bn": "\u0985\u09cd\u09af\u09be\u09a8\u09c7\u09b8\u09cd\u09a5\u09c7\u09b8\u09bf\u0993\u09b2\u099c\u09bf",
+                          "specialty_name_bn": "অ্যানেস্থেসিওলজি",
                           "facility_id": "b1bb4ec6-cb0c-4299-9926-397b240abf17",
                           "facility_name": "Cumilla District Hospital",
                           "consultation_fee": null,
@@ -12666,14 +12729,14 @@
                     "value": {
                       "id": "9f76ca2a-1892-4dad-818e-6e69535ba61c",
                       "name": "Dr. Anisur Mollah",
-                      "name_bn": "\u09a1\u09be. \u0986\u09a8\u09bf\u09b8\u09c1\u09b0 \u09ae\u09cb\u09b2\u09cd\u09b2\u09be",
+                      "name_bn": "ডা. আনিসুর মোল্লা",
                       "registration_number": "BMDC-SEED-00595",
                       "designation": "",
                       "qualifications": "",
                       "tier": "specialist",
                       "specialty_id": "2b83cbf2-ba53-440d-a62f-951c62b621c1",
                       "specialty_name": "Anesthesiology",
-                      "specialty_name_bn": "\u0985\u09cd\u09af\u09be\u09a8\u09c7\u09b8\u09cd\u09a5\u09c7\u09b8\u09bf\u0993\u09b2\u099c\u09bf",
+                      "specialty_name_bn": "অ্যানেস্থেসিওলজি",
                       "facility_id": "b1bb4ec6-cb0c-4299-9926-397b240abf17",
                       "facility_name": "Cumilla District Hospital",
                       "consultation_fee": null,
@@ -12801,14 +12864,14 @@
                     "value": {
                       "id": "9f76ca2a-1892-4dad-818e-6e69535ba61c",
                       "name": "Dr. Anisur Mollah",
-                      "name_bn": "\u09a1\u09be. \u0986\u09a8\u09bf\u09b8\u09c1\u09b0 \u09ae\u09cb\u09b2\u09cd\u09b2\u09be",
+                      "name_bn": "ডা. আনিসুর মোল্লা",
                       "registration_number": "BMDC-SEED-00595",
                       "designation": "",
                       "qualifications": "",
                       "tier": "specialist",
                       "specialty_id": "2b83cbf2-ba53-440d-a62f-951c62b621c1",
                       "specialty_name": "Anesthesiology",
-                      "specialty_name_bn": "\u0985\u09cd\u09af\u09be\u09a8\u09c7\u09b8\u09cd\u09a5\u09c7\u09b8\u09bf\u0993\u09b2\u099c\u09bf",
+                      "specialty_name_bn": "অ্যানেস্থেসিওলজি",
                       "facility_id": "b1bb4ec6-cb0c-4299-9926-397b240abf17",
                       "facility_name": "Cumilla District Hospital",
                       "consultation_fee": null,
@@ -13797,8 +13860,8 @@
                   "Response200": {
                     "value": {
                       "service_name": "Medi Waypoint",
-                      "agent_name": "\u09b8\u09be\u09a5\u09c0",
-                      "greeting_bn": "\u0986\u09b8\u09b8\u09be\u09b2\u09be\u09ae\u09c1 \u0986\u09b2\u09be\u0987\u0995\u09c1\u09ae, \u09b8\u09cd\u09ac\u09be\u0997\u09a4\u09ae\u0964 \u09a1\u09be\u0995\u09cd\u09a4\u09be\u09b0\u09c7\u09b0 \u09b8\u09bf\u09b0\u09bf\u09af\u09bc\u09be\u09b2 \u09ac\u09be \u09b9\u09be\u09b8\u09aa\u09be\u09a4\u09be\u09b2\u09c7\u09b0 \u09af\u09c7\u0995\u09cb\u09a8\u09cb \u09a4\u09a5\u09cd\u09af\u09c7\u09b0 \u099c\u09a8\u09cd\u09af \u09ac\u09b2\u09c1\u09a8 \u0986\u09ae\u09bf \u0995\u09c0\u09ad\u09be\u09ac\u09c7 \u09b8\u09be\u09b9\u09be\u09af\u09cd\u09af \u0995\u09b0\u09a4\u09c7 \u09aa\u09be\u09b0\u09bf?",
+                      "agent_name": "সাথী",
+                      "greeting_bn": "আসসালামু আলাইকুম, স্বাগতম। ডাক্তারের সিরিয়াল বা হাসপাতালের যেকোনো তথ্যের জন্য বলুন আমি কীভাবে সাহায্য করতে পারি?",
                       "greeting_en": "Assalamu Alaikum, welcome. How can I help you with doctor serials or hospital information today?",
                       "extra_rules": "",
                       "front_desk_number": "01700000000",
@@ -13888,8 +13951,8 @@
                   "Response200": {
                     "value": {
                       "service_name": "Medi Waypoint",
-                      "agent_name": "\u09b8\u09be\u09a5\u09c0",
-                      "greeting_bn": "\u0986\u09b8\u09b8\u09be\u09b2\u09be\u09ae\u09c1 \u0986\u09b2\u09be\u0987\u0995\u09c1\u09ae, \u09b8\u09cd\u09ac\u09be\u0997\u09a4\u09ae\u0964 \u09a1\u09be\u0995\u09cd\u09a4\u09be\u09b0\u09c7\u09b0 \u09b8\u09bf\u09b0\u09bf\u09af\u09bc\u09be\u09b2 \u09ac\u09be \u09b9\u09be\u09b8\u09aa\u09be\u09a4\u09be\u09b2\u09c7\u09b0 \u09af\u09c7\u0995\u09cb\u09a8\u09cb \u09a4\u09a5\u09cd\u09af\u09c7\u09b0 \u099c\u09a8\u09cd\u09af \u09ac\u09b2\u09c1\u09a8 \u0986\u09ae\u09bf \u0995\u09c0\u09ad\u09be\u09ac\u09c7 \u09b8\u09be\u09b9\u09be\u09af\u09cd\u09af \u0995\u09b0\u09a4\u09c7 \u09aa\u09be\u09b0\u09bf?",
+                      "agent_name": "সাথী",
+                      "greeting_bn": "আসসালামু আলাইকুম, স্বাগতম। ডাক্তারের সিরিয়াল বা হাসপাতালের যেকোনো তথ্যের জন্য বলুন আমি কীভাবে সাহায্য করতে পারি?",
                       "greeting_en": "Assalamu Alaikum, welcome. How can I help you with doctor serials or hospital information today?",
                       "extra_rules": "",
                       "front_desk_number": "01700000000",
@@ -14077,7 +14140,7 @@
                         {
                           "id": "815f3edd-b099-48c0-9c39-13c5e0eb9a1a",
                           "role": "assistant",
-                          "text": "\u0986\u09b8\u09b8\u09be\u09b2\u09be\u09ae\u09c1 \u0986\u09b2\u09be\u0987\u0995\u09c1\u09ae\u0964 \u0986\u09ae\u09bf \u0986\u09aa\u09a8\u09be\u09b0 \u09b8\u09cd\u09ac\u09be\u09b8\u09cd\u09a5\u09cd\u09af\u09b8\u0982\u0995\u09cd\u09b0\u09be\u09a8\u09cd\u09a4 \u09b8\u09ae\u09b8\u09cd\u09af\u09be\u0997\u09c1\u09b2\u09cb \u09ac\u09c1\u099d\u09a4\u09c7 \u098f\u09ac\u0982 \u09b8\u09a0\u09bf\u0995 \u099a\u09bf\u0995\u09bf\u09ce\u09b8\u09be\u09b8\u09c7\u09ac\u09be \u0996\u09c1\u0981\u099c\u09c7 \u09aa\u09c7\u09a4\u09c7 \u09b8\u09be\u09b9\u09be\u09af\u09cd\u09af \u0995\u09b0\u09ac\u0964 \u0986\u09aa\u09a8\u09be\u09b0 \u0995\u09c0 \u09b8\u09ae\u09b8\u09cd\u09af\u09be \u09b9\u099a\u09cd\u099b\u09c7? \u0995\u09c0 \u0995\u09be\u09b0\u09a3\u09c7 \u0986\u099c \u0986\u09ae\u09be\u09a6\u09c7\u09b0 \u09b8\u09be\u09a5\u09c7 \u09af...",
+                          "text": "আসসালামু আলাইকুম। আমি আপনার স্বাস্থ্যসংক্রান্ত সমস্যাগুলো বুঝতে এবং সঠিক চিকিৎসাসেবা খুঁজে পেতে সাহায্য করব। আপনার কী সমস্যা হচ্ছে? কী কারণে আজ আমাদের সাথে য...",
                           "at": "2026-12-21T05:13:38.391135Z",
                           "llm_model": null,
                           "stt_model": null,
@@ -14408,8 +14471,8 @@
                   "Response200": {
                     "value": {
                       "service_name": "Medi Waypoint",
-                      "agent_name": "\u09b8\u09be\u09a5\u09c0",
-                      "greeting_bn": "\u0986\u09b8\u09b8\u09be\u09b2\u09be\u09ae\u09c1 \u0986\u09b2\u09be\u0987\u0995\u09c1\u09ae, \u09b8\u09cd\u09ac\u09be\u0997\u09a4\u09ae\u0964 \u09a1\u09be\u0995\u09cd\u09a4\u09be\u09b0\u09c7\u09b0 \u09b8\u09bf\u09b0\u09bf\u09af\u09bc\u09be\u09b2 \u09ac\u09be \u09b9\u09be\u09b8\u09aa\u09be\u09a4\u09be\u09b2\u09c7\u09b0 \u09af\u09c7\u0995\u09cb\u09a8\u09cb \u09a4\u09a5\u09cd\u09af\u09c7\u09b0 \u099c\u09a8\u09cd\u09af \u09ac\u09b2\u09c1\u09a8 \u0986\u09ae\u09bf \u0995\u09c0\u09ad\u09be\u09ac\u09c7 \u09b8\u09be\u09b9\u09be\u09af\u09cd\u09af \u0995\u09b0\u09a4\u09c7 \u09aa\u09be\u09b0\u09bf?",
+                      "agent_name": "সাথী",
+                      "greeting_bn": "আসসালামু আলাইকুম, স্বাগতম। ডাক্তারের সিরিয়াল বা হাসপাতালের যেকোনো তথ্যের জন্য বলুন আমি কীভাবে সাহায্য করতে পারি?",
                       "greeting_en": "Assalamu Alaikum, welcome. How can I help you with doctor serials or hospital information today?",
                       "front_desk_number": "01700000000",
                       "front_desk_extension": ""
@@ -14428,7 +14491,7 @@
       "post": {
         "operationId": "api_v1_triage_provider_events_create",
         "description": "**Account to use:** none, this endpoint is public.",
-        "summary": "Server-to-server signed webhook from voice provider (MASTERPLAN \u00a76.3, SECURITY \u00a78.1, Q-05).",
+        "summary": "Server-to-server signed webhook from voice provider (MASTERPLAN §6.3, SECURITY §8.1, Q-05).",
         "tags": [
           "Triage"
         ],
@@ -14523,7 +14586,7 @@
                             {
                               "id": "815f3edd-b099-48c0-9c39-13c5e0eb9a1a",
                               "role": "assistant",
-                              "text": "\u0986\u09b8\u09b8\u09be\u09b2\u09be\u09ae\u09c1 \u0986\u09b2\u09be\u0987\u0995\u09c1\u09ae\u0964 \u0986\u09ae\u09bf \u0986\u09aa\u09a8\u09be\u09b0 \u09b8\u09cd\u09ac\u09be\u09b8\u09cd\u09a5\u09cd\u09af\u09b8\u0982\u0995\u09cd\u09b0\u09be\u09a8\u09cd\u09a4 \u09b8\u09ae\u09b8\u09cd\u09af\u09be\u0997\u09c1\u09b2\u09cb \u09ac\u09c1\u099d\u09a4\u09c7 \u098f\u09ac\u0982 \u09b8\u09a0\u09bf\u0995 \u099a\u09bf\u0995\u09bf\u09ce\u09b8\u09be\u09b8\u09c7\u09ac\u09be \u0996\u09c1\u0981\u099c\u09c7 \u09aa\u09c7\u09a4\u09c7 \u09b8\u09be\u09b9\u09be\u09af\u09cd\u09af \u0995\u09b0\u09ac\u0964 \u0986\u09aa\u09a8\u09be\u09b0 \u0995\u09c0 \u09b8\u09ae\u09b8\u09cd\u09af\u09be \u09b9\u099a\u09cd\u099b\u09c7? \u0995\u09c0 \u0995\u09be\u09b0\u09a3\u09c7 \u0986\u099c \u0986\u09ae\u09be\u09a6\u09c7\u09b0 \u09b8\u09be\u09a5\u09c7 \u09af...",
+                              "text": "আসসালামু আলাইকুম। আমি আপনার স্বাস্থ্যসংক্রান্ত সমস্যাগুলো বুঝতে এবং সঠিক চিকিৎসাসেবা খুঁজে পেতে সাহায্য করব। আপনার কী সমস্যা হচ্ছে? কী কারণে আজ আমাদের সাথে য...",
                               "language_detected": "bn",
                               "red_flag_hits": [],
                               "response_policy": "question",
@@ -14531,27 +14594,27 @@
                             }
                           ],
                           "summary": {
-                            "patient_words": "\u09e9 \u09a6\u09bf\u09a8 \u09a7\u09b0\u09c7 \u099c\u09cd\u09ac\u09b0 \u0986\u09b0 \u09ae\u09be\u09a5\u09be\u09ac\u09cd\u09af\u09a5\u09be | \u099c\u09cd\u09ac\u09b0 \u09ac\u09be\u09a1\u09bc\u099b\u09c7, \u09e7\u09e6\u09e8 \u09a1\u09bf\u0997\u09cd\u09b0\u09bf\u09b0 \u09ae\u09a4\u09cb | \u0985\u09a8\u09cd\u09af \u0995\u09cb\u09a8\u09cb \u0985\u09b8\u09c1\u0996 \u09a8\u09c7\u0987, \u0995\u09cb\u09a8\u09cb \u0993\u09b7\u09c1\u09a7 \u0996\u09be\u0987 \u09a8\u09be",
+                            "patient_words": "৩ দিন ধরে জ্বর আর মাথাব্যথা | জ্বর বাড়ছে, ১০২ ডিগ্রির মতো | অন্য কোনো অসুখ নেই, কোনো ওষুধ খাই না",
                             "structured_fields": {
                               "report": {
                                 "health_assessment": {
-                                  "disclaimer": "\u098f\u0987 \u098f\u0986\u0987-\u09a4\u09c8\u09b0\u09bf \u09aa\u09cd\u09b0\u09a4\u09bf\u09ac\u09c7\u09a6\u09a8 \u09b8\u09cd\u09ac\u09be\u09b8\u09cd\u09a5\u09cd\u09af\u09b8\u09c7\u09ac\u09be \u09a8\u09bf\u09b0\u09cd\u09a6\u09c7\u09b6\u09a8\u09be \u0993 \u099f\u09cd\u09b0\u09be\u09af\u09bc\u09be\u099c \u09b8\u09b9\u09be\u09af\u09bc\u09a4\u09be\u09b0 \u099c\u09a8\u09cd\u09af\u0964 \u098f\u099f\u09bf \u09a8\u09bf\u09b6\u09cd\u099a\u09bf\u09a4 \u099a\u09bf\u0995\u09bf\u09ce\u09b8\u09be \u09b0\u09cb\u0997 \u09a8\u09bf\u09b0\u09cd\u09a3\u09af\u09bc \u09a8\u09af\u09bc \u098f\u09ac\u0982 \u09af\u09cb\u0997\u09cd\u09af \u09b8\u09cd\u09ac\u09be\u09b8\u09cd\u09a5\u09cd\u09af\u09b8\u09c7\u09ac\u09be \u09aa\u09c7\u09b6\u09be\u09a6\u09be\u09b0\u09c7\u09b0 \u09aa\u09b0\u09be\u09ae\u09b0\u09cd\u09b6\u09c7\u09b0 \u09ac\u09bf\u0995\u09b2\u09cd...",
+                                  "disclaimer": "এই এআই-তৈরি প্রতিবেদন স্বাস্থ্যসেবা নির্দেশনা ও ট্রায়াজ সহায়তার জন্য। এটি নিশ্চিত চিকিৎসা রোগ নির্ণয় নয় এবং যোগ্য স্বাস্থ্যসেবা পেশাদারের পরামর্শের বিকল্...",
                                   "triage_level": "MODERATE",
                                   "warning_signs": [
-                                    "\u099c\u09cd\u09ac\u09b0 \u0986\u09b0\u0993 \u09ac\u09be\u09a1\u09bc\u09b2\u09c7 (\u09e7\u09e6\u09ea \u09a1\u09bf\u0997\u09cd\u09b0\u09bf \u09ac\u09be \u09a4\u09be\u09b0 \u09ac\u09c7\u09b6\u09bf)"
+                                    "জ্বর আরও বাড়লে (১০৪ ডিগ্রি বা তার বেশি)"
                                   ],
-                                  "primary_concern": "\u09e9 \u09a6\u09bf\u09a8 \u09a7\u09b0\u09c7 \u09e7\u09e6\u09e8 \u09a1\u09bf\u0997\u09cd\u09b0\u09bf \u09a4\u09be\u09aa\u09ae\u09be\u09a4\u09cd\u09b0\u09be\u09b0 \u099c\u09cd\u09ac\u09b0 \u098f\u09ac\u0982 \u09ae\u09be\u09a5\u09be\u09ac\u09cd\u09af\u09a5\u09be",
+                                  "primary_concern": "৩ দিন ধরে ১০২ ডিগ্রি তাপমাত্রার জ্বর এবং মাথাব্যথা",
                                   "medical_evidence": [],
-                                  "triage_reasoning": "\u09e7\u09e6\u09e8 \u09a1\u09bf\u0997\u09cd\u09b0\u09bf \u09a4\u09be\u09aa\u09ae\u09be\u09a4\u09cd\u09b0\u09be\u09b0 \u099c\u09cd\u09ac\u09b0 \u098f\u09ac\u0982 \u09e9 \u09a6\u09bf\u09a8 \u09a7\u09b0\u09c7 \u099f\u09bf\u0995\u09c7 \u09a5\u09be\u0995\u09be \u09b2\u0995\u09cd\u09b7\u09a3\u0997\u09c1\u09b2\u09cb\u09b0 \u099c\u09a8\u09cd\u09af \u099a\u09bf\u0995\u09bf\u09ce\u09b8\u0995\u09c7\u09b0 \u09aa\u09b0\u09be\u09ae\u09b0\u09cd\u09b6 \u09aa\u09cd\u09b0\u09af\u09bc\u09cb\u099c\u09a8\u0964 \u09af\u09a6\u09bf\u0993 \u0995\u09cb\u09a8\u09cb \u099c\u09b0\u09c1\u09b0\u09bf \u09b2\u09be\u09b2 \u09aa\u09a4\u09be\u0995\u09be (red flag) \u099a\u09bf\u09b9\u09cd\u09a8\u09bf\u09a4 \u09b9\u09af\u09bc\u09a8\u09bf, \u0989\u099a\u09cd\u099a \u09a4\u09be\u09aa\u09ae\u09be...",
+                                  "triage_reasoning": "১০২ ডিগ্রি তাপমাত্রার জ্বর এবং ৩ দিন ধরে টিকে থাকা লক্ষণগুলোর জন্য চিকিৎসকের পরামর্শ প্রয়োজন। যদিও কোনো জরুরি লাল পতাকা (red flag) চিহ্নিত হয়নি, উচ্চ তাপমা...",
                                   "reported_symptoms": [
-                                    "\u099c\u09cd\u09ac\u09b0 (\u09e7\u09e6\u09e8 \u09a1\u09bf\u0997\u09cd\u09b0\u09bf)"
+                                    "জ্বর (১০২ ডিগ্রি)"
                                   ],
-                                  "follow_up_guidance": "\u099a\u09bf\u0995\u09bf\u09ce\u09b8\u0995\u09c7\u09b0 \u09aa\u09b0\u09be\u09ae\u09b0\u09cd\u09b6 \u0985\u09a8\u09c1\u09af\u09be\u09af\u09bc\u09c0 \u099a\u09bf\u0995\u09bf\u09ce\u09b8\u09be \u09b8\u09ae\u09cd\u09aa\u09a8\u09cd\u09a8 \u0995\u09b0\u09c1\u09a8\u0964 \u09af\u09a6\u09bf \u09b2\u0995\u09cd\u09b7\u09a3\u0997\u09c1\u09b2\u09cb \u09e8\u09ea-\u09ea\u09ee \u0998\u09a3\u09cd\u099f\u09be\u09b0 \u09ae\u09a7\u09cd\u09af\u09c7 \u0989\u09a8\u09cd\u09a8\u09a4\u09bf \u09a8\u09be \u09b9\u09af\u09bc \u09ac\u09be \u0996\u09be\u09b0\u09be\u09aa \u09b9\u09af\u09bc, \u09a4\u09ac\u09c7 \u0986\u09ac\u09be\u09b0 \u099a\u09bf\u0995\u09bf\u09ce\u09b8\u0995\u09c7\u09b0 \u09b8\u09be\u09a5\u09c7 \u09af\u09cb\u0997\u09be\u09af\u09cb\u0997 \u0995\u09b0\u09c1\u09a8\u0964",
+                                  "follow_up_guidance": "চিকিৎসকের পরামর্শ অনুযায়ী চিকিৎসা সম্পন্ন করুন। যদি লক্ষণগুলো ২৪-৪৮ ঘণ্টার মধ্যে উন্নতি না হয় বা খারাপ হয়, তবে আবার চিকিৎসকের সাথে যোগাযোগ করুন।",
                                   "missing_information": [
-                                    "\u09b0\u09cb\u0997\u09c0\u09b0 \u09ac\u09af\u09bc\u09b8"
+                                    "রোগীর বয়স"
                                   ],
                                   "recommended_actions": [
-                                    "\u09a6\u09cd\u09b0\u09c1\u09a4 \u098f\u0995\u099c\u09a8 \u09b8\u09be\u09a7\u09be\u09b0\u09a3 \u099a\u09bf\u0995\u09bf\u09ce\u09b8\u0995\u09c7\u09b0 (General Medicine) \u09b8\u09be\u09a5\u09c7 \u09a6\u09c7\u0996\u09be \u0995\u09b0\u09c1\u09a8\u0964"
+                                    "দ্রুত একজন সাধারণ চিকিৎসকের (General Medicine) সাথে দেখা করুন।"
                                   ],
                                   "possible_explanations": [],
                                   "emergency_instructions": null,
@@ -14561,45 +14624,45 @@
                                 },
                                 "conversation_summary": {
                                   "language": "bn",
-                                  "overview": "\u09b0\u09cb\u0997\u09c0 \u09e9 \u09a6\u09bf\u09a8 \u09a7\u09b0\u09c7 \u099c\u09cd\u09ac\u09b0 \u098f\u09ac\u0982 \u09ae\u09be\u09a5\u09be\u09ac\u09cd\u09af\u09a5\u09be\u09b0 \u09b8\u09ae\u09b8\u09cd\u09af\u09be\u09af\u09bc \u09ad\u09c1\u0997\u099b\u09c7\u09a8\u0964 \u099c\u09cd\u09ac\u09b0\u09c7\u09b0 \u09a4\u09be\u09aa\u09ae\u09be\u09a4\u09cd\u09b0\u09be \u09e7\u09e6\u09e8 \u09a1\u09bf\u0997\u09cd\u09b0\u09bf \u09aa\u09b0\u09cd\u09af\u09a8\u09cd\u09a4 \u09aa\u09cc\u0981\u099b\u09c7\u099b\u09c7\u0964 \u09b0\u09cb\u0997\u09c0 \u099c\u09be\u09a8\u09bf\u09af\u09bc\u09c7\u099b\u09c7\u09a8 \u09af\u09c7 \u09a4\u09be\u09b0 \u0985\u09a8\u09cd\u09af \u0995\u09cb\u09a8\u09cb \u0985\u09b8\u09c1\u0996 \u09a8\u09c7\u0987 \u098f\u09ac\u0982 \u09a4\u09bf\u09a8\u09bf \u0995\u09cb\u09a8\u09cb \u0993\u09b7\u09c1\u09a7...",
-                                  "severity": "\u09ae\u09be\u099d\u09be\u09b0\u09bf / Moderate",
+                                  "overview": "রোগী ৩ দিন ধরে জ্বর এবং মাথাব্যথার সমস্যায় ভুগছেন। জ্বরের তাপমাত্রা ১০২ ডিগ্রি পর্যন্ত পৌঁছেছে। রোগী জানিয়েছেন যে তার অন্য কোনো অসুখ নেই এবং তিনি কোনো ওষুধ...",
+                                  "severity": "মাঝারি / Moderate",
                                   "advice_given": [],
                                   "medical_history": [
-                                    "\u0985\u09a8\u09cd\u09af \u0995\u09cb\u09a8\u09cb \u0985\u09b8\u09c1\u0996 \u09a8\u09c7\u0987"
+                                    "অন্য কোনো অসুখ নেই"
                                   ],
-                                  "symptom_duration": "\u09e9 \u09a6\u09bf\u09a8",
-                                  "primary_complaint": "\u09e9 \u09a6\u09bf\u09a8 \u09a7\u09b0\u09c7 \u099c\u09cd\u09ac\u09b0 \u098f\u09ac\u0982 \u09ae\u09be\u09a5\u09be\u09ac\u09cd\u09af\u09a5\u09be",
+                                  "symptom_duration": "৩ দিন",
+                                  "primary_complaint": "৩ দিন ধরে জ্বর এবং মাথাব্যথা",
                                   "reported_symptoms": [
-                                    "\u099c\u09cd\u09ac\u09b0"
+                                    "জ্বর"
                                   ],
                                   "missing_information": [
-                                    "\u09b0\u09cb\u0997\u09c0\u09b0 \u09ac\u09af\u09bc\u09b8"
+                                    "রোগীর বয়স"
                                   ],
-                                  "referral_information": "\u09b8\u09be\u09a7\u09be\u09b0\u09a3 \u099a\u09bf\u0995\u09bf\u09ce\u09b8\u0995 (General Medicine)",
+                                  "referral_information": "সাধারণ চিকিৎসক (General Medicine)",
                                   "important_questions_and_answers": [
-                                    "\u0986\u09aa\u09a8\u09be\u09b0 \u0995\u09c0 \u09b8\u09ae\u09b8\u09cd\u09af\u09be \u09b9\u099a\u09cd\u099b\u09c7? \u2014 \u09e9 \u09a6\u09bf\u09a8 \u09a7\u09b0\u09c7 \u099c\u09cd\u09ac\u09b0 \u0986\u09b0 \u09ae\u09be\u09a5\u09be\u09ac\u09cd\u09af\u09a5\u09be"
+                                    "আপনার কী সমস্যা হচ্ছে? — ৩ দিন ধরে জ্বর আর মাথাব্যথা"
                                   ]
                                 }
                               },
-                              "duration": "\u09e9 \u09a6\u09bf\u09a8",
-                              "severity": "\u09ae\u09be\u099d\u09be\u09b0\u09bf / Moderate",
+                              "duration": "৩ দিন",
+                              "severity": "মাঝারি / Moderate",
                               "triage_level": "MODERATE",
                               "report_status": "ready",
                               "red_flag_check": "No deterministic red flags triggered (INV-8)",
-                              "chief_complaint": "\u09e9 \u09a6\u09bf\u09a8 \u09a7\u09b0\u09c7 \u099c\u09cd\u09ac\u09b0 \u098f\u09ac\u0982 \u09ae\u09be\u09a5\u09be\u09ac\u09cd\u09af\u09a5\u09be",
-                              "additional_notes": "\u0985\u09a8\u09cd\u09af \u0995\u09cb\u09a8\u09cb \u0985\u09b8\u09c1\u0996 \u09a8\u09c7\u0987; \u0995\u09cb\u09a8\u09cb \u0993\u09b7\u09c1\u09a7 \u0996\u09be\u099a\u09cd\u099b\u09c7\u09a8 \u09a8\u09be",
+                              "chief_complaint": "৩ দিন ধরে জ্বর এবং মাথাব্যথা",
+                              "additional_notes": "অন্য কোনো অসুখ নেই; কোনো ওষুধ খাচ্ছেন না",
                               "guidance_sources": [
                                 {
-                                  "title": "PLACEHOLDER \u2014 NOT CLINICALLY APPROVED: Outpatient Wayfinding Guide",
+                                  "title": "PLACEHOLDER — NOT CLINICALLY APPROVED: Outpatient Wayfinding Guide",
                                   "version": "0.1-placeholder",
                                   "publisher": "Medi Waypoint Pilot Review Board (Pending Q-06)"
                                 }
                               ],
-                              "suggested_specialty_bn": "\u09b8\u09be\u09a7\u09be\u09b0\u09a3 \u09ae\u09c7\u09a1\u09bf\u09b8\u09bf\u09a8",
+                              "suggested_specialty_bn": "সাধারণ মেডিসিন",
                               "suggested_specialty_en": "General Medicine",
                               "suggested_specialty_code": "general_medicine"
                             },
-                            "guidance_given": "\u09aa\u09b0\u09be\u09ae\u09b0\u09cd\u09b6: \u09b8\u09be\u09a7\u09be\u09b0\u09a3 \u09ae\u09c7\u09a1\u09bf\u09b8\u09bf\u09a8 (General Medicine) \u09ac\u09bf\u09ad\u09be\u0997\u09c7 \u09ac\u09b9\u09bf\u09b0\u09cd\u09ac\u09bf\u09ad\u09be\u0997\u09c0\u09af\u09bc \u09a1\u09be\u0995\u09cd\u09a4\u09be\u09b0\u09c7\u09b0 \u09aa\u09b0\u09be\u09ae\u09b0\u09cd\u09b6 \u09a8\u09bf\u09a8\u0964 \u09aa\u09c2\u09b0\u09cd\u09ac\u09ac\u09b0\u09cd\u09a4\u09c0 \u09b0\u09bf\u09aa\u09cb\u09b0\u09cd\u099f \u09a5\u09be\u0995\u09b2\u09c7 \u09b8\u09be\u09a5\u09c7 \u09b0\u09be\u0996\u09c1\u09a8\u0964",
+                            "guidance_given": "পরামর্শ: সাধারণ মেডিসিন (General Medicine) বিভাগে বহির্বিভাগীয় ডাক্তারের পরামর্শ নিন। পূর্ববর্তী রিপোর্ট থাকলে সাথে রাখুন।",
                             "patient_confirmed_at": "2026-12-21T11:13:56.930447+06:00",
                             "patient_edits": {}
                           },
@@ -14696,7 +14759,7 @@
                         {
                           "id": "815f3edd-b099-48c0-9c39-13c5e0eb9a1a",
                           "role": "assistant",
-                          "text": "\u0986\u09b8\u09b8\u09be\u09b2\u09be\u09ae\u09c1 \u0986\u09b2\u09be\u0987\u0995\u09c1\u09ae\u0964 \u0986\u09ae\u09bf \u0986\u09aa\u09a8\u09be\u09b0 \u09b8\u09cd\u09ac\u09be\u09b8\u09cd\u09a5\u09cd\u09af\u09b8\u0982\u0995\u09cd\u09b0\u09be\u09a8\u09cd\u09a4 \u09b8\u09ae\u09b8\u09cd\u09af\u09be\u0997\u09c1\u09b2\u09cb \u09ac\u09c1\u099d\u09a4\u09c7 \u098f\u09ac\u0982 \u09b8\u09a0\u09bf\u0995 \u099a\u09bf\u0995\u09bf\u09ce\u09b8\u09be\u09b8\u09c7\u09ac\u09be \u0996\u09c1\u0981\u099c\u09c7 \u09aa\u09c7\u09a4\u09c7 \u09b8\u09be\u09b9\u09be\u09af\u09cd\u09af \u0995\u09b0\u09ac\u0964 \u0986\u09aa\u09a8\u09be\u09b0 \u0995\u09c0 \u09b8\u09ae\u09b8\u09cd\u09af\u09be \u09b9\u099a\u09cd\u099b\u09c7? \u0995\u09c0 \u0995\u09be\u09b0\u09a3\u09c7 \u0986\u099c \u0986\u09ae\u09be\u09a6\u09c7\u09b0 \u09b8\u09be\u09a5\u09c7 \u09af...",
+                          "text": "আসসালামু আলাইকুম। আমি আপনার স্বাস্থ্যসংক্রান্ত সমস্যাগুলো বুঝতে এবং সঠিক চিকিৎসাসেবা খুঁজে পেতে সাহায্য করব। আপনার কী সমস্যা হচ্ছে? কী কারণে আজ আমাদের সাথে য...",
                           "language_detected": "bn",
                           "red_flag_hits": [],
                           "response_policy": "question",
@@ -14704,27 +14767,27 @@
                         }
                       ],
                       "summary": {
-                        "patient_words": "\u09e9 \u09a6\u09bf\u09a8 \u09a7\u09b0\u09c7 \u099c\u09cd\u09ac\u09b0 \u0986\u09b0 \u09ae\u09be\u09a5\u09be\u09ac\u09cd\u09af\u09a5\u09be | \u099c\u09cd\u09ac\u09b0 \u09ac\u09be\u09a1\u09bc\u099b\u09c7, \u09e7\u09e6\u09e8 \u09a1\u09bf\u0997\u09cd\u09b0\u09bf\u09b0 \u09ae\u09a4\u09cb | \u0985\u09a8\u09cd\u09af \u0995\u09cb\u09a8\u09cb \u0985\u09b8\u09c1\u0996 \u09a8\u09c7\u0987, \u0995\u09cb\u09a8\u09cb \u0993\u09b7\u09c1\u09a7 \u0996\u09be\u0987 \u09a8\u09be",
+                        "patient_words": "৩ দিন ধরে জ্বর আর মাথাব্যথা | জ্বর বাড়ছে, ১০২ ডিগ্রির মতো | অন্য কোনো অসুখ নেই, কোনো ওষুধ খাই না",
                         "structured_fields": {
                           "report": {
                             "health_assessment": {
-                              "disclaimer": "\u098f\u0987 \u098f\u0986\u0987-\u09a4\u09c8\u09b0\u09bf \u09aa\u09cd\u09b0\u09a4\u09bf\u09ac\u09c7\u09a6\u09a8 \u09b8\u09cd\u09ac\u09be\u09b8\u09cd\u09a5\u09cd\u09af\u09b8\u09c7\u09ac\u09be \u09a8\u09bf\u09b0\u09cd\u09a6\u09c7\u09b6\u09a8\u09be \u0993 \u099f\u09cd\u09b0\u09be\u09af\u09bc\u09be\u099c \u09b8\u09b9\u09be\u09af\u09bc\u09a4\u09be\u09b0 \u099c\u09a8\u09cd\u09af\u0964 \u098f\u099f\u09bf \u09a8\u09bf\u09b6\u09cd\u099a\u09bf\u09a4 \u099a\u09bf\u0995\u09bf\u09ce\u09b8\u09be \u09b0\u09cb\u0997 \u09a8\u09bf\u09b0\u09cd\u09a3\u09af\u09bc \u09a8\u09af\u09bc \u098f\u09ac\u0982 \u09af\u09cb\u0997\u09cd\u09af \u09b8\u09cd\u09ac\u09be\u09b8\u09cd\u09a5\u09cd\u09af\u09b8\u09c7\u09ac\u09be \u09aa\u09c7\u09b6\u09be\u09a6\u09be\u09b0\u09c7\u09b0 \u09aa\u09b0\u09be\u09ae\u09b0\u09cd\u09b6\u09c7\u09b0 \u09ac\u09bf\u0995\u09b2\u09cd...",
+                              "disclaimer": "এই এআই-তৈরি প্রতিবেদন স্বাস্থ্যসেবা নির্দেশনা ও ট্রায়াজ সহায়তার জন্য। এটি নিশ্চিত চিকিৎসা রোগ নির্ণয় নয় এবং যোগ্য স্বাস্থ্যসেবা পেশাদারের পরামর্শের বিকল্...",
                               "triage_level": "MODERATE",
                               "warning_signs": [
-                                "\u099c\u09cd\u09ac\u09b0 \u0986\u09b0\u0993 \u09ac\u09be\u09a1\u09bc\u09b2\u09c7 (\u09e7\u09e6\u09ea \u09a1\u09bf\u0997\u09cd\u09b0\u09bf \u09ac\u09be \u09a4\u09be\u09b0 \u09ac\u09c7\u09b6\u09bf)"
+                                "জ্বর আরও বাড়লে (১০৪ ডিগ্রি বা তার বেশি)"
                               ],
-                              "primary_concern": "\u09e9 \u09a6\u09bf\u09a8 \u09a7\u09b0\u09c7 \u09e7\u09e6\u09e8 \u09a1\u09bf\u0997\u09cd\u09b0\u09bf \u09a4\u09be\u09aa\u09ae\u09be\u09a4\u09cd\u09b0\u09be\u09b0 \u099c\u09cd\u09ac\u09b0 \u098f\u09ac\u0982 \u09ae\u09be\u09a5\u09be\u09ac\u09cd\u09af\u09a5\u09be",
+                              "primary_concern": "৩ দিন ধরে ১০২ ডিগ্রি তাপমাত্রার জ্বর এবং মাথাব্যথা",
                               "medical_evidence": [],
-                              "triage_reasoning": "\u09e7\u09e6\u09e8 \u09a1\u09bf\u0997\u09cd\u09b0\u09bf \u09a4\u09be\u09aa\u09ae\u09be\u09a4\u09cd\u09b0\u09be\u09b0 \u099c\u09cd\u09ac\u09b0 \u098f\u09ac\u0982 \u09e9 \u09a6\u09bf\u09a8 \u09a7\u09b0\u09c7 \u099f\u09bf\u0995\u09c7 \u09a5\u09be\u0995\u09be \u09b2\u0995\u09cd\u09b7\u09a3\u0997\u09c1\u09b2\u09cb\u09b0 \u099c\u09a8\u09cd\u09af \u099a\u09bf\u0995\u09bf\u09ce\u09b8\u0995\u09c7\u09b0 \u09aa\u09b0\u09be\u09ae\u09b0\u09cd\u09b6 \u09aa\u09cd\u09b0\u09af\u09bc\u09cb\u099c\u09a8\u0964 \u09af\u09a6\u09bf\u0993 \u0995\u09cb\u09a8\u09cb \u099c\u09b0\u09c1\u09b0\u09bf \u09b2\u09be\u09b2 \u09aa\u09a4\u09be\u0995\u09be (red flag) \u099a\u09bf\u09b9\u09cd\u09a8\u09bf\u09a4 \u09b9\u09af\u09bc\u09a8\u09bf, \u0989\u099a\u09cd\u099a \u09a4\u09be\u09aa\u09ae\u09be...",
+                              "triage_reasoning": "১০২ ডিগ্রি তাপমাত্রার জ্বর এবং ৩ দিন ধরে টিকে থাকা লক্ষণগুলোর জন্য চিকিৎসকের পরামর্শ প্রয়োজন। যদিও কোনো জরুরি লাল পতাকা (red flag) চিহ্নিত হয়নি, উচ্চ তাপমা...",
                               "reported_symptoms": [
-                                "\u099c\u09cd\u09ac\u09b0 (\u09e7\u09e6\u09e8 \u09a1\u09bf\u0997\u09cd\u09b0\u09bf)"
+                                "জ্বর (১০২ ডিগ্রি)"
                               ],
-                              "follow_up_guidance": "\u099a\u09bf\u0995\u09bf\u09ce\u09b8\u0995\u09c7\u09b0 \u09aa\u09b0\u09be\u09ae\u09b0\u09cd\u09b6 \u0985\u09a8\u09c1\u09af\u09be\u09af\u09bc\u09c0 \u099a\u09bf\u0995\u09bf\u09ce\u09b8\u09be \u09b8\u09ae\u09cd\u09aa\u09a8\u09cd\u09a8 \u0995\u09b0\u09c1\u09a8\u0964 \u09af\u09a6\u09bf \u09b2\u0995\u09cd\u09b7\u09a3\u0997\u09c1\u09b2\u09cb \u09e8\u09ea-\u09ea\u09ee \u0998\u09a3\u09cd\u099f\u09be\u09b0 \u09ae\u09a7\u09cd\u09af\u09c7 \u0989\u09a8\u09cd\u09a8\u09a4\u09bf \u09a8\u09be \u09b9\u09af\u09bc \u09ac\u09be \u0996\u09be\u09b0\u09be\u09aa \u09b9\u09af\u09bc, \u09a4\u09ac\u09c7 \u0986\u09ac\u09be\u09b0 \u099a\u09bf\u0995\u09bf\u09ce\u09b8\u0995\u09c7\u09b0 \u09b8\u09be\u09a5\u09c7 \u09af\u09cb\u0997\u09be\u09af\u09cb\u0997 \u0995\u09b0\u09c1\u09a8\u0964",
+                              "follow_up_guidance": "চিকিৎসকের পরামর্শ অনুযায়ী চিকিৎসা সম্পন্ন করুন। যদি লক্ষণগুলো ২৪-৪৮ ঘণ্টার মধ্যে উন্নতি না হয় বা খারাপ হয়, তবে আবার চিকিৎসকের সাথে যোগাযোগ করুন।",
                               "missing_information": [
-                                "\u09b0\u09cb\u0997\u09c0\u09b0 \u09ac\u09af\u09bc\u09b8"
+                                "রোগীর বয়স"
                               ],
                               "recommended_actions": [
-                                "\u09a6\u09cd\u09b0\u09c1\u09a4 \u098f\u0995\u099c\u09a8 \u09b8\u09be\u09a7\u09be\u09b0\u09a3 \u099a\u09bf\u0995\u09bf\u09ce\u09b8\u0995\u09c7\u09b0 (General Medicine) \u09b8\u09be\u09a5\u09c7 \u09a6\u09c7\u0996\u09be \u0995\u09b0\u09c1\u09a8\u0964"
+                                "দ্রুত একজন সাধারণ চিকিৎসকের (General Medicine) সাথে দেখা করুন।"
                               ],
                               "possible_explanations": [],
                               "emergency_instructions": null,
@@ -14734,45 +14797,45 @@
                             },
                             "conversation_summary": {
                               "language": "bn",
-                              "overview": "\u09b0\u09cb\u0997\u09c0 \u09e9 \u09a6\u09bf\u09a8 \u09a7\u09b0\u09c7 \u099c\u09cd\u09ac\u09b0 \u098f\u09ac\u0982 \u09ae\u09be\u09a5\u09be\u09ac\u09cd\u09af\u09a5\u09be\u09b0 \u09b8\u09ae\u09b8\u09cd\u09af\u09be\u09af\u09bc \u09ad\u09c1\u0997\u099b\u09c7\u09a8\u0964 \u099c\u09cd\u09ac\u09b0\u09c7\u09b0 \u09a4\u09be\u09aa\u09ae\u09be\u09a4\u09cd\u09b0\u09be \u09e7\u09e6\u09e8 \u09a1\u09bf\u0997\u09cd\u09b0\u09bf \u09aa\u09b0\u09cd\u09af\u09a8\u09cd\u09a4 \u09aa\u09cc\u0981\u099b\u09c7\u099b\u09c7\u0964 \u09b0\u09cb\u0997\u09c0 \u099c\u09be\u09a8\u09bf\u09af\u09bc\u09c7\u099b\u09c7\u09a8 \u09af\u09c7 \u09a4\u09be\u09b0 \u0985\u09a8\u09cd\u09af \u0995\u09cb\u09a8\u09cb \u0985\u09b8\u09c1\u0996 \u09a8\u09c7\u0987 \u098f\u09ac\u0982 \u09a4\u09bf\u09a8\u09bf \u0995\u09cb\u09a8\u09cb \u0993\u09b7\u09c1\u09a7...",
-                              "severity": "\u09ae\u09be\u099d\u09be\u09b0\u09bf / Moderate",
+                              "overview": "রোগী ৩ দিন ধরে জ্বর এবং মাথাব্যথার সমস্যায় ভুগছেন। জ্বরের তাপমাত্রা ১০২ ডিগ্রি পর্যন্ত পৌঁছেছে। রোগী জানিয়েছেন যে তার অন্য কোনো অসুখ নেই এবং তিনি কোনো ওষুধ...",
+                              "severity": "মাঝারি / Moderate",
                               "advice_given": [],
                               "medical_history": [
-                                "\u0985\u09a8\u09cd\u09af \u0995\u09cb\u09a8\u09cb \u0985\u09b8\u09c1\u0996 \u09a8\u09c7\u0987"
+                                "অন্য কোনো অসুখ নেই"
                               ],
-                              "symptom_duration": "\u09e9 \u09a6\u09bf\u09a8",
-                              "primary_complaint": "\u09e9 \u09a6\u09bf\u09a8 \u09a7\u09b0\u09c7 \u099c\u09cd\u09ac\u09b0 \u098f\u09ac\u0982 \u09ae\u09be\u09a5\u09be\u09ac\u09cd\u09af\u09a5\u09be",
+                              "symptom_duration": "৩ দিন",
+                              "primary_complaint": "৩ দিন ধরে জ্বর এবং মাথাব্যথা",
                               "reported_symptoms": [
-                                "\u099c\u09cd\u09ac\u09b0"
+                                "জ্বর"
                               ],
                               "missing_information": [
-                                "\u09b0\u09cb\u0997\u09c0\u09b0 \u09ac\u09af\u09bc\u09b8"
+                                "রোগীর বয়স"
                               ],
-                              "referral_information": "\u09b8\u09be\u09a7\u09be\u09b0\u09a3 \u099a\u09bf\u0995\u09bf\u09ce\u09b8\u0995 (General Medicine)",
+                              "referral_information": "সাধারণ চিকিৎসক (General Medicine)",
                               "important_questions_and_answers": [
-                                "\u0986\u09aa\u09a8\u09be\u09b0 \u0995\u09c0 \u09b8\u09ae\u09b8\u09cd\u09af\u09be \u09b9\u099a\u09cd\u099b\u09c7? \u2014 \u09e9 \u09a6\u09bf\u09a8 \u09a7\u09b0\u09c7 \u099c\u09cd\u09ac\u09b0 \u0986\u09b0 \u09ae\u09be\u09a5\u09be\u09ac\u09cd\u09af\u09a5\u09be"
+                                "আপনার কী সমস্যা হচ্ছে? — ৩ দিন ধরে জ্বর আর মাথাব্যথা"
                               ]
                             }
                           },
-                          "duration": "\u09e9 \u09a6\u09bf\u09a8",
-                          "severity": "\u09ae\u09be\u099d\u09be\u09b0\u09bf / Moderate",
+                          "duration": "৩ দিন",
+                          "severity": "মাঝারি / Moderate",
                           "triage_level": "MODERATE",
                           "report_status": "ready",
                           "red_flag_check": "No deterministic red flags triggered (INV-8)",
-                          "chief_complaint": "\u09e9 \u09a6\u09bf\u09a8 \u09a7\u09b0\u09c7 \u099c\u09cd\u09ac\u09b0 \u098f\u09ac\u0982 \u09ae\u09be\u09a5\u09be\u09ac\u09cd\u09af\u09a5\u09be",
-                          "additional_notes": "\u0985\u09a8\u09cd\u09af \u0995\u09cb\u09a8\u09cb \u0985\u09b8\u09c1\u0996 \u09a8\u09c7\u0987; \u0995\u09cb\u09a8\u09cb \u0993\u09b7\u09c1\u09a7 \u0996\u09be\u099a\u09cd\u099b\u09c7\u09a8 \u09a8\u09be",
+                          "chief_complaint": "৩ দিন ধরে জ্বর এবং মাথাব্যথা",
+                          "additional_notes": "অন্য কোনো অসুখ নেই; কোনো ওষুধ খাচ্ছেন না",
                           "guidance_sources": [
                             {
-                              "title": "PLACEHOLDER \u2014 NOT CLINICALLY APPROVED: Outpatient Wayfinding Guide",
+                              "title": "PLACEHOLDER — NOT CLINICALLY APPROVED: Outpatient Wayfinding Guide",
                               "version": "0.1-placeholder",
                               "publisher": "Medi Waypoint Pilot Review Board (Pending Q-06)"
                             }
                           ],
-                          "suggested_specialty_bn": "\u09b8\u09be\u09a7\u09be\u09b0\u09a3 \u09ae\u09c7\u09a1\u09bf\u09b8\u09bf\u09a8",
+                          "suggested_specialty_bn": "সাধারণ মেডিসিন",
                           "suggested_specialty_en": "General Medicine",
                           "suggested_specialty_code": "general_medicine"
                         },
-                        "guidance_given": "\u09aa\u09b0\u09be\u09ae\u09b0\u09cd\u09b6: \u09b8\u09be\u09a7\u09be\u09b0\u09a3 \u09ae\u09c7\u09a1\u09bf\u09b8\u09bf\u09a8 (General Medicine) \u09ac\u09bf\u09ad\u09be\u0997\u09c7 \u09ac\u09b9\u09bf\u09b0\u09cd\u09ac\u09bf\u09ad\u09be\u0997\u09c0\u09af\u09bc \u09a1\u09be\u0995\u09cd\u09a4\u09be\u09b0\u09c7\u09b0 \u09aa\u09b0\u09be\u09ae\u09b0\u09cd\u09b6 \u09a8\u09bf\u09a8\u0964 \u09aa\u09c2\u09b0\u09cd\u09ac\u09ac\u09b0\u09cd\u09a4\u09c0 \u09b0\u09bf\u09aa\u09cb\u09b0\u09cd\u099f \u09a5\u09be\u0995\u09b2\u09c7 \u09b8\u09be\u09a5\u09c7 \u09b0\u09be\u0996\u09c1\u09a8\u0964",
+                        "guidance_given": "পরামর্শ: সাধারণ মেডিসিন (General Medicine) বিভাগে বহির্বিভাগীয় ডাক্তারের পরামর্শ নিন। পূর্ববর্তী রিপোর্ট থাকলে সাথে রাখুন।",
                         "patient_confirmed_at": "2026-12-21T11:13:56.930447+06:00",
                         "patient_edits": {}
                       },
@@ -14850,7 +14913,7 @@
                         {
                           "id": "815f3edd-b099-48c0-9c39-13c5e0eb9a1a",
                           "role": "assistant",
-                          "text": "\u0986\u09b8\u09b8\u09be\u09b2\u09be\u09ae\u09c1 \u0986\u09b2\u09be\u0987\u0995\u09c1\u09ae\u0964 \u0986\u09ae\u09bf \u0986\u09aa\u09a8\u09be\u09b0 \u09b8\u09cd\u09ac\u09be\u09b8\u09cd\u09a5\u09cd\u09af\u09b8\u0982\u0995\u09cd\u09b0\u09be\u09a8\u09cd\u09a4 \u09b8\u09ae\u09b8\u09cd\u09af\u09be\u0997\u09c1\u09b2\u09cb \u09ac\u09c1\u099d\u09a4\u09c7 \u098f\u09ac\u0982 \u09b8\u09a0\u09bf\u0995 \u099a\u09bf\u0995\u09bf\u09ce\u09b8\u09be\u09b8\u09c7\u09ac\u09be \u0996\u09c1\u0981\u099c\u09c7 \u09aa\u09c7\u09a4\u09c7 \u09b8\u09be\u09b9\u09be\u09af\u09cd\u09af \u0995\u09b0\u09ac\u0964 \u0986\u09aa\u09a8\u09be\u09b0 \u0995\u09c0 \u09b8\u09ae\u09b8\u09cd\u09af\u09be \u09b9\u099a\u09cd\u099b\u09c7? \u0995\u09c0 \u0995\u09be\u09b0\u09a3\u09c7 \u0986\u099c \u0986\u09ae\u09be\u09a6\u09c7\u09b0 \u09b8\u09be\u09a5\u09c7 \u09af...",
+                          "text": "আসসালামু আলাইকুম। আমি আপনার স্বাস্থ্যসংক্রান্ত সমস্যাগুলো বুঝতে এবং সঠিক চিকিৎসাসেবা খুঁজে পেতে সাহায্য করব। আপনার কী সমস্যা হচ্ছে? কী কারণে আজ আমাদের সাথে য...",
                           "language_detected": "bn",
                           "red_flag_hits": [],
                           "response_policy": "question",
@@ -14858,27 +14921,27 @@
                         }
                       ],
                       "summary": {
-                        "patient_words": "\u09e9 \u09a6\u09bf\u09a8 \u09a7\u09b0\u09c7 \u099c\u09cd\u09ac\u09b0 \u0986\u09b0 \u09ae\u09be\u09a5\u09be\u09ac\u09cd\u09af\u09a5\u09be | \u099c\u09cd\u09ac\u09b0 \u09ac\u09be\u09a1\u09bc\u099b\u09c7, \u09e7\u09e6\u09e8 \u09a1\u09bf\u0997\u09cd\u09b0\u09bf\u09b0 \u09ae\u09a4\u09cb | \u0985\u09a8\u09cd\u09af \u0995\u09cb\u09a8\u09cb \u0985\u09b8\u09c1\u0996 \u09a8\u09c7\u0987, \u0995\u09cb\u09a8\u09cb \u0993\u09b7\u09c1\u09a7 \u0996\u09be\u0987 \u09a8\u09be",
+                        "patient_words": "৩ দিন ধরে জ্বর আর মাথাব্যথা | জ্বর বাড়ছে, ১০২ ডিগ্রির মতো | অন্য কোনো অসুখ নেই, কোনো ওষুধ খাই না",
                         "structured_fields": {
                           "report": {
                             "health_assessment": {
-                              "disclaimer": "\u098f\u0987 \u098f\u0986\u0987-\u09a4\u09c8\u09b0\u09bf \u09aa\u09cd\u09b0\u09a4\u09bf\u09ac\u09c7\u09a6\u09a8 \u09b8\u09cd\u09ac\u09be\u09b8\u09cd\u09a5\u09cd\u09af\u09b8\u09c7\u09ac\u09be \u09a8\u09bf\u09b0\u09cd\u09a6\u09c7\u09b6\u09a8\u09be \u0993 \u099f\u09cd\u09b0\u09be\u09af\u09bc\u09be\u099c \u09b8\u09b9\u09be\u09af\u09bc\u09a4\u09be\u09b0 \u099c\u09a8\u09cd\u09af\u0964 \u098f\u099f\u09bf \u09a8\u09bf\u09b6\u09cd\u099a\u09bf\u09a4 \u099a\u09bf\u0995\u09bf\u09ce\u09b8\u09be \u09b0\u09cb\u0997 \u09a8\u09bf\u09b0\u09cd\u09a3\u09af\u09bc \u09a8\u09af\u09bc \u098f\u09ac\u0982 \u09af\u09cb\u0997\u09cd\u09af \u09b8\u09cd\u09ac\u09be\u09b8\u09cd\u09a5\u09cd\u09af\u09b8\u09c7\u09ac\u09be \u09aa\u09c7\u09b6\u09be\u09a6\u09be\u09b0\u09c7\u09b0 \u09aa\u09b0\u09be\u09ae\u09b0\u09cd\u09b6\u09c7\u09b0 \u09ac\u09bf\u0995\u09b2\u09cd...",
+                              "disclaimer": "এই এআই-তৈরি প্রতিবেদন স্বাস্থ্যসেবা নির্দেশনা ও ট্রায়াজ সহায়তার জন্য। এটি নিশ্চিত চিকিৎসা রোগ নির্ণয় নয় এবং যোগ্য স্বাস্থ্যসেবা পেশাদারের পরামর্শের বিকল্...",
                               "triage_level": "MODERATE",
                               "warning_signs": [
-                                "\u099c\u09cd\u09ac\u09b0 \u0986\u09b0\u0993 \u09ac\u09be\u09a1\u09bc\u09b2\u09c7 (\u09e7\u09e6\u09ea \u09a1\u09bf\u0997\u09cd\u09b0\u09bf \u09ac\u09be \u09a4\u09be\u09b0 \u09ac\u09c7\u09b6\u09bf)"
+                                "জ্বর আরও বাড়লে (১০৪ ডিগ্রি বা তার বেশি)"
                               ],
-                              "primary_concern": "\u09e9 \u09a6\u09bf\u09a8 \u09a7\u09b0\u09c7 \u09e7\u09e6\u09e8 \u09a1\u09bf\u0997\u09cd\u09b0\u09bf \u09a4\u09be\u09aa\u09ae\u09be\u09a4\u09cd\u09b0\u09be\u09b0 \u099c\u09cd\u09ac\u09b0 \u098f\u09ac\u0982 \u09ae\u09be\u09a5\u09be\u09ac\u09cd\u09af\u09a5\u09be",
+                              "primary_concern": "৩ দিন ধরে ১০২ ডিগ্রি তাপমাত্রার জ্বর এবং মাথাব্যথা",
                               "medical_evidence": [],
-                              "triage_reasoning": "\u09e7\u09e6\u09e8 \u09a1\u09bf\u0997\u09cd\u09b0\u09bf \u09a4\u09be\u09aa\u09ae\u09be\u09a4\u09cd\u09b0\u09be\u09b0 \u099c\u09cd\u09ac\u09b0 \u098f\u09ac\u0982 \u09e9 \u09a6\u09bf\u09a8 \u09a7\u09b0\u09c7 \u099f\u09bf\u0995\u09c7 \u09a5\u09be\u0995\u09be \u09b2\u0995\u09cd\u09b7\u09a3\u0997\u09c1\u09b2\u09cb\u09b0 \u099c\u09a8\u09cd\u09af \u099a\u09bf\u0995\u09bf\u09ce\u09b8\u0995\u09c7\u09b0 \u09aa\u09b0\u09be\u09ae\u09b0\u09cd\u09b6 \u09aa\u09cd\u09b0\u09af\u09bc\u09cb\u099c\u09a8\u0964 \u09af\u09a6\u09bf\u0993 \u0995\u09cb\u09a8\u09cb \u099c\u09b0\u09c1\u09b0\u09bf \u09b2\u09be\u09b2 \u09aa\u09a4\u09be\u0995\u09be (red flag) \u099a\u09bf\u09b9\u09cd\u09a8\u09bf\u09a4 \u09b9\u09af\u09bc\u09a8\u09bf, \u0989\u099a\u09cd\u099a \u09a4\u09be\u09aa\u09ae\u09be...",
+                              "triage_reasoning": "১০২ ডিগ্রি তাপমাত্রার জ্বর এবং ৩ দিন ধরে টিকে থাকা লক্ষণগুলোর জন্য চিকিৎসকের পরামর্শ প্রয়োজন। যদিও কোনো জরুরি লাল পতাকা (red flag) চিহ্নিত হয়নি, উচ্চ তাপমা...",
                               "reported_symptoms": [
-                                "\u099c\u09cd\u09ac\u09b0 (\u09e7\u09e6\u09e8 \u09a1\u09bf\u0997\u09cd\u09b0\u09bf)"
+                                "জ্বর (১০২ ডিগ্রি)"
                               ],
-                              "follow_up_guidance": "\u099a\u09bf\u0995\u09bf\u09ce\u09b8\u0995\u09c7\u09b0 \u09aa\u09b0\u09be\u09ae\u09b0\u09cd\u09b6 \u0985\u09a8\u09c1\u09af\u09be\u09af\u09bc\u09c0 \u099a\u09bf\u0995\u09bf\u09ce\u09b8\u09be \u09b8\u09ae\u09cd\u09aa\u09a8\u09cd\u09a8 \u0995\u09b0\u09c1\u09a8\u0964 \u09af\u09a6\u09bf \u09b2\u0995\u09cd\u09b7\u09a3\u0997\u09c1\u09b2\u09cb \u09e8\u09ea-\u09ea\u09ee \u0998\u09a3\u09cd\u099f\u09be\u09b0 \u09ae\u09a7\u09cd\u09af\u09c7 \u0989\u09a8\u09cd\u09a8\u09a4\u09bf \u09a8\u09be \u09b9\u09af\u09bc \u09ac\u09be \u0996\u09be\u09b0\u09be\u09aa \u09b9\u09af\u09bc, \u09a4\u09ac\u09c7 \u0986\u09ac\u09be\u09b0 \u099a\u09bf\u0995\u09bf\u09ce\u09b8\u0995\u09c7\u09b0 \u09b8\u09be\u09a5\u09c7 \u09af\u09cb\u0997\u09be\u09af\u09cb\u0997 \u0995\u09b0\u09c1\u09a8\u0964",
+                              "follow_up_guidance": "চিকিৎসকের পরামর্শ অনুযায়ী চিকিৎসা সম্পন্ন করুন। যদি লক্ষণগুলো ২৪-৪৮ ঘণ্টার মধ্যে উন্নতি না হয় বা খারাপ হয়, তবে আবার চিকিৎসকের সাথে যোগাযোগ করুন।",
                               "missing_information": [
-                                "\u09b0\u09cb\u0997\u09c0\u09b0 \u09ac\u09af\u09bc\u09b8"
+                                "রোগীর বয়স"
                               ],
                               "recommended_actions": [
-                                "\u09a6\u09cd\u09b0\u09c1\u09a4 \u098f\u0995\u099c\u09a8 \u09b8\u09be\u09a7\u09be\u09b0\u09a3 \u099a\u09bf\u0995\u09bf\u09ce\u09b8\u0995\u09c7\u09b0 (General Medicine) \u09b8\u09be\u09a5\u09c7 \u09a6\u09c7\u0996\u09be \u0995\u09b0\u09c1\u09a8\u0964"
+                                "দ্রুত একজন সাধারণ চিকিৎসকের (General Medicine) সাথে দেখা করুন।"
                               ],
                               "possible_explanations": [],
                               "emergency_instructions": null,
@@ -14888,45 +14951,45 @@
                             },
                             "conversation_summary": {
                               "language": "bn",
-                              "overview": "\u09b0\u09cb\u0997\u09c0 \u09e9 \u09a6\u09bf\u09a8 \u09a7\u09b0\u09c7 \u099c\u09cd\u09ac\u09b0 \u098f\u09ac\u0982 \u09ae\u09be\u09a5\u09be\u09ac\u09cd\u09af\u09a5\u09be\u09b0 \u09b8\u09ae\u09b8\u09cd\u09af\u09be\u09af\u09bc \u09ad\u09c1\u0997\u099b\u09c7\u09a8\u0964 \u099c\u09cd\u09ac\u09b0\u09c7\u09b0 \u09a4\u09be\u09aa\u09ae\u09be\u09a4\u09cd\u09b0\u09be \u09e7\u09e6\u09e8 \u09a1\u09bf\u0997\u09cd\u09b0\u09bf \u09aa\u09b0\u09cd\u09af\u09a8\u09cd\u09a4 \u09aa\u09cc\u0981\u099b\u09c7\u099b\u09c7\u0964 \u09b0\u09cb\u0997\u09c0 \u099c\u09be\u09a8\u09bf\u09af\u09bc\u09c7\u099b\u09c7\u09a8 \u09af\u09c7 \u09a4\u09be\u09b0 \u0985\u09a8\u09cd\u09af \u0995\u09cb\u09a8\u09cb \u0985\u09b8\u09c1\u0996 \u09a8\u09c7\u0987 \u098f\u09ac\u0982 \u09a4\u09bf\u09a8\u09bf \u0995\u09cb\u09a8\u09cb \u0993\u09b7\u09c1\u09a7...",
-                              "severity": "\u09ae\u09be\u099d\u09be\u09b0\u09bf / Moderate",
+                              "overview": "রোগী ৩ দিন ধরে জ্বর এবং মাথাব্যথার সমস্যায় ভুগছেন। জ্বরের তাপমাত্রা ১০২ ডিগ্রি পর্যন্ত পৌঁছেছে। রোগী জানিয়েছেন যে তার অন্য কোনো অসুখ নেই এবং তিনি কোনো ওষুধ...",
+                              "severity": "মাঝারি / Moderate",
                               "advice_given": [],
                               "medical_history": [
-                                "\u0985\u09a8\u09cd\u09af \u0995\u09cb\u09a8\u09cb \u0985\u09b8\u09c1\u0996 \u09a8\u09c7\u0987"
+                                "অন্য কোনো অসুখ নেই"
                               ],
-                              "symptom_duration": "\u09e9 \u09a6\u09bf\u09a8",
-                              "primary_complaint": "\u09e9 \u09a6\u09bf\u09a8 \u09a7\u09b0\u09c7 \u099c\u09cd\u09ac\u09b0 \u098f\u09ac\u0982 \u09ae\u09be\u09a5\u09be\u09ac\u09cd\u09af\u09a5\u09be",
+                              "symptom_duration": "৩ দিন",
+                              "primary_complaint": "৩ দিন ধরে জ্বর এবং মাথাব্যথা",
                               "reported_symptoms": [
-                                "\u099c\u09cd\u09ac\u09b0"
+                                "জ্বর"
                               ],
                               "missing_information": [
-                                "\u09b0\u09cb\u0997\u09c0\u09b0 \u09ac\u09af\u09bc\u09b8"
+                                "রোগীর বয়স"
                               ],
-                              "referral_information": "\u09b8\u09be\u09a7\u09be\u09b0\u09a3 \u099a\u09bf\u0995\u09bf\u09ce\u09b8\u0995 (General Medicine)",
+                              "referral_information": "সাধারণ চিকিৎসক (General Medicine)",
                               "important_questions_and_answers": [
-                                "\u0986\u09aa\u09a8\u09be\u09b0 \u0995\u09c0 \u09b8\u09ae\u09b8\u09cd\u09af\u09be \u09b9\u099a\u09cd\u099b\u09c7? \u2014 \u09e9 \u09a6\u09bf\u09a8 \u09a7\u09b0\u09c7 \u099c\u09cd\u09ac\u09b0 \u0986\u09b0 \u09ae\u09be\u09a5\u09be\u09ac\u09cd\u09af\u09a5\u09be"
+                                "আপনার কী সমস্যা হচ্ছে? — ৩ দিন ধরে জ্বর আর মাথাব্যথা"
                               ]
                             }
                           },
-                          "duration": "\u09e9 \u09a6\u09bf\u09a8",
-                          "severity": "\u09ae\u09be\u099d\u09be\u09b0\u09bf / Moderate",
+                          "duration": "৩ দিন",
+                          "severity": "মাঝারি / Moderate",
                           "triage_level": "MODERATE",
                           "report_status": "ready",
                           "red_flag_check": "No deterministic red flags triggered (INV-8)",
-                          "chief_complaint": "\u09e9 \u09a6\u09bf\u09a8 \u09a7\u09b0\u09c7 \u099c\u09cd\u09ac\u09b0 \u098f\u09ac\u0982 \u09ae\u09be\u09a5\u09be\u09ac\u09cd\u09af\u09a5\u09be",
-                          "additional_notes": "\u0985\u09a8\u09cd\u09af \u0995\u09cb\u09a8\u09cb \u0985\u09b8\u09c1\u0996 \u09a8\u09c7\u0987; \u0995\u09cb\u09a8\u09cb \u0993\u09b7\u09c1\u09a7 \u0996\u09be\u099a\u09cd\u099b\u09c7\u09a8 \u09a8\u09be",
+                          "chief_complaint": "৩ দিন ধরে জ্বর এবং মাথাব্যথা",
+                          "additional_notes": "অন্য কোনো অসুখ নেই; কোনো ওষুধ খাচ্ছেন না",
                           "guidance_sources": [
                             {
-                              "title": "PLACEHOLDER \u2014 NOT CLINICALLY APPROVED: Outpatient Wayfinding Guide",
+                              "title": "PLACEHOLDER — NOT CLINICALLY APPROVED: Outpatient Wayfinding Guide",
                               "version": "0.1-placeholder",
                               "publisher": "Medi Waypoint Pilot Review Board (Pending Q-06)"
                             }
                           ],
-                          "suggested_specialty_bn": "\u09b8\u09be\u09a7\u09be\u09b0\u09a3 \u09ae\u09c7\u09a1\u09bf\u09b8\u09bf\u09a8",
+                          "suggested_specialty_bn": "সাধারণ মেডিসিন",
                           "suggested_specialty_en": "General Medicine",
                           "suggested_specialty_code": "general_medicine"
                         },
-                        "guidance_given": "\u09aa\u09b0\u09be\u09ae\u09b0\u09cd\u09b6: \u09b8\u09be\u09a7\u09be\u09b0\u09a3 \u09ae\u09c7\u09a1\u09bf\u09b8\u09bf\u09a8 (General Medicine) \u09ac\u09bf\u09ad\u09be\u0997\u09c7 \u09ac\u09b9\u09bf\u09b0\u09cd\u09ac\u09bf\u09ad\u09be\u0997\u09c0\u09af\u09bc \u09a1\u09be\u0995\u09cd\u09a4\u09be\u09b0\u09c7\u09b0 \u09aa\u09b0\u09be\u09ae\u09b0\u09cd\u09b6 \u09a8\u09bf\u09a8\u0964 \u09aa\u09c2\u09b0\u09cd\u09ac\u09ac\u09b0\u09cd\u09a4\u09c0 \u09b0\u09bf\u09aa\u09cb\u09b0\u09cd\u099f \u09a5\u09be\u0995\u09b2\u09c7 \u09b8\u09be\u09a5\u09c7 \u09b0\u09be\u0996\u09c1\u09a8\u0964",
+                        "guidance_given": "পরামর্শ: সাধারণ মেডিসিন (General Medicine) বিভাগে বহির্বিভাগীয় ডাক্তারের পরামর্শ নিন। পূর্ববর্তী রিপোর্ট থাকলে সাথে রাখুন।",
                         "patient_confirmed_at": "2026-12-21T11:13:56.930447+06:00",
                         "patient_edits": {}
                       },
@@ -15004,7 +15067,7 @@
                         {
                           "id": "815f3edd-b099-48c0-9c39-13c5e0eb9a1a",
                           "role": "assistant",
-                          "text": "\u0986\u09b8\u09b8\u09be\u09b2\u09be\u09ae\u09c1 \u0986\u09b2\u09be\u0987\u0995\u09c1\u09ae\u0964 \u0986\u09ae\u09bf \u0986\u09aa\u09a8\u09be\u09b0 \u09b8\u09cd\u09ac\u09be\u09b8\u09cd\u09a5\u09cd\u09af\u09b8\u0982\u0995\u09cd\u09b0\u09be\u09a8\u09cd\u09a4 \u09b8\u09ae\u09b8\u09cd\u09af\u09be\u0997\u09c1\u09b2\u09cb \u09ac\u09c1\u099d\u09a4\u09c7 \u098f\u09ac\u0982 \u09b8\u09a0\u09bf\u0995 \u099a\u09bf\u0995\u09bf\u09ce\u09b8\u09be\u09b8\u09c7\u09ac\u09be \u0996\u09c1\u0981\u099c\u09c7 \u09aa\u09c7\u09a4\u09c7 \u09b8\u09be\u09b9\u09be\u09af\u09cd\u09af \u0995\u09b0\u09ac\u0964 \u0986\u09aa\u09a8\u09be\u09b0 \u0995\u09c0 \u09b8\u09ae\u09b8\u09cd\u09af\u09be \u09b9\u099a\u09cd\u099b\u09c7? \u0995\u09c0 \u0995\u09be\u09b0\u09a3\u09c7 \u0986\u099c \u0986\u09ae\u09be\u09a6\u09c7\u09b0 \u09b8\u09be\u09a5\u09c7 \u09af...",
+                          "text": "আসসালামু আলাইকুম। আমি আপনার স্বাস্থ্যসংক্রান্ত সমস্যাগুলো বুঝতে এবং সঠিক চিকিৎসাসেবা খুঁজে পেতে সাহায্য করব। আপনার কী সমস্যা হচ্ছে? কী কারণে আজ আমাদের সাথে য...",
                           "language_detected": "bn",
                           "red_flag_hits": [],
                           "response_policy": "question",
@@ -15012,27 +15075,27 @@
                         }
                       ],
                       "summary": {
-                        "patient_words": "\u09e9 \u09a6\u09bf\u09a8 \u09a7\u09b0\u09c7 \u099c\u09cd\u09ac\u09b0 \u0986\u09b0 \u09ae\u09be\u09a5\u09be\u09ac\u09cd\u09af\u09a5\u09be | \u099c\u09cd\u09ac\u09b0 \u09ac\u09be\u09a1\u09bc\u099b\u09c7, \u09e7\u09e6\u09e8 \u09a1\u09bf\u0997\u09cd\u09b0\u09bf\u09b0 \u09ae\u09a4\u09cb | \u0985\u09a8\u09cd\u09af \u0995\u09cb\u09a8\u09cb \u0985\u09b8\u09c1\u0996 \u09a8\u09c7\u0987, \u0995\u09cb\u09a8\u09cb \u0993\u09b7\u09c1\u09a7 \u0996\u09be\u0987 \u09a8\u09be",
+                        "patient_words": "৩ দিন ধরে জ্বর আর মাথাব্যথা | জ্বর বাড়ছে, ১০২ ডিগ্রির মতো | অন্য কোনো অসুখ নেই, কোনো ওষুধ খাই না",
                         "structured_fields": {
                           "report": {
                             "health_assessment": {
-                              "disclaimer": "\u098f\u0987 \u098f\u0986\u0987-\u09a4\u09c8\u09b0\u09bf \u09aa\u09cd\u09b0\u09a4\u09bf\u09ac\u09c7\u09a6\u09a8 \u09b8\u09cd\u09ac\u09be\u09b8\u09cd\u09a5\u09cd\u09af\u09b8\u09c7\u09ac\u09be \u09a8\u09bf\u09b0\u09cd\u09a6\u09c7\u09b6\u09a8\u09be \u0993 \u099f\u09cd\u09b0\u09be\u09af\u09bc\u09be\u099c \u09b8\u09b9\u09be\u09af\u09bc\u09a4\u09be\u09b0 \u099c\u09a8\u09cd\u09af\u0964 \u098f\u099f\u09bf \u09a8\u09bf\u09b6\u09cd\u099a\u09bf\u09a4 \u099a\u09bf\u0995\u09bf\u09ce\u09b8\u09be \u09b0\u09cb\u0997 \u09a8\u09bf\u09b0\u09cd\u09a3\u09af\u09bc \u09a8\u09af\u09bc \u098f\u09ac\u0982 \u09af\u09cb\u0997\u09cd\u09af \u09b8\u09cd\u09ac\u09be\u09b8\u09cd\u09a5\u09cd\u09af\u09b8\u09c7\u09ac\u09be \u09aa\u09c7\u09b6\u09be\u09a6\u09be\u09b0\u09c7\u09b0 \u09aa\u09b0\u09be\u09ae\u09b0\u09cd\u09b6\u09c7\u09b0 \u09ac\u09bf\u0995\u09b2\u09cd...",
+                              "disclaimer": "এই এআই-তৈরি প্রতিবেদন স্বাস্থ্যসেবা নির্দেশনা ও ট্রায়াজ সহায়তার জন্য। এটি নিশ্চিত চিকিৎসা রোগ নির্ণয় নয় এবং যোগ্য স্বাস্থ্যসেবা পেশাদারের পরামর্শের বিকল্...",
                               "triage_level": "MODERATE",
                               "warning_signs": [
-                                "\u099c\u09cd\u09ac\u09b0 \u0986\u09b0\u0993 \u09ac\u09be\u09a1\u09bc\u09b2\u09c7 (\u09e7\u09e6\u09ea \u09a1\u09bf\u0997\u09cd\u09b0\u09bf \u09ac\u09be \u09a4\u09be\u09b0 \u09ac\u09c7\u09b6\u09bf)"
+                                "জ্বর আরও বাড়লে (১০৪ ডিগ্রি বা তার বেশি)"
                               ],
-                              "primary_concern": "\u09e9 \u09a6\u09bf\u09a8 \u09a7\u09b0\u09c7 \u09e7\u09e6\u09e8 \u09a1\u09bf\u0997\u09cd\u09b0\u09bf \u09a4\u09be\u09aa\u09ae\u09be\u09a4\u09cd\u09b0\u09be\u09b0 \u099c\u09cd\u09ac\u09b0 \u098f\u09ac\u0982 \u09ae\u09be\u09a5\u09be\u09ac\u09cd\u09af\u09a5\u09be",
+                              "primary_concern": "৩ দিন ধরে ১০২ ডিগ্রি তাপমাত্রার জ্বর এবং মাথাব্যথা",
                               "medical_evidence": [],
-                              "triage_reasoning": "\u09e7\u09e6\u09e8 \u09a1\u09bf\u0997\u09cd\u09b0\u09bf \u09a4\u09be\u09aa\u09ae\u09be\u09a4\u09cd\u09b0\u09be\u09b0 \u099c\u09cd\u09ac\u09b0 \u098f\u09ac\u0982 \u09e9 \u09a6\u09bf\u09a8 \u09a7\u09b0\u09c7 \u099f\u09bf\u0995\u09c7 \u09a5\u09be\u0995\u09be \u09b2\u0995\u09cd\u09b7\u09a3\u0997\u09c1\u09b2\u09cb\u09b0 \u099c\u09a8\u09cd\u09af \u099a\u09bf\u0995\u09bf\u09ce\u09b8\u0995\u09c7\u09b0 \u09aa\u09b0\u09be\u09ae\u09b0\u09cd\u09b6 \u09aa\u09cd\u09b0\u09af\u09bc\u09cb\u099c\u09a8\u0964 \u09af\u09a6\u09bf\u0993 \u0995\u09cb\u09a8\u09cb \u099c\u09b0\u09c1\u09b0\u09bf \u09b2\u09be\u09b2 \u09aa\u09a4\u09be\u0995\u09be (red flag) \u099a\u09bf\u09b9\u09cd\u09a8\u09bf\u09a4 \u09b9\u09af\u09bc\u09a8\u09bf, \u0989\u099a\u09cd\u099a \u09a4\u09be\u09aa\u09ae\u09be...",
+                              "triage_reasoning": "১০২ ডিগ্রি তাপমাত্রার জ্বর এবং ৩ দিন ধরে টিকে থাকা লক্ষণগুলোর জন্য চিকিৎসকের পরামর্শ প্রয়োজন। যদিও কোনো জরুরি লাল পতাকা (red flag) চিহ্নিত হয়নি, উচ্চ তাপমা...",
                               "reported_symptoms": [
-                                "\u099c\u09cd\u09ac\u09b0 (\u09e7\u09e6\u09e8 \u09a1\u09bf\u0997\u09cd\u09b0\u09bf)"
+                                "জ্বর (১০২ ডিগ্রি)"
                               ],
-                              "follow_up_guidance": "\u099a\u09bf\u0995\u09bf\u09ce\u09b8\u0995\u09c7\u09b0 \u09aa\u09b0\u09be\u09ae\u09b0\u09cd\u09b6 \u0985\u09a8\u09c1\u09af\u09be\u09af\u09bc\u09c0 \u099a\u09bf\u0995\u09bf\u09ce\u09b8\u09be \u09b8\u09ae\u09cd\u09aa\u09a8\u09cd\u09a8 \u0995\u09b0\u09c1\u09a8\u0964 \u09af\u09a6\u09bf \u09b2\u0995\u09cd\u09b7\u09a3\u0997\u09c1\u09b2\u09cb \u09e8\u09ea-\u09ea\u09ee \u0998\u09a3\u09cd\u099f\u09be\u09b0 \u09ae\u09a7\u09cd\u09af\u09c7 \u0989\u09a8\u09cd\u09a8\u09a4\u09bf \u09a8\u09be \u09b9\u09af\u09bc \u09ac\u09be \u0996\u09be\u09b0\u09be\u09aa \u09b9\u09af\u09bc, \u09a4\u09ac\u09c7 \u0986\u09ac\u09be\u09b0 \u099a\u09bf\u0995\u09bf\u09ce\u09b8\u0995\u09c7\u09b0 \u09b8\u09be\u09a5\u09c7 \u09af\u09cb\u0997\u09be\u09af\u09cb\u0997 \u0995\u09b0\u09c1\u09a8\u0964",
+                              "follow_up_guidance": "চিকিৎসকের পরামর্শ অনুযায়ী চিকিৎসা সম্পন্ন করুন। যদি লক্ষণগুলো ২৪-৪৮ ঘণ্টার মধ্যে উন্নতি না হয় বা খারাপ হয়, তবে আবার চিকিৎসকের সাথে যোগাযোগ করুন।",
                               "missing_information": [
-                                "\u09b0\u09cb\u0997\u09c0\u09b0 \u09ac\u09af\u09bc\u09b8"
+                                "রোগীর বয়স"
                               ],
                               "recommended_actions": [
-                                "\u09a6\u09cd\u09b0\u09c1\u09a4 \u098f\u0995\u099c\u09a8 \u09b8\u09be\u09a7\u09be\u09b0\u09a3 \u099a\u09bf\u0995\u09bf\u09ce\u09b8\u0995\u09c7\u09b0 (General Medicine) \u09b8\u09be\u09a5\u09c7 \u09a6\u09c7\u0996\u09be \u0995\u09b0\u09c1\u09a8\u0964"
+                                "দ্রুত একজন সাধারণ চিকিৎসকের (General Medicine) সাথে দেখা করুন।"
                               ],
                               "possible_explanations": [],
                               "emergency_instructions": null,
@@ -15042,45 +15105,45 @@
                             },
                             "conversation_summary": {
                               "language": "bn",
-                              "overview": "\u09b0\u09cb\u0997\u09c0 \u09e9 \u09a6\u09bf\u09a8 \u09a7\u09b0\u09c7 \u099c\u09cd\u09ac\u09b0 \u098f\u09ac\u0982 \u09ae\u09be\u09a5\u09be\u09ac\u09cd\u09af\u09a5\u09be\u09b0 \u09b8\u09ae\u09b8\u09cd\u09af\u09be\u09af\u09bc \u09ad\u09c1\u0997\u099b\u09c7\u09a8\u0964 \u099c\u09cd\u09ac\u09b0\u09c7\u09b0 \u09a4\u09be\u09aa\u09ae\u09be\u09a4\u09cd\u09b0\u09be \u09e7\u09e6\u09e8 \u09a1\u09bf\u0997\u09cd\u09b0\u09bf \u09aa\u09b0\u09cd\u09af\u09a8\u09cd\u09a4 \u09aa\u09cc\u0981\u099b\u09c7\u099b\u09c7\u0964 \u09b0\u09cb\u0997\u09c0 \u099c\u09be\u09a8\u09bf\u09af\u09bc\u09c7\u099b\u09c7\u09a8 \u09af\u09c7 \u09a4\u09be\u09b0 \u0985\u09a8\u09cd\u09af \u0995\u09cb\u09a8\u09cb \u0985\u09b8\u09c1\u0996 \u09a8\u09c7\u0987 \u098f\u09ac\u0982 \u09a4\u09bf\u09a8\u09bf \u0995\u09cb\u09a8\u09cb \u0993\u09b7\u09c1\u09a7...",
-                              "severity": "\u09ae\u09be\u099d\u09be\u09b0\u09bf / Moderate",
+                              "overview": "রোগী ৩ দিন ধরে জ্বর এবং মাথাব্যথার সমস্যায় ভুগছেন। জ্বরের তাপমাত্রা ১০২ ডিগ্রি পর্যন্ত পৌঁছেছে। রোগী জানিয়েছেন যে তার অন্য কোনো অসুখ নেই এবং তিনি কোনো ওষুধ...",
+                              "severity": "মাঝারি / Moderate",
                               "advice_given": [],
                               "medical_history": [
-                                "\u0985\u09a8\u09cd\u09af \u0995\u09cb\u09a8\u09cb \u0985\u09b8\u09c1\u0996 \u09a8\u09c7\u0987"
+                                "অন্য কোনো অসুখ নেই"
                               ],
-                              "symptom_duration": "\u09e9 \u09a6\u09bf\u09a8",
-                              "primary_complaint": "\u09e9 \u09a6\u09bf\u09a8 \u09a7\u09b0\u09c7 \u099c\u09cd\u09ac\u09b0 \u098f\u09ac\u0982 \u09ae\u09be\u09a5\u09be\u09ac\u09cd\u09af\u09a5\u09be",
+                              "symptom_duration": "৩ দিন",
+                              "primary_complaint": "৩ দিন ধরে জ্বর এবং মাথাব্যথা",
                               "reported_symptoms": [
-                                "\u099c\u09cd\u09ac\u09b0"
+                                "জ্বর"
                               ],
                               "missing_information": [
-                                "\u09b0\u09cb\u0997\u09c0\u09b0 \u09ac\u09af\u09bc\u09b8"
+                                "রোগীর বয়স"
                               ],
-                              "referral_information": "\u09b8\u09be\u09a7\u09be\u09b0\u09a3 \u099a\u09bf\u0995\u09bf\u09ce\u09b8\u0995 (General Medicine)",
+                              "referral_information": "সাধারণ চিকিৎসক (General Medicine)",
                               "important_questions_and_answers": [
-                                "\u0986\u09aa\u09a8\u09be\u09b0 \u0995\u09c0 \u09b8\u09ae\u09b8\u09cd\u09af\u09be \u09b9\u099a\u09cd\u099b\u09c7? \u2014 \u09e9 \u09a6\u09bf\u09a8 \u09a7\u09b0\u09c7 \u099c\u09cd\u09ac\u09b0 \u0986\u09b0 \u09ae\u09be\u09a5\u09be\u09ac\u09cd\u09af\u09a5\u09be"
+                                "আপনার কী সমস্যা হচ্ছে? — ৩ দিন ধরে জ্বর আর মাথাব্যথা"
                               ]
                             }
                           },
-                          "duration": "\u09e9 \u09a6\u09bf\u09a8",
-                          "severity": "\u09ae\u09be\u099d\u09be\u09b0\u09bf / Moderate",
+                          "duration": "৩ দিন",
+                          "severity": "মাঝারি / Moderate",
                           "triage_level": "MODERATE",
                           "report_status": "ready",
                           "red_flag_check": "No deterministic red flags triggered (INV-8)",
-                          "chief_complaint": "\u09e9 \u09a6\u09bf\u09a8 \u09a7\u09b0\u09c7 \u099c\u09cd\u09ac\u09b0 \u098f\u09ac\u0982 \u09ae\u09be\u09a5\u09be\u09ac\u09cd\u09af\u09a5\u09be",
-                          "additional_notes": "\u0985\u09a8\u09cd\u09af \u0995\u09cb\u09a8\u09cb \u0985\u09b8\u09c1\u0996 \u09a8\u09c7\u0987; \u0995\u09cb\u09a8\u09cb \u0993\u09b7\u09c1\u09a7 \u0996\u09be\u099a\u09cd\u099b\u09c7\u09a8 \u09a8\u09be",
+                          "chief_complaint": "৩ দিন ধরে জ্বর এবং মাথাব্যথা",
+                          "additional_notes": "অন্য কোনো অসুখ নেই; কোনো ওষুধ খাচ্ছেন না",
                           "guidance_sources": [
                             {
-                              "title": "PLACEHOLDER \u2014 NOT CLINICALLY APPROVED: Outpatient Wayfinding Guide",
+                              "title": "PLACEHOLDER — NOT CLINICALLY APPROVED: Outpatient Wayfinding Guide",
                               "version": "0.1-placeholder",
                               "publisher": "Medi Waypoint Pilot Review Board (Pending Q-06)"
                             }
                           ],
-                          "suggested_specialty_bn": "\u09b8\u09be\u09a7\u09be\u09b0\u09a3 \u09ae\u09c7\u09a1\u09bf\u09b8\u09bf\u09a8",
+                          "suggested_specialty_bn": "সাধারণ মেডিসিন",
                           "suggested_specialty_en": "General Medicine",
                           "suggested_specialty_code": "general_medicine"
                         },
-                        "guidance_given": "\u09aa\u09b0\u09be\u09ae\u09b0\u09cd\u09b6: \u09b8\u09be\u09a7\u09be\u09b0\u09a3 \u09ae\u09c7\u09a1\u09bf\u09b8\u09bf\u09a8 (General Medicine) \u09ac\u09bf\u09ad\u09be\u0997\u09c7 \u09ac\u09b9\u09bf\u09b0\u09cd\u09ac\u09bf\u09ad\u09be\u0997\u09c0\u09af\u09bc \u09a1\u09be\u0995\u09cd\u09a4\u09be\u09b0\u09c7\u09b0 \u09aa\u09b0\u09be\u09ae\u09b0\u09cd\u09b6 \u09a8\u09bf\u09a8\u0964 \u09aa\u09c2\u09b0\u09cd\u09ac\u09ac\u09b0\u09cd\u09a4\u09c0 \u09b0\u09bf\u09aa\u09cb\u09b0\u09cd\u099f \u09a5\u09be\u0995\u09b2\u09c7 \u09b8\u09be\u09a5\u09c7 \u09b0\u09be\u0996\u09c1\u09a8\u0964",
+                        "guidance_given": "পরামর্শ: সাধারণ মেডিসিন (General Medicine) বিভাগে বহির্বিভাগীয় ডাক্তারের পরামর্শ নিন। পূর্ববর্তী রিপোর্ট থাকলে সাথে রাখুন।",
                         "patient_confirmed_at": "2026-12-21T11:13:56.930447+06:00",
                         "patient_edits": {}
                       },
@@ -15111,7 +15174,7 @@
       "post": {
         "operationId": "api_v1_triage_sessions_finish_create_by_public_id",
         "description": "**Account to use:** none, this endpoint is public.",
-        "summary": "Patient says they are done answering; the summary is then ready to review (\u00a75.3 finish_questions).",
+        "summary": "Patient says they are done answering; the summary is then ready to review (§5.3 finish_questions).",
         "parameters": [
           {
             "in": "path",
@@ -15158,7 +15221,7 @@
                         {
                           "id": "815f3edd-b099-48c0-9c39-13c5e0eb9a1a",
                           "role": "assistant",
-                          "text": "\u0986\u09b8\u09b8\u09be\u09b2\u09be\u09ae\u09c1 \u0986\u09b2\u09be\u0987\u0995\u09c1\u09ae\u0964 \u0986\u09ae\u09bf \u0986\u09aa\u09a8\u09be\u09b0 \u09b8\u09cd\u09ac\u09be\u09b8\u09cd\u09a5\u09cd\u09af\u09b8\u0982\u0995\u09cd\u09b0\u09be\u09a8\u09cd\u09a4 \u09b8\u09ae\u09b8\u09cd\u09af\u09be\u0997\u09c1\u09b2\u09cb \u09ac\u09c1\u099d\u09a4\u09c7 \u098f\u09ac\u0982 \u09b8\u09a0\u09bf\u0995 \u099a\u09bf\u0995\u09bf\u09ce\u09b8\u09be\u09b8\u09c7\u09ac\u09be \u0996\u09c1\u0981\u099c\u09c7 \u09aa\u09c7\u09a4\u09c7 \u09b8\u09be\u09b9\u09be\u09af\u09cd\u09af \u0995\u09b0\u09ac\u0964 \u0986\u09aa\u09a8\u09be\u09b0 \u0995\u09c0 \u09b8\u09ae\u09b8\u09cd\u09af\u09be \u09b9\u099a\u09cd\u099b\u09c7? \u0995\u09c0 \u0995\u09be\u09b0\u09a3\u09c7 \u0986\u099c \u0986\u09ae\u09be\u09a6\u09c7\u09b0 \u09b8\u09be\u09a5\u09c7 \u09af...",
+                          "text": "আসসালামু আলাইকুম। আমি আপনার স্বাস্থ্যসংক্রান্ত সমস্যাগুলো বুঝতে এবং সঠিক চিকিৎসাসেবা খুঁজে পেতে সাহায্য করব। আপনার কী সমস্যা হচ্ছে? কী কারণে আজ আমাদের সাথে য...",
                           "language_detected": "bn",
                           "red_flag_hits": [],
                           "response_policy": "question",
@@ -15166,27 +15229,27 @@
                         }
                       ],
                       "summary": {
-                        "patient_words": "\u09e9 \u09a6\u09bf\u09a8 \u09a7\u09b0\u09c7 \u099c\u09cd\u09ac\u09b0 \u0986\u09b0 \u09ae\u09be\u09a5\u09be\u09ac\u09cd\u09af\u09a5\u09be | \u099c\u09cd\u09ac\u09b0 \u09ac\u09be\u09a1\u09bc\u099b\u09c7, \u09e7\u09e6\u09e8 \u09a1\u09bf\u0997\u09cd\u09b0\u09bf\u09b0 \u09ae\u09a4\u09cb | \u0985\u09a8\u09cd\u09af \u0995\u09cb\u09a8\u09cb \u0985\u09b8\u09c1\u0996 \u09a8\u09c7\u0987, \u0995\u09cb\u09a8\u09cb \u0993\u09b7\u09c1\u09a7 \u0996\u09be\u0987 \u09a8\u09be",
+                        "patient_words": "৩ দিন ধরে জ্বর আর মাথাব্যথা | জ্বর বাড়ছে, ১০২ ডিগ্রির মতো | অন্য কোনো অসুখ নেই, কোনো ওষুধ খাই না",
                         "structured_fields": {
                           "report": {
                             "health_assessment": {
-                              "disclaimer": "\u098f\u0987 \u098f\u0986\u0987-\u09a4\u09c8\u09b0\u09bf \u09aa\u09cd\u09b0\u09a4\u09bf\u09ac\u09c7\u09a6\u09a8 \u09b8\u09cd\u09ac\u09be\u09b8\u09cd\u09a5\u09cd\u09af\u09b8\u09c7\u09ac\u09be \u09a8\u09bf\u09b0\u09cd\u09a6\u09c7\u09b6\u09a8\u09be \u0993 \u099f\u09cd\u09b0\u09be\u09af\u09bc\u09be\u099c \u09b8\u09b9\u09be\u09af\u09bc\u09a4\u09be\u09b0 \u099c\u09a8\u09cd\u09af\u0964 \u098f\u099f\u09bf \u09a8\u09bf\u09b6\u09cd\u099a\u09bf\u09a4 \u099a\u09bf\u0995\u09bf\u09ce\u09b8\u09be \u09b0\u09cb\u0997 \u09a8\u09bf\u09b0\u09cd\u09a3\u09af\u09bc \u09a8\u09af\u09bc \u098f\u09ac\u0982 \u09af\u09cb\u0997\u09cd\u09af \u09b8\u09cd\u09ac\u09be\u09b8\u09cd\u09a5\u09cd\u09af\u09b8\u09c7\u09ac\u09be \u09aa\u09c7\u09b6\u09be\u09a6\u09be\u09b0\u09c7\u09b0 \u09aa\u09b0\u09be\u09ae\u09b0\u09cd\u09b6\u09c7\u09b0 \u09ac\u09bf\u0995\u09b2\u09cd...",
+                              "disclaimer": "এই এআই-তৈরি প্রতিবেদন স্বাস্থ্যসেবা নির্দেশনা ও ট্রায়াজ সহায়তার জন্য। এটি নিশ্চিত চিকিৎসা রোগ নির্ণয় নয় এবং যোগ্য স্বাস্থ্যসেবা পেশাদারের পরামর্শের বিকল্...",
                               "triage_level": "MODERATE",
                               "warning_signs": [
-                                "\u099c\u09cd\u09ac\u09b0 \u0986\u09b0\u0993 \u09ac\u09be\u09a1\u09bc\u09b2\u09c7 (\u09e7\u09e6\u09ea \u09a1\u09bf\u0997\u09cd\u09b0\u09bf \u09ac\u09be \u09a4\u09be\u09b0 \u09ac\u09c7\u09b6\u09bf)"
+                                "জ্বর আরও বাড়লে (১০৪ ডিগ্রি বা তার বেশি)"
                               ],
-                              "primary_concern": "\u09e9 \u09a6\u09bf\u09a8 \u09a7\u09b0\u09c7 \u09e7\u09e6\u09e8 \u09a1\u09bf\u0997\u09cd\u09b0\u09bf \u09a4\u09be\u09aa\u09ae\u09be\u09a4\u09cd\u09b0\u09be\u09b0 \u099c\u09cd\u09ac\u09b0 \u098f\u09ac\u0982 \u09ae\u09be\u09a5\u09be\u09ac\u09cd\u09af\u09a5\u09be",
+                              "primary_concern": "৩ দিন ধরে ১০২ ডিগ্রি তাপমাত্রার জ্বর এবং মাথাব্যথা",
                               "medical_evidence": [],
-                              "triage_reasoning": "\u09e7\u09e6\u09e8 \u09a1\u09bf\u0997\u09cd\u09b0\u09bf \u09a4\u09be\u09aa\u09ae\u09be\u09a4\u09cd\u09b0\u09be\u09b0 \u099c\u09cd\u09ac\u09b0 \u098f\u09ac\u0982 \u09e9 \u09a6\u09bf\u09a8 \u09a7\u09b0\u09c7 \u099f\u09bf\u0995\u09c7 \u09a5\u09be\u0995\u09be \u09b2\u0995\u09cd\u09b7\u09a3\u0997\u09c1\u09b2\u09cb\u09b0 \u099c\u09a8\u09cd\u09af \u099a\u09bf\u0995\u09bf\u09ce\u09b8\u0995\u09c7\u09b0 \u09aa\u09b0\u09be\u09ae\u09b0\u09cd\u09b6 \u09aa\u09cd\u09b0\u09af\u09bc\u09cb\u099c\u09a8\u0964 \u09af\u09a6\u09bf\u0993 \u0995\u09cb\u09a8\u09cb \u099c\u09b0\u09c1\u09b0\u09bf \u09b2\u09be\u09b2 \u09aa\u09a4\u09be\u0995\u09be (red flag) \u099a\u09bf\u09b9\u09cd\u09a8\u09bf\u09a4 \u09b9\u09af\u09bc\u09a8\u09bf, \u0989\u099a\u09cd\u099a \u09a4\u09be\u09aa\u09ae\u09be...",
+                              "triage_reasoning": "১০২ ডিগ্রি তাপমাত্রার জ্বর এবং ৩ দিন ধরে টিকে থাকা লক্ষণগুলোর জন্য চিকিৎসকের পরামর্শ প্রয়োজন। যদিও কোনো জরুরি লাল পতাকা (red flag) চিহ্নিত হয়নি, উচ্চ তাপমা...",
                               "reported_symptoms": [
-                                "\u099c\u09cd\u09ac\u09b0 (\u09e7\u09e6\u09e8 \u09a1\u09bf\u0997\u09cd\u09b0\u09bf)"
+                                "জ্বর (১০২ ডিগ্রি)"
                               ],
-                              "follow_up_guidance": "\u099a\u09bf\u0995\u09bf\u09ce\u09b8\u0995\u09c7\u09b0 \u09aa\u09b0\u09be\u09ae\u09b0\u09cd\u09b6 \u0985\u09a8\u09c1\u09af\u09be\u09af\u09bc\u09c0 \u099a\u09bf\u0995\u09bf\u09ce\u09b8\u09be \u09b8\u09ae\u09cd\u09aa\u09a8\u09cd\u09a8 \u0995\u09b0\u09c1\u09a8\u0964 \u09af\u09a6\u09bf \u09b2\u0995\u09cd\u09b7\u09a3\u0997\u09c1\u09b2\u09cb \u09e8\u09ea-\u09ea\u09ee \u0998\u09a3\u09cd\u099f\u09be\u09b0 \u09ae\u09a7\u09cd\u09af\u09c7 \u0989\u09a8\u09cd\u09a8\u09a4\u09bf \u09a8\u09be \u09b9\u09af\u09bc \u09ac\u09be \u0996\u09be\u09b0\u09be\u09aa \u09b9\u09af\u09bc, \u09a4\u09ac\u09c7 \u0986\u09ac\u09be\u09b0 \u099a\u09bf\u0995\u09bf\u09ce\u09b8\u0995\u09c7\u09b0 \u09b8\u09be\u09a5\u09c7 \u09af\u09cb\u0997\u09be\u09af\u09cb\u0997 \u0995\u09b0\u09c1\u09a8\u0964",
+                              "follow_up_guidance": "চিকিৎসকের পরামর্শ অনুযায়ী চিকিৎসা সম্পন্ন করুন। যদি লক্ষণগুলো ২৪-৪৮ ঘণ্টার মধ্যে উন্নতি না হয় বা খারাপ হয়, তবে আবার চিকিৎসকের সাথে যোগাযোগ করুন।",
                               "missing_information": [
-                                "\u09b0\u09cb\u0997\u09c0\u09b0 \u09ac\u09af\u09bc\u09b8"
+                                "রোগীর বয়স"
                               ],
                               "recommended_actions": [
-                                "\u09a6\u09cd\u09b0\u09c1\u09a4 \u098f\u0995\u099c\u09a8 \u09b8\u09be\u09a7\u09be\u09b0\u09a3 \u099a\u09bf\u0995\u09bf\u09ce\u09b8\u0995\u09c7\u09b0 (General Medicine) \u09b8\u09be\u09a5\u09c7 \u09a6\u09c7\u0996\u09be \u0995\u09b0\u09c1\u09a8\u0964"
+                                "দ্রুত একজন সাধারণ চিকিৎসকের (General Medicine) সাথে দেখা করুন।"
                               ],
                               "possible_explanations": [],
                               "emergency_instructions": null,
@@ -15196,45 +15259,45 @@
                             },
                             "conversation_summary": {
                               "language": "bn",
-                              "overview": "\u09b0\u09cb\u0997\u09c0 \u09e9 \u09a6\u09bf\u09a8 \u09a7\u09b0\u09c7 \u099c\u09cd\u09ac\u09b0 \u098f\u09ac\u0982 \u09ae\u09be\u09a5\u09be\u09ac\u09cd\u09af\u09a5\u09be\u09b0 \u09b8\u09ae\u09b8\u09cd\u09af\u09be\u09af\u09bc \u09ad\u09c1\u0997\u099b\u09c7\u09a8\u0964 \u099c\u09cd\u09ac\u09b0\u09c7\u09b0 \u09a4\u09be\u09aa\u09ae\u09be\u09a4\u09cd\u09b0\u09be \u09e7\u09e6\u09e8 \u09a1\u09bf\u0997\u09cd\u09b0\u09bf \u09aa\u09b0\u09cd\u09af\u09a8\u09cd\u09a4 \u09aa\u09cc\u0981\u099b\u09c7\u099b\u09c7\u0964 \u09b0\u09cb\u0997\u09c0 \u099c\u09be\u09a8\u09bf\u09af\u09bc\u09c7\u099b\u09c7\u09a8 \u09af\u09c7 \u09a4\u09be\u09b0 \u0985\u09a8\u09cd\u09af \u0995\u09cb\u09a8\u09cb \u0985\u09b8\u09c1\u0996 \u09a8\u09c7\u0987 \u098f\u09ac\u0982 \u09a4\u09bf\u09a8\u09bf \u0995\u09cb\u09a8\u09cb \u0993\u09b7\u09c1\u09a7...",
-                              "severity": "\u09ae\u09be\u099d\u09be\u09b0\u09bf / Moderate",
+                              "overview": "রোগী ৩ দিন ধরে জ্বর এবং মাথাব্যথার সমস্যায় ভুগছেন। জ্বরের তাপমাত্রা ১০২ ডিগ্রি পর্যন্ত পৌঁছেছে। রোগী জানিয়েছেন যে তার অন্য কোনো অসুখ নেই এবং তিনি কোনো ওষুধ...",
+                              "severity": "মাঝারি / Moderate",
                               "advice_given": [],
                               "medical_history": [
-                                "\u0985\u09a8\u09cd\u09af \u0995\u09cb\u09a8\u09cb \u0985\u09b8\u09c1\u0996 \u09a8\u09c7\u0987"
+                                "অন্য কোনো অসুখ নেই"
                               ],
-                              "symptom_duration": "\u09e9 \u09a6\u09bf\u09a8",
-                              "primary_complaint": "\u09e9 \u09a6\u09bf\u09a8 \u09a7\u09b0\u09c7 \u099c\u09cd\u09ac\u09b0 \u098f\u09ac\u0982 \u09ae\u09be\u09a5\u09be\u09ac\u09cd\u09af\u09a5\u09be",
+                              "symptom_duration": "৩ দিন",
+                              "primary_complaint": "৩ দিন ধরে জ্বর এবং মাথাব্যথা",
                               "reported_symptoms": [
-                                "\u099c\u09cd\u09ac\u09b0"
+                                "জ্বর"
                               ],
                               "missing_information": [
-                                "\u09b0\u09cb\u0997\u09c0\u09b0 \u09ac\u09af\u09bc\u09b8"
+                                "রোগীর বয়স"
                               ],
-                              "referral_information": "\u09b8\u09be\u09a7\u09be\u09b0\u09a3 \u099a\u09bf\u0995\u09bf\u09ce\u09b8\u0995 (General Medicine)",
+                              "referral_information": "সাধারণ চিকিৎসক (General Medicine)",
                               "important_questions_and_answers": [
-                                "\u0986\u09aa\u09a8\u09be\u09b0 \u0995\u09c0 \u09b8\u09ae\u09b8\u09cd\u09af\u09be \u09b9\u099a\u09cd\u099b\u09c7? \u2014 \u09e9 \u09a6\u09bf\u09a8 \u09a7\u09b0\u09c7 \u099c\u09cd\u09ac\u09b0 \u0986\u09b0 \u09ae\u09be\u09a5\u09be\u09ac\u09cd\u09af\u09a5\u09be"
+                                "আপনার কী সমস্যা হচ্ছে? — ৩ দিন ধরে জ্বর আর মাথাব্যথা"
                               ]
                             }
                           },
-                          "duration": "\u09e9 \u09a6\u09bf\u09a8",
-                          "severity": "\u09ae\u09be\u099d\u09be\u09b0\u09bf / Moderate",
+                          "duration": "৩ দিন",
+                          "severity": "মাঝারি / Moderate",
                           "triage_level": "MODERATE",
                           "report_status": "ready",
                           "red_flag_check": "No deterministic red flags triggered (INV-8)",
-                          "chief_complaint": "\u09e9 \u09a6\u09bf\u09a8 \u09a7\u09b0\u09c7 \u099c\u09cd\u09ac\u09b0 \u098f\u09ac\u0982 \u09ae\u09be\u09a5\u09be\u09ac\u09cd\u09af\u09a5\u09be",
-                          "additional_notes": "\u0985\u09a8\u09cd\u09af \u0995\u09cb\u09a8\u09cb \u0985\u09b8\u09c1\u0996 \u09a8\u09c7\u0987; \u0995\u09cb\u09a8\u09cb \u0993\u09b7\u09c1\u09a7 \u0996\u09be\u099a\u09cd\u099b\u09c7\u09a8 \u09a8\u09be",
+                          "chief_complaint": "৩ দিন ধরে জ্বর এবং মাথাব্যথা",
+                          "additional_notes": "অন্য কোনো অসুখ নেই; কোনো ওষুধ খাচ্ছেন না",
                           "guidance_sources": [
                             {
-                              "title": "PLACEHOLDER \u2014 NOT CLINICALLY APPROVED: Outpatient Wayfinding Guide",
+                              "title": "PLACEHOLDER — NOT CLINICALLY APPROVED: Outpatient Wayfinding Guide",
                               "version": "0.1-placeholder",
                               "publisher": "Medi Waypoint Pilot Review Board (Pending Q-06)"
                             }
                           ],
-                          "suggested_specialty_bn": "\u09b8\u09be\u09a7\u09be\u09b0\u09a3 \u09ae\u09c7\u09a1\u09bf\u09b8\u09bf\u09a8",
+                          "suggested_specialty_bn": "সাধারণ মেডিসিন",
                           "suggested_specialty_en": "General Medicine",
                           "suggested_specialty_code": "general_medicine"
                         },
-                        "guidance_given": "\u09aa\u09b0\u09be\u09ae\u09b0\u09cd\u09b6: \u09b8\u09be\u09a7\u09be\u09b0\u09a3 \u09ae\u09c7\u09a1\u09bf\u09b8\u09bf\u09a8 (General Medicine) \u09ac\u09bf\u09ad\u09be\u0997\u09c7 \u09ac\u09b9\u09bf\u09b0\u09cd\u09ac\u09bf\u09ad\u09be\u0997\u09c0\u09af\u09bc \u09a1\u09be\u0995\u09cd\u09a4\u09be\u09b0\u09c7\u09b0 \u09aa\u09b0\u09be\u09ae\u09b0\u09cd\u09b6 \u09a8\u09bf\u09a8\u0964 \u09aa\u09c2\u09b0\u09cd\u09ac\u09ac\u09b0\u09cd\u09a4\u09c0 \u09b0\u09bf\u09aa\u09cb\u09b0\u09cd\u099f \u09a5\u09be\u0995\u09b2\u09c7 \u09b8\u09be\u09a5\u09c7 \u09b0\u09be\u0996\u09c1\u09a8\u0964",
+                        "guidance_given": "পরামর্শ: সাধারণ মেডিসিন (General Medicine) বিভাগে বহির্বিভাগীয় ডাক্তারের পরামর্শ নিন। পূর্ববর্তী রিপোর্ট থাকলে সাথে রাখুন।",
                         "patient_confirmed_at": "2026-12-21T11:13:56.930447+06:00",
                         "patient_edits": {}
                       },
@@ -15265,7 +15328,7 @@
       "post": {
         "operationId": "api_v1_triage_sessions_pause_create_by_public_id",
         "description": "**Account to use:** none, this endpoint is public.",
-        "summary": "Patient pauses an ACTIVE session (\u00a75.3 pause).",
+        "summary": "Patient pauses an ACTIVE session (§5.3 pause).",
         "parameters": [
           {
             "in": "path",
@@ -15312,7 +15375,7 @@
                         {
                           "id": "815f3edd-b099-48c0-9c39-13c5e0eb9a1a",
                           "role": "assistant",
-                          "text": "\u0986\u09b8\u09b8\u09be\u09b2\u09be\u09ae\u09c1 \u0986\u09b2\u09be\u0987\u0995\u09c1\u09ae\u0964 \u0986\u09ae\u09bf \u0986\u09aa\u09a8\u09be\u09b0 \u09b8\u09cd\u09ac\u09be\u09b8\u09cd\u09a5\u09cd\u09af\u09b8\u0982\u0995\u09cd\u09b0\u09be\u09a8\u09cd\u09a4 \u09b8\u09ae\u09b8\u09cd\u09af\u09be\u0997\u09c1\u09b2\u09cb \u09ac\u09c1\u099d\u09a4\u09c7 \u098f\u09ac\u0982 \u09b8\u09a0\u09bf\u0995 \u099a\u09bf\u0995\u09bf\u09ce\u09b8\u09be\u09b8\u09c7\u09ac\u09be \u0996\u09c1\u0981\u099c\u09c7 \u09aa\u09c7\u09a4\u09c7 \u09b8\u09be\u09b9\u09be\u09af\u09cd\u09af \u0995\u09b0\u09ac\u0964 \u0986\u09aa\u09a8\u09be\u09b0 \u0995\u09c0 \u09b8\u09ae\u09b8\u09cd\u09af\u09be \u09b9\u099a\u09cd\u099b\u09c7? \u0995\u09c0 \u0995\u09be\u09b0\u09a3\u09c7 \u0986\u099c \u0986\u09ae\u09be\u09a6\u09c7\u09b0 \u09b8\u09be\u09a5\u09c7 \u09af...",
+                          "text": "আসসালামু আলাইকুম। আমি আপনার স্বাস্থ্যসংক্রান্ত সমস্যাগুলো বুঝতে এবং সঠিক চিকিৎসাসেবা খুঁজে পেতে সাহায্য করব। আপনার কী সমস্যা হচ্ছে? কী কারণে আজ আমাদের সাথে য...",
                           "language_detected": "bn",
                           "red_flag_hits": [],
                           "response_policy": "question",
@@ -15320,27 +15383,27 @@
                         }
                       ],
                       "summary": {
-                        "patient_words": "\u09e9 \u09a6\u09bf\u09a8 \u09a7\u09b0\u09c7 \u099c\u09cd\u09ac\u09b0 \u0986\u09b0 \u09ae\u09be\u09a5\u09be\u09ac\u09cd\u09af\u09a5\u09be | \u099c\u09cd\u09ac\u09b0 \u09ac\u09be\u09a1\u09bc\u099b\u09c7, \u09e7\u09e6\u09e8 \u09a1\u09bf\u0997\u09cd\u09b0\u09bf\u09b0 \u09ae\u09a4\u09cb | \u0985\u09a8\u09cd\u09af \u0995\u09cb\u09a8\u09cb \u0985\u09b8\u09c1\u0996 \u09a8\u09c7\u0987, \u0995\u09cb\u09a8\u09cb \u0993\u09b7\u09c1\u09a7 \u0996\u09be\u0987 \u09a8\u09be",
+                        "patient_words": "৩ দিন ধরে জ্বর আর মাথাব্যথা | জ্বর বাড়ছে, ১০২ ডিগ্রির মতো | অন্য কোনো অসুখ নেই, কোনো ওষুধ খাই না",
                         "structured_fields": {
                           "report": {
                             "health_assessment": {
-                              "disclaimer": "\u098f\u0987 \u098f\u0986\u0987-\u09a4\u09c8\u09b0\u09bf \u09aa\u09cd\u09b0\u09a4\u09bf\u09ac\u09c7\u09a6\u09a8 \u09b8\u09cd\u09ac\u09be\u09b8\u09cd\u09a5\u09cd\u09af\u09b8\u09c7\u09ac\u09be \u09a8\u09bf\u09b0\u09cd\u09a6\u09c7\u09b6\u09a8\u09be \u0993 \u099f\u09cd\u09b0\u09be\u09af\u09bc\u09be\u099c \u09b8\u09b9\u09be\u09af\u09bc\u09a4\u09be\u09b0 \u099c\u09a8\u09cd\u09af\u0964 \u098f\u099f\u09bf \u09a8\u09bf\u09b6\u09cd\u099a\u09bf\u09a4 \u099a\u09bf\u0995\u09bf\u09ce\u09b8\u09be \u09b0\u09cb\u0997 \u09a8\u09bf\u09b0\u09cd\u09a3\u09af\u09bc \u09a8\u09af\u09bc \u098f\u09ac\u0982 \u09af\u09cb\u0997\u09cd\u09af \u09b8\u09cd\u09ac\u09be\u09b8\u09cd\u09a5\u09cd\u09af\u09b8\u09c7\u09ac\u09be \u09aa\u09c7\u09b6\u09be\u09a6\u09be\u09b0\u09c7\u09b0 \u09aa\u09b0\u09be\u09ae\u09b0\u09cd\u09b6\u09c7\u09b0 \u09ac\u09bf\u0995\u09b2\u09cd...",
+                              "disclaimer": "এই এআই-তৈরি প্রতিবেদন স্বাস্থ্যসেবা নির্দেশনা ও ট্রায়াজ সহায়তার জন্য। এটি নিশ্চিত চিকিৎসা রোগ নির্ণয় নয় এবং যোগ্য স্বাস্থ্যসেবা পেশাদারের পরামর্শের বিকল্...",
                               "triage_level": "MODERATE",
                               "warning_signs": [
-                                "\u099c\u09cd\u09ac\u09b0 \u0986\u09b0\u0993 \u09ac\u09be\u09a1\u09bc\u09b2\u09c7 (\u09e7\u09e6\u09ea \u09a1\u09bf\u0997\u09cd\u09b0\u09bf \u09ac\u09be \u09a4\u09be\u09b0 \u09ac\u09c7\u09b6\u09bf)"
+                                "জ্বর আরও বাড়লে (১০৪ ডিগ্রি বা তার বেশি)"
                               ],
-                              "primary_concern": "\u09e9 \u09a6\u09bf\u09a8 \u09a7\u09b0\u09c7 \u09e7\u09e6\u09e8 \u09a1\u09bf\u0997\u09cd\u09b0\u09bf \u09a4\u09be\u09aa\u09ae\u09be\u09a4\u09cd\u09b0\u09be\u09b0 \u099c\u09cd\u09ac\u09b0 \u098f\u09ac\u0982 \u09ae\u09be\u09a5\u09be\u09ac\u09cd\u09af\u09a5\u09be",
+                              "primary_concern": "৩ দিন ধরে ১০২ ডিগ্রি তাপমাত্রার জ্বর এবং মাথাব্যথা",
                               "medical_evidence": [],
-                              "triage_reasoning": "\u09e7\u09e6\u09e8 \u09a1\u09bf\u0997\u09cd\u09b0\u09bf \u09a4\u09be\u09aa\u09ae\u09be\u09a4\u09cd\u09b0\u09be\u09b0 \u099c\u09cd\u09ac\u09b0 \u098f\u09ac\u0982 \u09e9 \u09a6\u09bf\u09a8 \u09a7\u09b0\u09c7 \u099f\u09bf\u0995\u09c7 \u09a5\u09be\u0995\u09be \u09b2\u0995\u09cd\u09b7\u09a3\u0997\u09c1\u09b2\u09cb\u09b0 \u099c\u09a8\u09cd\u09af \u099a\u09bf\u0995\u09bf\u09ce\u09b8\u0995\u09c7\u09b0 \u09aa\u09b0\u09be\u09ae\u09b0\u09cd\u09b6 \u09aa\u09cd\u09b0\u09af\u09bc\u09cb\u099c\u09a8\u0964 \u09af\u09a6\u09bf\u0993 \u0995\u09cb\u09a8\u09cb \u099c\u09b0\u09c1\u09b0\u09bf \u09b2\u09be\u09b2 \u09aa\u09a4\u09be\u0995\u09be (red flag) \u099a\u09bf\u09b9\u09cd\u09a8\u09bf\u09a4 \u09b9\u09af\u09bc\u09a8\u09bf, \u0989\u099a\u09cd\u099a \u09a4\u09be\u09aa\u09ae\u09be...",
+                              "triage_reasoning": "১০২ ডিগ্রি তাপমাত্রার জ্বর এবং ৩ দিন ধরে টিকে থাকা লক্ষণগুলোর জন্য চিকিৎসকের পরামর্শ প্রয়োজন। যদিও কোনো জরুরি লাল পতাকা (red flag) চিহ্নিত হয়নি, উচ্চ তাপমা...",
                               "reported_symptoms": [
-                                "\u099c\u09cd\u09ac\u09b0 (\u09e7\u09e6\u09e8 \u09a1\u09bf\u0997\u09cd\u09b0\u09bf)"
+                                "জ্বর (১০২ ডিগ্রি)"
                               ],
-                              "follow_up_guidance": "\u099a\u09bf\u0995\u09bf\u09ce\u09b8\u0995\u09c7\u09b0 \u09aa\u09b0\u09be\u09ae\u09b0\u09cd\u09b6 \u0985\u09a8\u09c1\u09af\u09be\u09af\u09bc\u09c0 \u099a\u09bf\u0995\u09bf\u09ce\u09b8\u09be \u09b8\u09ae\u09cd\u09aa\u09a8\u09cd\u09a8 \u0995\u09b0\u09c1\u09a8\u0964 \u09af\u09a6\u09bf \u09b2\u0995\u09cd\u09b7\u09a3\u0997\u09c1\u09b2\u09cb \u09e8\u09ea-\u09ea\u09ee \u0998\u09a3\u09cd\u099f\u09be\u09b0 \u09ae\u09a7\u09cd\u09af\u09c7 \u0989\u09a8\u09cd\u09a8\u09a4\u09bf \u09a8\u09be \u09b9\u09af\u09bc \u09ac\u09be \u0996\u09be\u09b0\u09be\u09aa \u09b9\u09af\u09bc, \u09a4\u09ac\u09c7 \u0986\u09ac\u09be\u09b0 \u099a\u09bf\u0995\u09bf\u09ce\u09b8\u0995\u09c7\u09b0 \u09b8\u09be\u09a5\u09c7 \u09af\u09cb\u0997\u09be\u09af\u09cb\u0997 \u0995\u09b0\u09c1\u09a8\u0964",
+                              "follow_up_guidance": "চিকিৎসকের পরামর্শ অনুযায়ী চিকিৎসা সম্পন্ন করুন। যদি লক্ষণগুলো ২৪-৪৮ ঘণ্টার মধ্যে উন্নতি না হয় বা খারাপ হয়, তবে আবার চিকিৎসকের সাথে যোগাযোগ করুন।",
                               "missing_information": [
-                                "\u09b0\u09cb\u0997\u09c0\u09b0 \u09ac\u09af\u09bc\u09b8"
+                                "রোগীর বয়স"
                               ],
                               "recommended_actions": [
-                                "\u09a6\u09cd\u09b0\u09c1\u09a4 \u098f\u0995\u099c\u09a8 \u09b8\u09be\u09a7\u09be\u09b0\u09a3 \u099a\u09bf\u0995\u09bf\u09ce\u09b8\u0995\u09c7\u09b0 (General Medicine) \u09b8\u09be\u09a5\u09c7 \u09a6\u09c7\u0996\u09be \u0995\u09b0\u09c1\u09a8\u0964"
+                                "দ্রুত একজন সাধারণ চিকিৎসকের (General Medicine) সাথে দেখা করুন।"
                               ],
                               "possible_explanations": [],
                               "emergency_instructions": null,
@@ -15350,45 +15413,45 @@
                             },
                             "conversation_summary": {
                               "language": "bn",
-                              "overview": "\u09b0\u09cb\u0997\u09c0 \u09e9 \u09a6\u09bf\u09a8 \u09a7\u09b0\u09c7 \u099c\u09cd\u09ac\u09b0 \u098f\u09ac\u0982 \u09ae\u09be\u09a5\u09be\u09ac\u09cd\u09af\u09a5\u09be\u09b0 \u09b8\u09ae\u09b8\u09cd\u09af\u09be\u09af\u09bc \u09ad\u09c1\u0997\u099b\u09c7\u09a8\u0964 \u099c\u09cd\u09ac\u09b0\u09c7\u09b0 \u09a4\u09be\u09aa\u09ae\u09be\u09a4\u09cd\u09b0\u09be \u09e7\u09e6\u09e8 \u09a1\u09bf\u0997\u09cd\u09b0\u09bf \u09aa\u09b0\u09cd\u09af\u09a8\u09cd\u09a4 \u09aa\u09cc\u0981\u099b\u09c7\u099b\u09c7\u0964 \u09b0\u09cb\u0997\u09c0 \u099c\u09be\u09a8\u09bf\u09af\u09bc\u09c7\u099b\u09c7\u09a8 \u09af\u09c7 \u09a4\u09be\u09b0 \u0985\u09a8\u09cd\u09af \u0995\u09cb\u09a8\u09cb \u0985\u09b8\u09c1\u0996 \u09a8\u09c7\u0987 \u098f\u09ac\u0982 \u09a4\u09bf\u09a8\u09bf \u0995\u09cb\u09a8\u09cb \u0993\u09b7\u09c1\u09a7...",
-                              "severity": "\u09ae\u09be\u099d\u09be\u09b0\u09bf / Moderate",
+                              "overview": "রোগী ৩ দিন ধরে জ্বর এবং মাথাব্যথার সমস্যায় ভুগছেন। জ্বরের তাপমাত্রা ১০২ ডিগ্রি পর্যন্ত পৌঁছেছে। রোগী জানিয়েছেন যে তার অন্য কোনো অসুখ নেই এবং তিনি কোনো ওষুধ...",
+                              "severity": "মাঝারি / Moderate",
                               "advice_given": [],
                               "medical_history": [
-                                "\u0985\u09a8\u09cd\u09af \u0995\u09cb\u09a8\u09cb \u0985\u09b8\u09c1\u0996 \u09a8\u09c7\u0987"
+                                "অন্য কোনো অসুখ নেই"
                               ],
-                              "symptom_duration": "\u09e9 \u09a6\u09bf\u09a8",
-                              "primary_complaint": "\u09e9 \u09a6\u09bf\u09a8 \u09a7\u09b0\u09c7 \u099c\u09cd\u09ac\u09b0 \u098f\u09ac\u0982 \u09ae\u09be\u09a5\u09be\u09ac\u09cd\u09af\u09a5\u09be",
+                              "symptom_duration": "৩ দিন",
+                              "primary_complaint": "৩ দিন ধরে জ্বর এবং মাথাব্যথা",
                               "reported_symptoms": [
-                                "\u099c\u09cd\u09ac\u09b0"
+                                "জ্বর"
                               ],
                               "missing_information": [
-                                "\u09b0\u09cb\u0997\u09c0\u09b0 \u09ac\u09af\u09bc\u09b8"
+                                "রোগীর বয়স"
                               ],
-                              "referral_information": "\u09b8\u09be\u09a7\u09be\u09b0\u09a3 \u099a\u09bf\u0995\u09bf\u09ce\u09b8\u0995 (General Medicine)",
+                              "referral_information": "সাধারণ চিকিৎসক (General Medicine)",
                               "important_questions_and_answers": [
-                                "\u0986\u09aa\u09a8\u09be\u09b0 \u0995\u09c0 \u09b8\u09ae\u09b8\u09cd\u09af\u09be \u09b9\u099a\u09cd\u099b\u09c7? \u2014 \u09e9 \u09a6\u09bf\u09a8 \u09a7\u09b0\u09c7 \u099c\u09cd\u09ac\u09b0 \u0986\u09b0 \u09ae\u09be\u09a5\u09be\u09ac\u09cd\u09af\u09a5\u09be"
+                                "আপনার কী সমস্যা হচ্ছে? — ৩ দিন ধরে জ্বর আর মাথাব্যথা"
                               ]
                             }
                           },
-                          "duration": "\u09e9 \u09a6\u09bf\u09a8",
-                          "severity": "\u09ae\u09be\u099d\u09be\u09b0\u09bf / Moderate",
+                          "duration": "৩ দিন",
+                          "severity": "মাঝারি / Moderate",
                           "triage_level": "MODERATE",
                           "report_status": "ready",
                           "red_flag_check": "No deterministic red flags triggered (INV-8)",
-                          "chief_complaint": "\u09e9 \u09a6\u09bf\u09a8 \u09a7\u09b0\u09c7 \u099c\u09cd\u09ac\u09b0 \u098f\u09ac\u0982 \u09ae\u09be\u09a5\u09be\u09ac\u09cd\u09af\u09a5\u09be",
-                          "additional_notes": "\u0985\u09a8\u09cd\u09af \u0995\u09cb\u09a8\u09cb \u0985\u09b8\u09c1\u0996 \u09a8\u09c7\u0987; \u0995\u09cb\u09a8\u09cb \u0993\u09b7\u09c1\u09a7 \u0996\u09be\u099a\u09cd\u099b\u09c7\u09a8 \u09a8\u09be",
+                          "chief_complaint": "৩ দিন ধরে জ্বর এবং মাথাব্যথা",
+                          "additional_notes": "অন্য কোনো অসুখ নেই; কোনো ওষুধ খাচ্ছেন না",
                           "guidance_sources": [
                             {
-                              "title": "PLACEHOLDER \u2014 NOT CLINICALLY APPROVED: Outpatient Wayfinding Guide",
+                              "title": "PLACEHOLDER — NOT CLINICALLY APPROVED: Outpatient Wayfinding Guide",
                               "version": "0.1-placeholder",
                               "publisher": "Medi Waypoint Pilot Review Board (Pending Q-06)"
                             }
                           ],
-                          "suggested_specialty_bn": "\u09b8\u09be\u09a7\u09be\u09b0\u09a3 \u09ae\u09c7\u09a1\u09bf\u09b8\u09bf\u09a8",
+                          "suggested_specialty_bn": "সাধারণ মেডিসিন",
                           "suggested_specialty_en": "General Medicine",
                           "suggested_specialty_code": "general_medicine"
                         },
-                        "guidance_given": "\u09aa\u09b0\u09be\u09ae\u09b0\u09cd\u09b6: \u09b8\u09be\u09a7\u09be\u09b0\u09a3 \u09ae\u09c7\u09a1\u09bf\u09b8\u09bf\u09a8 (General Medicine) \u09ac\u09bf\u09ad\u09be\u0997\u09c7 \u09ac\u09b9\u09bf\u09b0\u09cd\u09ac\u09bf\u09ad\u09be\u0997\u09c0\u09af\u09bc \u09a1\u09be\u0995\u09cd\u09a4\u09be\u09b0\u09c7\u09b0 \u09aa\u09b0\u09be\u09ae\u09b0\u09cd\u09b6 \u09a8\u09bf\u09a8\u0964 \u09aa\u09c2\u09b0\u09cd\u09ac\u09ac\u09b0\u09cd\u09a4\u09c0 \u09b0\u09bf\u09aa\u09cb\u09b0\u09cd\u099f \u09a5\u09be\u0995\u09b2\u09c7 \u09b8\u09be\u09a5\u09c7 \u09b0\u09be\u0996\u09c1\u09a8\u0964",
+                        "guidance_given": "পরামর্শ: সাধারণ মেডিসিন (General Medicine) বিভাগে বহির্বিভাগীয় ডাক্তারের পরামর্শ নিন। পূর্ববর্তী রিপোর্ট থাকলে সাথে রাখুন।",
                         "patient_confirmed_at": "2026-12-21T11:13:56.930447+06:00",
                         "patient_edits": {}
                       },
@@ -15419,7 +15482,7 @@
       "post": {
         "operationId": "api_v1_triage_sessions_resume_create_by_public_id",
         "description": "**Account to use:** none, this endpoint is public.",
-        "summary": "Patient resumes a PAUSED session (\u00a75.3 resume).",
+        "summary": "Patient resumes a PAUSED session (§5.3 resume).",
         "parameters": [
           {
             "in": "path",
@@ -15466,7 +15529,7 @@
                         {
                           "id": "815f3edd-b099-48c0-9c39-13c5e0eb9a1a",
                           "role": "assistant",
-                          "text": "\u0986\u09b8\u09b8\u09be\u09b2\u09be\u09ae\u09c1 \u0986\u09b2\u09be\u0987\u0995\u09c1\u09ae\u0964 \u0986\u09ae\u09bf \u0986\u09aa\u09a8\u09be\u09b0 \u09b8\u09cd\u09ac\u09be\u09b8\u09cd\u09a5\u09cd\u09af\u09b8\u0982\u0995\u09cd\u09b0\u09be\u09a8\u09cd\u09a4 \u09b8\u09ae\u09b8\u09cd\u09af\u09be\u0997\u09c1\u09b2\u09cb \u09ac\u09c1\u099d\u09a4\u09c7 \u098f\u09ac\u0982 \u09b8\u09a0\u09bf\u0995 \u099a\u09bf\u0995\u09bf\u09ce\u09b8\u09be\u09b8\u09c7\u09ac\u09be \u0996\u09c1\u0981\u099c\u09c7 \u09aa\u09c7\u09a4\u09c7 \u09b8\u09be\u09b9\u09be\u09af\u09cd\u09af \u0995\u09b0\u09ac\u0964 \u0986\u09aa\u09a8\u09be\u09b0 \u0995\u09c0 \u09b8\u09ae\u09b8\u09cd\u09af\u09be \u09b9\u099a\u09cd\u099b\u09c7? \u0995\u09c0 \u0995\u09be\u09b0\u09a3\u09c7 \u0986\u099c \u0986\u09ae\u09be\u09a6\u09c7\u09b0 \u09b8\u09be\u09a5\u09c7 \u09af...",
+                          "text": "আসসালামু আলাইকুম। আমি আপনার স্বাস্থ্যসংক্রান্ত সমস্যাগুলো বুঝতে এবং সঠিক চিকিৎসাসেবা খুঁজে পেতে সাহায্য করব। আপনার কী সমস্যা হচ্ছে? কী কারণে আজ আমাদের সাথে য...",
                           "language_detected": "bn",
                           "red_flag_hits": [],
                           "response_policy": "question",
@@ -15474,27 +15537,27 @@
                         }
                       ],
                       "summary": {
-                        "patient_words": "\u09e9 \u09a6\u09bf\u09a8 \u09a7\u09b0\u09c7 \u099c\u09cd\u09ac\u09b0 \u0986\u09b0 \u09ae\u09be\u09a5\u09be\u09ac\u09cd\u09af\u09a5\u09be | \u099c\u09cd\u09ac\u09b0 \u09ac\u09be\u09a1\u09bc\u099b\u09c7, \u09e7\u09e6\u09e8 \u09a1\u09bf\u0997\u09cd\u09b0\u09bf\u09b0 \u09ae\u09a4\u09cb | \u0985\u09a8\u09cd\u09af \u0995\u09cb\u09a8\u09cb \u0985\u09b8\u09c1\u0996 \u09a8\u09c7\u0987, \u0995\u09cb\u09a8\u09cb \u0993\u09b7\u09c1\u09a7 \u0996\u09be\u0987 \u09a8\u09be",
+                        "patient_words": "৩ দিন ধরে জ্বর আর মাথাব্যথা | জ্বর বাড়ছে, ১০২ ডিগ্রির মতো | অন্য কোনো অসুখ নেই, কোনো ওষুধ খাই না",
                         "structured_fields": {
                           "report": {
                             "health_assessment": {
-                              "disclaimer": "\u098f\u0987 \u098f\u0986\u0987-\u09a4\u09c8\u09b0\u09bf \u09aa\u09cd\u09b0\u09a4\u09bf\u09ac\u09c7\u09a6\u09a8 \u09b8\u09cd\u09ac\u09be\u09b8\u09cd\u09a5\u09cd\u09af\u09b8\u09c7\u09ac\u09be \u09a8\u09bf\u09b0\u09cd\u09a6\u09c7\u09b6\u09a8\u09be \u0993 \u099f\u09cd\u09b0\u09be\u09af\u09bc\u09be\u099c \u09b8\u09b9\u09be\u09af\u09bc\u09a4\u09be\u09b0 \u099c\u09a8\u09cd\u09af\u0964 \u098f\u099f\u09bf \u09a8\u09bf\u09b6\u09cd\u099a\u09bf\u09a4 \u099a\u09bf\u0995\u09bf\u09ce\u09b8\u09be \u09b0\u09cb\u0997 \u09a8\u09bf\u09b0\u09cd\u09a3\u09af\u09bc \u09a8\u09af\u09bc \u098f\u09ac\u0982 \u09af\u09cb\u0997\u09cd\u09af \u09b8\u09cd\u09ac\u09be\u09b8\u09cd\u09a5\u09cd\u09af\u09b8\u09c7\u09ac\u09be \u09aa\u09c7\u09b6\u09be\u09a6\u09be\u09b0\u09c7\u09b0 \u09aa\u09b0\u09be\u09ae\u09b0\u09cd\u09b6\u09c7\u09b0 \u09ac\u09bf\u0995\u09b2\u09cd...",
+                              "disclaimer": "এই এআই-তৈরি প্রতিবেদন স্বাস্থ্যসেবা নির্দেশনা ও ট্রায়াজ সহায়তার জন্য। এটি নিশ্চিত চিকিৎসা রোগ নির্ণয় নয় এবং যোগ্য স্বাস্থ্যসেবা পেশাদারের পরামর্শের বিকল্...",
                               "triage_level": "MODERATE",
                               "warning_signs": [
-                                "\u099c\u09cd\u09ac\u09b0 \u0986\u09b0\u0993 \u09ac\u09be\u09a1\u09bc\u09b2\u09c7 (\u09e7\u09e6\u09ea \u09a1\u09bf\u0997\u09cd\u09b0\u09bf \u09ac\u09be \u09a4\u09be\u09b0 \u09ac\u09c7\u09b6\u09bf)"
+                                "জ্বর আরও বাড়লে (১০৪ ডিগ্রি বা তার বেশি)"
                               ],
-                              "primary_concern": "\u09e9 \u09a6\u09bf\u09a8 \u09a7\u09b0\u09c7 \u09e7\u09e6\u09e8 \u09a1\u09bf\u0997\u09cd\u09b0\u09bf \u09a4\u09be\u09aa\u09ae\u09be\u09a4\u09cd\u09b0\u09be\u09b0 \u099c\u09cd\u09ac\u09b0 \u098f\u09ac\u0982 \u09ae\u09be\u09a5\u09be\u09ac\u09cd\u09af\u09a5\u09be",
+                              "primary_concern": "৩ দিন ধরে ১০২ ডিগ্রি তাপমাত্রার জ্বর এবং মাথাব্যথা",
                               "medical_evidence": [],
-                              "triage_reasoning": "\u09e7\u09e6\u09e8 \u09a1\u09bf\u0997\u09cd\u09b0\u09bf \u09a4\u09be\u09aa\u09ae\u09be\u09a4\u09cd\u09b0\u09be\u09b0 \u099c\u09cd\u09ac\u09b0 \u098f\u09ac\u0982 \u09e9 \u09a6\u09bf\u09a8 \u09a7\u09b0\u09c7 \u099f\u09bf\u0995\u09c7 \u09a5\u09be\u0995\u09be \u09b2\u0995\u09cd\u09b7\u09a3\u0997\u09c1\u09b2\u09cb\u09b0 \u099c\u09a8\u09cd\u09af \u099a\u09bf\u0995\u09bf\u09ce\u09b8\u0995\u09c7\u09b0 \u09aa\u09b0\u09be\u09ae\u09b0\u09cd\u09b6 \u09aa\u09cd\u09b0\u09af\u09bc\u09cb\u099c\u09a8\u0964 \u09af\u09a6\u09bf\u0993 \u0995\u09cb\u09a8\u09cb \u099c\u09b0\u09c1\u09b0\u09bf \u09b2\u09be\u09b2 \u09aa\u09a4\u09be\u0995\u09be (red flag) \u099a\u09bf\u09b9\u09cd\u09a8\u09bf\u09a4 \u09b9\u09af\u09bc\u09a8\u09bf, \u0989\u099a\u09cd\u099a \u09a4\u09be\u09aa\u09ae\u09be...",
+                              "triage_reasoning": "১০২ ডিগ্রি তাপমাত্রার জ্বর এবং ৩ দিন ধরে টিকে থাকা লক্ষণগুলোর জন্য চিকিৎসকের পরামর্শ প্রয়োজন। যদিও কোনো জরুরি লাল পতাকা (red flag) চিহ্নিত হয়নি, উচ্চ তাপমা...",
                               "reported_symptoms": [
-                                "\u099c\u09cd\u09ac\u09b0 (\u09e7\u09e6\u09e8 \u09a1\u09bf\u0997\u09cd\u09b0\u09bf)"
+                                "জ্বর (১০২ ডিগ্রি)"
                               ],
-                              "follow_up_guidance": "\u099a\u09bf\u0995\u09bf\u09ce\u09b8\u0995\u09c7\u09b0 \u09aa\u09b0\u09be\u09ae\u09b0\u09cd\u09b6 \u0985\u09a8\u09c1\u09af\u09be\u09af\u09bc\u09c0 \u099a\u09bf\u0995\u09bf\u09ce\u09b8\u09be \u09b8\u09ae\u09cd\u09aa\u09a8\u09cd\u09a8 \u0995\u09b0\u09c1\u09a8\u0964 \u09af\u09a6\u09bf \u09b2\u0995\u09cd\u09b7\u09a3\u0997\u09c1\u09b2\u09cb \u09e8\u09ea-\u09ea\u09ee \u0998\u09a3\u09cd\u099f\u09be\u09b0 \u09ae\u09a7\u09cd\u09af\u09c7 \u0989\u09a8\u09cd\u09a8\u09a4\u09bf \u09a8\u09be \u09b9\u09af\u09bc \u09ac\u09be \u0996\u09be\u09b0\u09be\u09aa \u09b9\u09af\u09bc, \u09a4\u09ac\u09c7 \u0986\u09ac\u09be\u09b0 \u099a\u09bf\u0995\u09bf\u09ce\u09b8\u0995\u09c7\u09b0 \u09b8\u09be\u09a5\u09c7 \u09af\u09cb\u0997\u09be\u09af\u09cb\u0997 \u0995\u09b0\u09c1\u09a8\u0964",
+                              "follow_up_guidance": "চিকিৎসকের পরামর্শ অনুযায়ী চিকিৎসা সম্পন্ন করুন। যদি লক্ষণগুলো ২৪-৪৮ ঘণ্টার মধ্যে উন্নতি না হয় বা খারাপ হয়, তবে আবার চিকিৎসকের সাথে যোগাযোগ করুন।",
                               "missing_information": [
-                                "\u09b0\u09cb\u0997\u09c0\u09b0 \u09ac\u09af\u09bc\u09b8"
+                                "রোগীর বয়স"
                               ],
                               "recommended_actions": [
-                                "\u09a6\u09cd\u09b0\u09c1\u09a4 \u098f\u0995\u099c\u09a8 \u09b8\u09be\u09a7\u09be\u09b0\u09a3 \u099a\u09bf\u0995\u09bf\u09ce\u09b8\u0995\u09c7\u09b0 (General Medicine) \u09b8\u09be\u09a5\u09c7 \u09a6\u09c7\u0996\u09be \u0995\u09b0\u09c1\u09a8\u0964"
+                                "দ্রুত একজন সাধারণ চিকিৎসকের (General Medicine) সাথে দেখা করুন।"
                               ],
                               "possible_explanations": [],
                               "emergency_instructions": null,
@@ -15504,45 +15567,45 @@
                             },
                             "conversation_summary": {
                               "language": "bn",
-                              "overview": "\u09b0\u09cb\u0997\u09c0 \u09e9 \u09a6\u09bf\u09a8 \u09a7\u09b0\u09c7 \u099c\u09cd\u09ac\u09b0 \u098f\u09ac\u0982 \u09ae\u09be\u09a5\u09be\u09ac\u09cd\u09af\u09a5\u09be\u09b0 \u09b8\u09ae\u09b8\u09cd\u09af\u09be\u09af\u09bc \u09ad\u09c1\u0997\u099b\u09c7\u09a8\u0964 \u099c\u09cd\u09ac\u09b0\u09c7\u09b0 \u09a4\u09be\u09aa\u09ae\u09be\u09a4\u09cd\u09b0\u09be \u09e7\u09e6\u09e8 \u09a1\u09bf\u0997\u09cd\u09b0\u09bf \u09aa\u09b0\u09cd\u09af\u09a8\u09cd\u09a4 \u09aa\u09cc\u0981\u099b\u09c7\u099b\u09c7\u0964 \u09b0\u09cb\u0997\u09c0 \u099c\u09be\u09a8\u09bf\u09af\u09bc\u09c7\u099b\u09c7\u09a8 \u09af\u09c7 \u09a4\u09be\u09b0 \u0985\u09a8\u09cd\u09af \u0995\u09cb\u09a8\u09cb \u0985\u09b8\u09c1\u0996 \u09a8\u09c7\u0987 \u098f\u09ac\u0982 \u09a4\u09bf\u09a8\u09bf \u0995\u09cb\u09a8\u09cb \u0993\u09b7\u09c1\u09a7...",
-                              "severity": "\u09ae\u09be\u099d\u09be\u09b0\u09bf / Moderate",
+                              "overview": "রোগী ৩ দিন ধরে জ্বর এবং মাথাব্যথার সমস্যায় ভুগছেন। জ্বরের তাপমাত্রা ১০২ ডিগ্রি পর্যন্ত পৌঁছেছে। রোগী জানিয়েছেন যে তার অন্য কোনো অসুখ নেই এবং তিনি কোনো ওষুধ...",
+                              "severity": "মাঝারি / Moderate",
                               "advice_given": [],
                               "medical_history": [
-                                "\u0985\u09a8\u09cd\u09af \u0995\u09cb\u09a8\u09cb \u0985\u09b8\u09c1\u0996 \u09a8\u09c7\u0987"
+                                "অন্য কোনো অসুখ নেই"
                               ],
-                              "symptom_duration": "\u09e9 \u09a6\u09bf\u09a8",
-                              "primary_complaint": "\u09e9 \u09a6\u09bf\u09a8 \u09a7\u09b0\u09c7 \u099c\u09cd\u09ac\u09b0 \u098f\u09ac\u0982 \u09ae\u09be\u09a5\u09be\u09ac\u09cd\u09af\u09a5\u09be",
+                              "symptom_duration": "৩ দিন",
+                              "primary_complaint": "৩ দিন ধরে জ্বর এবং মাথাব্যথা",
                               "reported_symptoms": [
-                                "\u099c\u09cd\u09ac\u09b0"
+                                "জ্বর"
                               ],
                               "missing_information": [
-                                "\u09b0\u09cb\u0997\u09c0\u09b0 \u09ac\u09af\u09bc\u09b8"
+                                "রোগীর বয়স"
                               ],
-                              "referral_information": "\u09b8\u09be\u09a7\u09be\u09b0\u09a3 \u099a\u09bf\u0995\u09bf\u09ce\u09b8\u0995 (General Medicine)",
+                              "referral_information": "সাধারণ চিকিৎসক (General Medicine)",
                               "important_questions_and_answers": [
-                                "\u0986\u09aa\u09a8\u09be\u09b0 \u0995\u09c0 \u09b8\u09ae\u09b8\u09cd\u09af\u09be \u09b9\u099a\u09cd\u099b\u09c7? \u2014 \u09e9 \u09a6\u09bf\u09a8 \u09a7\u09b0\u09c7 \u099c\u09cd\u09ac\u09b0 \u0986\u09b0 \u09ae\u09be\u09a5\u09be\u09ac\u09cd\u09af\u09a5\u09be"
+                                "আপনার কী সমস্যা হচ্ছে? — ৩ দিন ধরে জ্বর আর মাথাব্যথা"
                               ]
                             }
                           },
-                          "duration": "\u09e9 \u09a6\u09bf\u09a8",
-                          "severity": "\u09ae\u09be\u099d\u09be\u09b0\u09bf / Moderate",
+                          "duration": "৩ দিন",
+                          "severity": "মাঝারি / Moderate",
                           "triage_level": "MODERATE",
                           "report_status": "ready",
                           "red_flag_check": "No deterministic red flags triggered (INV-8)",
-                          "chief_complaint": "\u09e9 \u09a6\u09bf\u09a8 \u09a7\u09b0\u09c7 \u099c\u09cd\u09ac\u09b0 \u098f\u09ac\u0982 \u09ae\u09be\u09a5\u09be\u09ac\u09cd\u09af\u09a5\u09be",
-                          "additional_notes": "\u0985\u09a8\u09cd\u09af \u0995\u09cb\u09a8\u09cb \u0985\u09b8\u09c1\u0996 \u09a8\u09c7\u0987; \u0995\u09cb\u09a8\u09cb \u0993\u09b7\u09c1\u09a7 \u0996\u09be\u099a\u09cd\u099b\u09c7\u09a8 \u09a8\u09be",
+                          "chief_complaint": "৩ দিন ধরে জ্বর এবং মাথাব্যথা",
+                          "additional_notes": "অন্য কোনো অসুখ নেই; কোনো ওষুধ খাচ্ছেন না",
                           "guidance_sources": [
                             {
-                              "title": "PLACEHOLDER \u2014 NOT CLINICALLY APPROVED: Outpatient Wayfinding Guide",
+                              "title": "PLACEHOLDER — NOT CLINICALLY APPROVED: Outpatient Wayfinding Guide",
                               "version": "0.1-placeholder",
                               "publisher": "Medi Waypoint Pilot Review Board (Pending Q-06)"
                             }
                           ],
-                          "suggested_specialty_bn": "\u09b8\u09be\u09a7\u09be\u09b0\u09a3 \u09ae\u09c7\u09a1\u09bf\u09b8\u09bf\u09a8",
+                          "suggested_specialty_bn": "সাধারণ মেডিসিন",
                           "suggested_specialty_en": "General Medicine",
                           "suggested_specialty_code": "general_medicine"
                         },
-                        "guidance_given": "\u09aa\u09b0\u09be\u09ae\u09b0\u09cd\u09b6: \u09b8\u09be\u09a7\u09be\u09b0\u09a3 \u09ae\u09c7\u09a1\u09bf\u09b8\u09bf\u09a8 (General Medicine) \u09ac\u09bf\u09ad\u09be\u0997\u09c7 \u09ac\u09b9\u09bf\u09b0\u09cd\u09ac\u09bf\u09ad\u09be\u0997\u09c0\u09af\u09bc \u09a1\u09be\u0995\u09cd\u09a4\u09be\u09b0\u09c7\u09b0 \u09aa\u09b0\u09be\u09ae\u09b0\u09cd\u09b6 \u09a8\u09bf\u09a8\u0964 \u09aa\u09c2\u09b0\u09cd\u09ac\u09ac\u09b0\u09cd\u09a4\u09c0 \u09b0\u09bf\u09aa\u09cb\u09b0\u09cd\u099f \u09a5\u09be\u0995\u09b2\u09c7 \u09b8\u09be\u09a5\u09c7 \u09b0\u09be\u0996\u09c1\u09a8\u0964",
+                        "guidance_given": "পরামর্শ: সাধারণ মেডিসিন (General Medicine) বিভাগে বহির্বিভাগীয় ডাক্তারের পরামর্শ নিন। পূর্ববর্তী রিপোর্ট থাকলে সাথে রাখুন।",
                         "patient_confirmed_at": "2026-12-21T11:13:56.930447+06:00",
                         "patient_edits": {}
                       },
@@ -15646,7 +15709,7 @@
                         {
                           "id": "815f3edd-b099-48c0-9c39-13c5e0eb9a1a",
                           "role": "assistant",
-                          "text": "\u0986\u09b8\u09b8\u09be\u09b2\u09be\u09ae\u09c1 \u0986\u09b2\u09be\u0987\u0995\u09c1\u09ae\u0964 \u0986\u09ae\u09bf \u0986\u09aa\u09a8\u09be\u09b0 \u09b8\u09cd\u09ac\u09be\u09b8\u09cd\u09a5\u09cd\u09af\u09b8\u0982\u0995\u09cd\u09b0\u09be\u09a8\u09cd\u09a4 \u09b8\u09ae\u09b8\u09cd\u09af\u09be\u0997\u09c1\u09b2\u09cb \u09ac\u09c1\u099d\u09a4\u09c7 \u098f\u09ac\u0982 \u09b8\u09a0\u09bf\u0995 \u099a\u09bf\u0995\u09bf\u09ce\u09b8\u09be\u09b8\u09c7\u09ac\u09be \u0996\u09c1\u0981\u099c\u09c7 \u09aa\u09c7\u09a4\u09c7 \u09b8\u09be\u09b9\u09be\u09af\u09cd\u09af \u0995\u09b0\u09ac\u0964 \u0986\u09aa\u09a8\u09be\u09b0 \u0995\u09c0 \u09b8\u09ae\u09b8\u09cd\u09af\u09be \u09b9\u099a\u09cd\u099b\u09c7? \u0995\u09c0 \u0995\u09be\u09b0\u09a3\u09c7 \u0986\u099c \u0986\u09ae\u09be\u09a6\u09c7\u09b0 \u09b8\u09be\u09a5\u09c7 \u09af...",
+                          "text": "আসসালামু আলাইকুম। আমি আপনার স্বাস্থ্যসংক্রান্ত সমস্যাগুলো বুঝতে এবং সঠিক চিকিৎসাসেবা খুঁজে পেতে সাহায্য করব। আপনার কী সমস্যা হচ্ছে? কী কারণে আজ আমাদের সাথে য...",
                           "language_detected": "bn",
                           "red_flag_hits": [],
                           "response_policy": "question",
@@ -15654,27 +15717,27 @@
                         }
                       ],
                       "summary": {
-                        "patient_words": "\u09e9 \u09a6\u09bf\u09a8 \u09a7\u09b0\u09c7 \u099c\u09cd\u09ac\u09b0 \u0986\u09b0 \u09ae\u09be\u09a5\u09be\u09ac\u09cd\u09af\u09a5\u09be | \u099c\u09cd\u09ac\u09b0 \u09ac\u09be\u09a1\u09bc\u099b\u09c7, \u09e7\u09e6\u09e8 \u09a1\u09bf\u0997\u09cd\u09b0\u09bf\u09b0 \u09ae\u09a4\u09cb | \u0985\u09a8\u09cd\u09af \u0995\u09cb\u09a8\u09cb \u0985\u09b8\u09c1\u0996 \u09a8\u09c7\u0987, \u0995\u09cb\u09a8\u09cb \u0993\u09b7\u09c1\u09a7 \u0996\u09be\u0987 \u09a8\u09be",
+                        "patient_words": "৩ দিন ধরে জ্বর আর মাথাব্যথা | জ্বর বাড়ছে, ১০২ ডিগ্রির মতো | অন্য কোনো অসুখ নেই, কোনো ওষুধ খাই না",
                         "structured_fields": {
                           "report": {
                             "health_assessment": {
-                              "disclaimer": "\u098f\u0987 \u098f\u0986\u0987-\u09a4\u09c8\u09b0\u09bf \u09aa\u09cd\u09b0\u09a4\u09bf\u09ac\u09c7\u09a6\u09a8 \u09b8\u09cd\u09ac\u09be\u09b8\u09cd\u09a5\u09cd\u09af\u09b8\u09c7\u09ac\u09be \u09a8\u09bf\u09b0\u09cd\u09a6\u09c7\u09b6\u09a8\u09be \u0993 \u099f\u09cd\u09b0\u09be\u09af\u09bc\u09be\u099c \u09b8\u09b9\u09be\u09af\u09bc\u09a4\u09be\u09b0 \u099c\u09a8\u09cd\u09af\u0964 \u098f\u099f\u09bf \u09a8\u09bf\u09b6\u09cd\u099a\u09bf\u09a4 \u099a\u09bf\u0995\u09bf\u09ce\u09b8\u09be \u09b0\u09cb\u0997 \u09a8\u09bf\u09b0\u09cd\u09a3\u09af\u09bc \u09a8\u09af\u09bc \u098f\u09ac\u0982 \u09af\u09cb\u0997\u09cd\u09af \u09b8\u09cd\u09ac\u09be\u09b8\u09cd\u09a5\u09cd\u09af\u09b8\u09c7\u09ac\u09be \u09aa\u09c7\u09b6\u09be\u09a6\u09be\u09b0\u09c7\u09b0 \u09aa\u09b0\u09be\u09ae\u09b0\u09cd\u09b6\u09c7\u09b0 \u09ac\u09bf\u0995\u09b2\u09cd...",
+                              "disclaimer": "এই এআই-তৈরি প্রতিবেদন স্বাস্থ্যসেবা নির্দেশনা ও ট্রায়াজ সহায়তার জন্য। এটি নিশ্চিত চিকিৎসা রোগ নির্ণয় নয় এবং যোগ্য স্বাস্থ্যসেবা পেশাদারের পরামর্শের বিকল্...",
                               "triage_level": "MODERATE",
                               "warning_signs": [
-                                "\u099c\u09cd\u09ac\u09b0 \u0986\u09b0\u0993 \u09ac\u09be\u09a1\u09bc\u09b2\u09c7 (\u09e7\u09e6\u09ea \u09a1\u09bf\u0997\u09cd\u09b0\u09bf \u09ac\u09be \u09a4\u09be\u09b0 \u09ac\u09c7\u09b6\u09bf)"
+                                "জ্বর আরও বাড়লে (১০৪ ডিগ্রি বা তার বেশি)"
                               ],
-                              "primary_concern": "\u09e9 \u09a6\u09bf\u09a8 \u09a7\u09b0\u09c7 \u09e7\u09e6\u09e8 \u09a1\u09bf\u0997\u09cd\u09b0\u09bf \u09a4\u09be\u09aa\u09ae\u09be\u09a4\u09cd\u09b0\u09be\u09b0 \u099c\u09cd\u09ac\u09b0 \u098f\u09ac\u0982 \u09ae\u09be\u09a5\u09be\u09ac\u09cd\u09af\u09a5\u09be",
+                              "primary_concern": "৩ দিন ধরে ১০২ ডিগ্রি তাপমাত্রার জ্বর এবং মাথাব্যথা",
                               "medical_evidence": [],
-                              "triage_reasoning": "\u09e7\u09e6\u09e8 \u09a1\u09bf\u0997\u09cd\u09b0\u09bf \u09a4\u09be\u09aa\u09ae\u09be\u09a4\u09cd\u09b0\u09be\u09b0 \u099c\u09cd\u09ac\u09b0 \u098f\u09ac\u0982 \u09e9 \u09a6\u09bf\u09a8 \u09a7\u09b0\u09c7 \u099f\u09bf\u0995\u09c7 \u09a5\u09be\u0995\u09be \u09b2\u0995\u09cd\u09b7\u09a3\u0997\u09c1\u09b2\u09cb\u09b0 \u099c\u09a8\u09cd\u09af \u099a\u09bf\u0995\u09bf\u09ce\u09b8\u0995\u09c7\u09b0 \u09aa\u09b0\u09be\u09ae\u09b0\u09cd\u09b6 \u09aa\u09cd\u09b0\u09af\u09bc\u09cb\u099c\u09a8\u0964 \u09af\u09a6\u09bf\u0993 \u0995\u09cb\u09a8\u09cb \u099c\u09b0\u09c1\u09b0\u09bf \u09b2\u09be\u09b2 \u09aa\u09a4\u09be\u0995\u09be (red flag) \u099a\u09bf\u09b9\u09cd\u09a8\u09bf\u09a4 \u09b9\u09af\u09bc\u09a8\u09bf, \u0989\u099a\u09cd\u099a \u09a4\u09be\u09aa\u09ae\u09be...",
+                              "triage_reasoning": "১০২ ডিগ্রি তাপমাত্রার জ্বর এবং ৩ দিন ধরে টিকে থাকা লক্ষণগুলোর জন্য চিকিৎসকের পরামর্শ প্রয়োজন। যদিও কোনো জরুরি লাল পতাকা (red flag) চিহ্নিত হয়নি, উচ্চ তাপমা...",
                               "reported_symptoms": [
-                                "\u099c\u09cd\u09ac\u09b0 (\u09e7\u09e6\u09e8 \u09a1\u09bf\u0997\u09cd\u09b0\u09bf)"
+                                "জ্বর (১০২ ডিগ্রি)"
                               ],
-                              "follow_up_guidance": "\u099a\u09bf\u0995\u09bf\u09ce\u09b8\u0995\u09c7\u09b0 \u09aa\u09b0\u09be\u09ae\u09b0\u09cd\u09b6 \u0985\u09a8\u09c1\u09af\u09be\u09af\u09bc\u09c0 \u099a\u09bf\u0995\u09bf\u09ce\u09b8\u09be \u09b8\u09ae\u09cd\u09aa\u09a8\u09cd\u09a8 \u0995\u09b0\u09c1\u09a8\u0964 \u09af\u09a6\u09bf \u09b2\u0995\u09cd\u09b7\u09a3\u0997\u09c1\u09b2\u09cb \u09e8\u09ea-\u09ea\u09ee \u0998\u09a3\u09cd\u099f\u09be\u09b0 \u09ae\u09a7\u09cd\u09af\u09c7 \u0989\u09a8\u09cd\u09a8\u09a4\u09bf \u09a8\u09be \u09b9\u09af\u09bc \u09ac\u09be \u0996\u09be\u09b0\u09be\u09aa \u09b9\u09af\u09bc, \u09a4\u09ac\u09c7 \u0986\u09ac\u09be\u09b0 \u099a\u09bf\u0995\u09bf\u09ce\u09b8\u0995\u09c7\u09b0 \u09b8\u09be\u09a5\u09c7 \u09af\u09cb\u0997\u09be\u09af\u09cb\u0997 \u0995\u09b0\u09c1\u09a8\u0964",
+                              "follow_up_guidance": "চিকিৎসকের পরামর্শ অনুযায়ী চিকিৎসা সম্পন্ন করুন। যদি লক্ষণগুলো ২৪-৪৮ ঘণ্টার মধ্যে উন্নতি না হয় বা খারাপ হয়, তবে আবার চিকিৎসকের সাথে যোগাযোগ করুন।",
                               "missing_information": [
-                                "\u09b0\u09cb\u0997\u09c0\u09b0 \u09ac\u09af\u09bc\u09b8"
+                                "রোগীর বয়স"
                               ],
                               "recommended_actions": [
-                                "\u09a6\u09cd\u09b0\u09c1\u09a4 \u098f\u0995\u099c\u09a8 \u09b8\u09be\u09a7\u09be\u09b0\u09a3 \u099a\u09bf\u0995\u09bf\u09ce\u09b8\u0995\u09c7\u09b0 (General Medicine) \u09b8\u09be\u09a5\u09c7 \u09a6\u09c7\u0996\u09be \u0995\u09b0\u09c1\u09a8\u0964"
+                                "দ্রুত একজন সাধারণ চিকিৎসকের (General Medicine) সাথে দেখা করুন।"
                               ],
                               "possible_explanations": [],
                               "emergency_instructions": null,
@@ -15684,45 +15747,45 @@
                             },
                             "conversation_summary": {
                               "language": "bn",
-                              "overview": "\u09b0\u09cb\u0997\u09c0 \u09e9 \u09a6\u09bf\u09a8 \u09a7\u09b0\u09c7 \u099c\u09cd\u09ac\u09b0 \u098f\u09ac\u0982 \u09ae\u09be\u09a5\u09be\u09ac\u09cd\u09af\u09a5\u09be\u09b0 \u09b8\u09ae\u09b8\u09cd\u09af\u09be\u09af\u09bc \u09ad\u09c1\u0997\u099b\u09c7\u09a8\u0964 \u099c\u09cd\u09ac\u09b0\u09c7\u09b0 \u09a4\u09be\u09aa\u09ae\u09be\u09a4\u09cd\u09b0\u09be \u09e7\u09e6\u09e8 \u09a1\u09bf\u0997\u09cd\u09b0\u09bf \u09aa\u09b0\u09cd\u09af\u09a8\u09cd\u09a4 \u09aa\u09cc\u0981\u099b\u09c7\u099b\u09c7\u0964 \u09b0\u09cb\u0997\u09c0 \u099c\u09be\u09a8\u09bf\u09af\u09bc\u09c7\u099b\u09c7\u09a8 \u09af\u09c7 \u09a4\u09be\u09b0 \u0985\u09a8\u09cd\u09af \u0995\u09cb\u09a8\u09cb \u0985\u09b8\u09c1\u0996 \u09a8\u09c7\u0987 \u098f\u09ac\u0982 \u09a4\u09bf\u09a8\u09bf \u0995\u09cb\u09a8\u09cb \u0993\u09b7\u09c1\u09a7...",
-                              "severity": "\u09ae\u09be\u099d\u09be\u09b0\u09bf / Moderate",
+                              "overview": "রোগী ৩ দিন ধরে জ্বর এবং মাথাব্যথার সমস্যায় ভুগছেন। জ্বরের তাপমাত্রা ১০২ ডিগ্রি পর্যন্ত পৌঁছেছে। রোগী জানিয়েছেন যে তার অন্য কোনো অসুখ নেই এবং তিনি কোনো ওষুধ...",
+                              "severity": "মাঝারি / Moderate",
                               "advice_given": [],
                               "medical_history": [
-                                "\u0985\u09a8\u09cd\u09af \u0995\u09cb\u09a8\u09cb \u0985\u09b8\u09c1\u0996 \u09a8\u09c7\u0987"
+                                "অন্য কোনো অসুখ নেই"
                               ],
-                              "symptom_duration": "\u09e9 \u09a6\u09bf\u09a8",
-                              "primary_complaint": "\u09e9 \u09a6\u09bf\u09a8 \u09a7\u09b0\u09c7 \u099c\u09cd\u09ac\u09b0 \u098f\u09ac\u0982 \u09ae\u09be\u09a5\u09be\u09ac\u09cd\u09af\u09a5\u09be",
+                              "symptom_duration": "৩ দিন",
+                              "primary_complaint": "৩ দিন ধরে জ্বর এবং মাথাব্যথা",
                               "reported_symptoms": [
-                                "\u099c\u09cd\u09ac\u09b0"
+                                "জ্বর"
                               ],
                               "missing_information": [
-                                "\u09b0\u09cb\u0997\u09c0\u09b0 \u09ac\u09af\u09bc\u09b8"
+                                "রোগীর বয়স"
                               ],
-                              "referral_information": "\u09b8\u09be\u09a7\u09be\u09b0\u09a3 \u099a\u09bf\u0995\u09bf\u09ce\u09b8\u0995 (General Medicine)",
+                              "referral_information": "সাধারণ চিকিৎসক (General Medicine)",
                               "important_questions_and_answers": [
-                                "\u0986\u09aa\u09a8\u09be\u09b0 \u0995\u09c0 \u09b8\u09ae\u09b8\u09cd\u09af\u09be \u09b9\u099a\u09cd\u099b\u09c7? \u2014 \u09e9 \u09a6\u09bf\u09a8 \u09a7\u09b0\u09c7 \u099c\u09cd\u09ac\u09b0 \u0986\u09b0 \u09ae\u09be\u09a5\u09be\u09ac\u09cd\u09af\u09a5\u09be"
+                                "আপনার কী সমস্যা হচ্ছে? — ৩ দিন ধরে জ্বর আর মাথাব্যথা"
                               ]
                             }
                           },
-                          "duration": "\u09e9 \u09a6\u09bf\u09a8",
-                          "severity": "\u09ae\u09be\u099d\u09be\u09b0\u09bf / Moderate",
+                          "duration": "৩ দিন",
+                          "severity": "মাঝারি / Moderate",
                           "triage_level": "MODERATE",
                           "report_status": "ready",
                           "red_flag_check": "No deterministic red flags triggered (INV-8)",
-                          "chief_complaint": "\u09e9 \u09a6\u09bf\u09a8 \u09a7\u09b0\u09c7 \u099c\u09cd\u09ac\u09b0 \u098f\u09ac\u0982 \u09ae\u09be\u09a5\u09be\u09ac\u09cd\u09af\u09a5\u09be",
-                          "additional_notes": "\u0985\u09a8\u09cd\u09af \u0995\u09cb\u09a8\u09cb \u0985\u09b8\u09c1\u0996 \u09a8\u09c7\u0987; \u0995\u09cb\u09a8\u09cb \u0993\u09b7\u09c1\u09a7 \u0996\u09be\u099a\u09cd\u099b\u09c7\u09a8 \u09a8\u09be",
+                          "chief_complaint": "৩ দিন ধরে জ্বর এবং মাথাব্যথা",
+                          "additional_notes": "অন্য কোনো অসুখ নেই; কোনো ওষুধ খাচ্ছেন না",
                           "guidance_sources": [
                             {
-                              "title": "PLACEHOLDER \u2014 NOT CLINICALLY APPROVED: Outpatient Wayfinding Guide",
+                              "title": "PLACEHOLDER — NOT CLINICALLY APPROVED: Outpatient Wayfinding Guide",
                               "version": "0.1-placeholder",
                               "publisher": "Medi Waypoint Pilot Review Board (Pending Q-06)"
                             }
                           ],
-                          "suggested_specialty_bn": "\u09b8\u09be\u09a7\u09be\u09b0\u09a3 \u09ae\u09c7\u09a1\u09bf\u09b8\u09bf\u09a8",
+                          "suggested_specialty_bn": "সাধারণ মেডিসিন",
                           "suggested_specialty_en": "General Medicine",
                           "suggested_specialty_code": "general_medicine"
                         },
-                        "guidance_given": "\u09aa\u09b0\u09be\u09ae\u09b0\u09cd\u09b6: \u09b8\u09be\u09a7\u09be\u09b0\u09a3 \u09ae\u09c7\u09a1\u09bf\u09b8\u09bf\u09a8 (General Medicine) \u09ac\u09bf\u09ad\u09be\u0997\u09c7 \u09ac\u09b9\u09bf\u09b0\u09cd\u09ac\u09bf\u09ad\u09be\u0997\u09c0\u09af\u09bc \u09a1\u09be\u0995\u09cd\u09a4\u09be\u09b0\u09c7\u09b0 \u09aa\u09b0\u09be\u09ae\u09b0\u09cd\u09b6 \u09a8\u09bf\u09a8\u0964 \u09aa\u09c2\u09b0\u09cd\u09ac\u09ac\u09b0\u09cd\u09a4\u09c0 \u09b0\u09bf\u09aa\u09cb\u09b0\u09cd\u099f \u09a5\u09be\u0995\u09b2\u09c7 \u09b8\u09be\u09a5\u09c7 \u09b0\u09be\u0996\u09c1\u09a8\u0964",
+                        "guidance_given": "পরামর্শ: সাধারণ মেডিসিন (General Medicine) বিভাগে বহির্বিভাগীয় ডাক্তারের পরামর্শ নিন। পূর্ববর্তী রিপোর্ট থাকলে সাথে রাখুন।",
                         "patient_confirmed_at": "2026-12-21T11:13:56.930447+06:00",
                         "patient_edits": {}
                       },
@@ -15787,7 +15850,7 @@
               "examples": {
                 "Request": {
                   "value": {
-                    "text": "\u0986\u09ae\u09be\u09b0 \u099c\u09cd\u09ac\u09b0",
+                    "text": "আমার জ্বর",
                     "source": "bn"
                   }
                 }
@@ -15961,7 +16024,7 @@
       "post": {
         "operationId": "api_v1_triage_sessions_voice_credentials_create_by_public_id",
         "description": "**Account to use:** none, this endpoint is public.\n\nHand-written example (not captured from a live call). Provider-specific extra keys may be added.",
-        "summary": "Issue short-lived single-session provider credentials with random session_ref only (MASTERPLAN \u00a76.3, SECURITY \u00a78.1, Q-05",
+        "summary": "Issue short-lived single-session provider credentials with random session_ref only (MASTERPLAN §6.3, SECURITY §8.1, Q-05",
         "parameters": [
           {
             "in": "path",
@@ -16250,7 +16313,7 @@
                         "withdrawn_at": null,
                         "primary_goal": "",
                         "opening": {
-                          "bn": "\u0986\u099c \u0995\u09cb\u09a8 \u0985\u09ad\u09cd\u09af\u09be\u09b8 \u09a8\u09bf\u09af\u09bc\u09c7 \u0995\u09a5\u09be \u09ac\u09b2\u09a4\u09c7 \u099a\u09be\u09a8?",
+                          "bn": "আজ কোন অভ্যাস নিয়ে কথা বলতে চান?",
                           "en": "Which habit would you like to talk about today?"
                         },
                         "preferred_locale": "bn",
@@ -17131,7 +17194,7 @@
                       "withdrawn_at": null,
                       "primary_goal": "",
                       "opening": {
-                        "bn": "\u0986\u099c \u0995\u09cb\u09a8 \u0985\u09ad\u09cd\u09af\u09be\u09b8 \u09a8\u09bf\u09af\u09bc\u09c7 \u0995\u09a5\u09be \u09ac\u09b2\u09a4\u09c7 \u099a\u09be\u09a8?",
+                        "bn": "আজ কোন অভ্যাস নিয়ে কথা বলতে চান?",
                         "en": "Which habit would you like to talk about today?"
                       },
                       "preferred_locale": "bn",
@@ -17224,7 +17287,7 @@
                       "withdrawn_at": null,
                       "primary_goal": "",
                       "opening": {
-                        "bn": "\u0986\u099c \u0995\u09cb\u09a8 \u0985\u09ad\u09cd\u09af\u09be\u09b8 \u09a8\u09bf\u09af\u09bc\u09c7 \u0995\u09a5\u09be \u09ac\u09b2\u09a4\u09c7 \u099a\u09be\u09a8?",
+                        "bn": "আজ কোন অভ্যাস নিয়ে কথা বলতে চান?",
                         "en": "Which habit would you like to talk about today?"
                       },
                       "preferred_locale": "bn",
@@ -17712,7 +17775,7 @@
       "get": {
         "operationId": "health_retrieve",
         "description": "**Account to use:** any signed-in account (patient, doctor, staff or admin). Results are scoped to the caller.",
-        "summary": "Service health check endpoint (DEPLOYMENT \u00a73, \u00a77; MASTERPLAN \u00a76.3).",
+        "summary": "Service health check endpoint (DEPLOYMENT §3, §7; MASTERPLAN §6.3).",
         "tags": [
           "Health"
         ],
@@ -22200,20 +22263,20 @@
       "MealEntryWriteMealTypeEnum": {
         "enum": [
           "dinner",
-          "lunch",
+          "breakfast",
           "snack",
-          "breakfast"
+          "lunch"
         ],
         "type": "string",
-        "description": "* `dinner` - dinner\n* `lunch` - lunch\n* `snack` - snack\n* `breakfast` - breakfast"
+        "description": "* `dinner` - dinner\n* `breakfast` - breakfast\n* `snack` - snack\n* `lunch` - lunch"
       },
       "MealEntryWritePortionCertaintyEnum": {
         "enum": [
-          "uncertain",
-          "confirmed"
+          "confirmed",
+          "uncertain"
         ],
         "type": "string",
-        "description": "* `uncertain` - uncertain\n* `confirmed` - confirmed"
+        "description": "* `confirmed` - confirmed\n* `uncertain` - uncertain"
       },
       "MealEntryWriteRequest": {
         "type": "object",
@@ -26101,14 +26164,14 @@
       },
       "WellnessGoalInputEnum": {
         "enum": [
-          "activity",
-          "routine",
-          "nutrition",
           "sleep",
-          "hydration"
+          "routine",
+          "hydration",
+          "activity",
+          "nutrition"
         ],
         "type": "string",
-        "description": "* `` - \n* `activity` - activity\n* `routine` - routine\n* `nutrition` - nutrition\n* `sleep` - sleep\n* `hydration` - hydration"
+        "description": "* `` - \n* `sleep` - sleep\n* `routine` - routine\n* `hydration` - hydration\n* `activity` - activity\n* `nutrition` - nutrition"
       },
       "WellnessProfile": {
         "type": "object",
