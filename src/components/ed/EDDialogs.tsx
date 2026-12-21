@@ -67,7 +67,7 @@ export function FastIntakeDialog({
   return (
     <Dialog open onOpenChange={(o) => !o && onClose()}>
       <DialogContent title={L("intakeModalTitle")} closeLabel={t(locale, "common.close")}>
-        <form onSubmit={handleSubmit} className="flex flex-col gap-4 max-h-[75vh] overflow-y-auto pe-1">
+        <form onSubmit={handleSubmit} className="mt-2 flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto pe-1">
           <Alert tone="info" title={L("intakeNotice")} />
           {error && <Alert tone="attention" title={error} />}
 

@@ -14,7 +14,7 @@ export default function AdminFacilityPage() {
   const facilities = asList(data);
 
   return (
-    <main className="flex flex-col gap-4 p-4 lg:p-6">
+    <div className="flex flex-col gap-4">
       <PageHeader
         title={t(locale, "admin.facility.title")}
         context={t(locale, "admin.facility.context")}
@@ -63,6 +63,6 @@ export default function AdminFacilityPage() {
           </tbody>
         </Table>
       )}
-    </main>
+    </div>
   );
 }

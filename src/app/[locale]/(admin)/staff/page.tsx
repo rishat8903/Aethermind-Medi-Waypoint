@@ -125,7 +125,7 @@ export default function AdminStaffPage() {
         >
           <span>{L("tabRequests")}</span>
           {pendingCount > 0 && (
-            <span className="rounded-full bg-attention-wash px-1.5 py-0.5 text-caption font-semibold text-attention">
+            <span className="rounded-pill bg-ochre-wash px-1.5 py-0.5 text-caption font-semibold text-ochre">
               {pendingCount}
             </span>
           )}
@@ -242,7 +242,7 @@ export default function AdminStaffPage() {
                         </span>
                       )}
                       {isPending && (
-                        <span className="inline-flex items-center gap-1.5 rounded-control px-2 py-1 text-dense font-medium bg-attention-wash text-attention">
+                        <span className="inline-flex items-center gap-1.5 rounded-control px-2 py-1 text-dense font-medium bg-ochre-wash text-ochre">
                           <Clock aria-hidden className="size-4" />
                           {L("statusPending")}
                         </span>

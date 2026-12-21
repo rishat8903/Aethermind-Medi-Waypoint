@@ -72,7 +72,7 @@ export function UploadDialog({ locale, onClose, onUploaded }: { locale: Locale; 
           <Field label={T("rights")} locale={locale} help={T("rightsHelp")}>
             {(props) => <Textarea {...props} rows={2} value={rights} disabled={busy} onChange={(e) => setRights(e.target.value)} />}
           </Field>
-          {errors.form && <p role="alert" className="m-0 text-dense font-semibold text-attention">{errors.form}</p>}
+          {errors.form && <p role="alert" className="m-0 text-dense font-semibold text-signal">{errors.form}</p>}
           {busy && (
             <div className="flex flex-col gap-1">
               <progress max={1} value={progress ?? 0} className="h-2 w-full" aria-label={fill(T("uploading"), { percent: Math.round((progress ?? 0) * 100) })} />
@@ -118,9 +118,9 @@ export function ApproveDialog({ locale, doc, busy, error, onClose, onApprove }: 
               <input type="checkbox" checked={rights} onChange={(e) => { setRights(e.target.checked); setErrors({}); }} className="mt-1 size-4" />
               <span>{T("rightsConfirm")}</span>
             </label>
-            {errors.rights && <p role="alert" className="m-0 text-caption font-semibold text-attention">{errors.rights}</p>}
+            {errors.rights && <p role="alert" className="m-0 text-caption font-semibold text-signal">{errors.rights}</p>}
           </div>
-          {error && <p role="alert" className="m-0 text-dense font-semibold text-attention">{error}</p>}
+          {error && <p role="alert" className="m-0 text-dense font-semibold text-signal">{error}</p>}
           <div className="flex justify-end gap-2">
             <Button variant="quiet" type="button" onClick={onClose}>{T("cancel")}</Button>
             <Button type="submit" loading={busy} loadingLabel={T("approve")}>{T("approve")}</Button>

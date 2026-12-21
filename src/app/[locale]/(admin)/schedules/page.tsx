@@ -14,7 +14,7 @@ export default function AdminSchedulesPage() {
   const schedules = asList(data);
 
   return (
-    <main className="flex flex-col gap-4 p-4 lg:p-6">
+    <div className="flex flex-col gap-4">
       <PageHeader
         title={t(locale, "admin.schedules.title")}
         context={t(locale, "admin.schedules.context")}
@@ -61,6 +61,6 @@ export default function AdminSchedulesPage() {
           </tbody>
         </Table>
       )}
-    </main>
+    </div>
   );
 }

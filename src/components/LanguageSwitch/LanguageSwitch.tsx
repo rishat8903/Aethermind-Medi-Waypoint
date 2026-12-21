@@ -61,7 +61,8 @@ export function LanguageSwitch({
       role="group"
       aria-label="Language"
       className={cn(
-        "inline-flex items-center gap-0.5 rounded-pill border p-1",
+        "inline-flex shrink-0 items-center gap-0.5 rounded-pill border",
+        size === "sm" ? "p-0.5" : "p-1",
         onBrand ? "border-surface/20 bg-surface/10" : "border-line-strong bg-surface",
         fullWidth && "grid w-full grid-cols-2",
         className,
@@ -78,7 +79,7 @@ export function LanguageSwitch({
             onClick={() => handleSelect(o.value)}
             className={cn(
               "appearance-none border-0 cursor-pointer rounded-pill transition-colors duration-[var(--motion-feedback-duration)]",
-              size === "sm" ? "min-h-8 min-w-14 px-2.5 text-caption" : "min-h-10 min-w-16 px-3 text-dense",
+              size === "sm" ? "min-h-8 min-w-11 px-2 text-caption sm:min-w-14 sm:px-2.5" : "min-h-10 min-w-16 px-3 text-dense",
               fullWidth && "min-w-0 w-full",
               onBrand
                 ? active

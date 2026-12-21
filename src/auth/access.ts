@@ -24,9 +24,9 @@ export const PERMISSIONS = {
 const AREA_HOME: Record<Area, string> = { patient: "/home", clinical: "/dashboard", admin: "/facility" };
 
 const AREA_PREFIXES: Record<Area, readonly string[]> = {
-  patient: ["home", "triage", "doctors", "appointments", "consents", "reports", "notifications"],
-  clinical: ["dashboard", "patients", "referrals", "emergency", "ed"],
-  admin: ["facility", "schedules", "capacity", "staff", "knowledge"],
+  patient: ["home", "triage", "doctors", "appointments", "consents", "reports", "notifications", "profile"],
+  clinical: ["dashboard", "patients", "referrals", "emergency", "ed", "doctor-profile", "clinical-notifications"],
+  admin: ["overview", "facility", "schedules", "capacity", "staff", "knowledge", "calls", "serials", "doctors-admin", "clinical-reviews", "agent-settings"],
 };
 
 const OPEN_PREFIXES = ["triage", "doctors"] as const;

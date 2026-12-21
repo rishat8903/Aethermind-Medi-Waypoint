@@ -28,7 +28,8 @@ export default function KnowledgePage() {
   const locale = usePageLocale(undefined, "en");
   const T = (k: string) => t(locale, `knowledge.${k}`);
   const { me } = useMe();
-  const docs = useKnowledgeDocuments();
+  const isPlatformAdmin = hasRole(me, "platform_admin");
+  const docs = useKnowledgeDocuments(isPlatformAdmin);
   const { approve, retire, retry, remove } = useKnowledgeActions();
   const search = useKnowledgeSearch();
   const toast = useToast();
@@ -93,7 +94,7 @@ export default function KnowledgePage() {
                     <span className="block text-caption text-ink-muted">
                       {fill(T("embedded"), { done: formatDisplayNumber(d.embedded_count, locale), total: formatDisplayNumber(d.chunk_count, locale) })}
                     </span>
-                    {d.error && <span className="block text-caption text-attention">{d.error}</span>}
+                    {d.error && <span className="block text-caption text-signal">{d.error}</span>}
                   </TableCell>
                   <TableCell>
                     {d.approved

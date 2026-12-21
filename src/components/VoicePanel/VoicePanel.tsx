@@ -260,8 +260,6 @@ export function VoicePanel({
               : `${T("voiceCall")}, ${formatCallDuration(callSeconds)}`}
           </span>
         </div>
-
-        <LanguageSwitch locale={language} onChange={onLanguageChange} skipNavigation />
       </div>
 
       {/* Notices & Alerts */}
@@ -331,7 +329,7 @@ export function VoicePanel({
                     "flex min-w-0 max-w-[85%] flex-col gap-1 rounded-[20px] px-4 py-3",
                     isAssistant
                       ? isLatestAssistant
-                        ? "border border-indigo/25 bg-surface text-ink shadow-xs"
+                        ? "border border-indigo/25 bg-surface text-ink shadow-raised"
                         : "bg-surface/90 text-ink ring-1 ring-line/60"
                       : "bg-indigo-wash text-ink",
                   )}

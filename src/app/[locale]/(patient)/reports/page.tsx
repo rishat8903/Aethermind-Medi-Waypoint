@@ -214,7 +214,7 @@ export default function PatientReportsPage() {
   }
 
   return (
-    <main className="flex flex-col gap-6">
+    <div className="flex flex-col gap-6">
       <PageHeader
         serif
         title={t(locale, "patientReports.title")}
@@ -297,6 +297,6 @@ export default function PatientReportsPage() {
           ))}
         </div>
       )}
-    </main>
+    </div>
   );
 }

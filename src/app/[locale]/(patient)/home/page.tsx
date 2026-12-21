@@ -120,7 +120,7 @@ export default function PatientHomePage() {
         <span className="text-dense font-medium text-ink-muted">
           {me?.display_name ? `${locale === "bn" ? "স্বাগতম" : "Welcome"}, ${me.display_name}` : L("title")}
         </span>
-        <GuideTourButton steps={PATIENT_DASHBOARD_TOUR} />
+        <GuideTourButton steps={PATIENT_DASHBOARD_TOUR} label={locale === "bn" ? "গাইড ট্যুর" : "Guide Tour"} />
       </div>
       <div className="grid gap-5 lg:grid-cols-12">
         <Tile

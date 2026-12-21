@@ -12,8 +12,8 @@ export function Mark({ className = "size-6", tile = false }: { className?: strin
 
 export function Wordmark({ className }: { className?: string }) {
   return (
-    <span className={`inline-flex items-center gap-2 font-sans text-subheading font-semibold text-ink ${className ?? ""}`}>
-      <Mark />
+    <span className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap font-sans text-dense font-semibold text-ink sm:gap-2 sm:text-subheading ${className ?? ""}`}>
+      <Mark className="size-5 shrink-0 sm:size-6" />
       <span>Medi Waypoint</span>
     </span>
   );

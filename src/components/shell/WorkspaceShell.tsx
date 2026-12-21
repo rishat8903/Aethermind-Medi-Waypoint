@@ -56,8 +56,8 @@ function SidebarContent({ me, locale, area, onNavigate }: { me: UserMe; locale: 
   );
 
   return (
-    <div className="flex h-full flex-col gap-5 bg-brand p-4 text-brand-foreground">
-      <div className="flex items-center gap-2.5 px-2 pt-1">
+    <div className="flex min-h-full flex-col gap-4 overflow-y-auto bg-brand p-4 text-brand-foreground">
+      <div className="flex items-center gap-2.5 pe-10 ps-2 pt-1">
         <Mark tile />
         <p className="m-0 text-dense font-semibold">{facilityName(me, locale)}</p>
       </div>
@@ -72,7 +72,7 @@ function SidebarContent({ me, locale, area, onNavigate }: { me: UserMe; locale: 
           </div>
         )}
       </nav>
-      <div data-tour="clinician-sidebar-footer" className="flex flex-col gap-2.5 border-t border-surface/15 pt-3.5">
+      <div data-tour="clinician-sidebar-footer" className="flex shrink-0 flex-col gap-2.5 border-t border-surface/15 pt-3.5 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
         <LanguageSwitch locale={locale} variant="on-brand" size="sm" fullWidth onChange={() => onNavigate?.()} />
         {area === "clinical" && me.roles.includes("clinician") && (
           <Link
@@ -90,10 +90,22 @@ function SidebarContent({ me, locale, area, onNavigate }: { me: UserMe; locale: 
             {t(locale, "nav.profile")}
           </Link>
         )}
-        <Link href={`/${locale}/notifications`} onClick={onNavigate} className="flex min-h-11 items-center gap-3 rounded-pill px-4 text-dense text-brand-foreground/90 no-underline transition-colors hover:bg-indigo/70 hover:text-surface">
-          <Bell aria-hidden className="size-5" />
-          {t(locale, "nav.notifications")}
-        </Link>
+        {area === "clinical" && (
+          <Link
+            href={`/${locale}/clinical-notifications`}
+            onClick={onNavigate}
+            aria-current={current("/clinical-notifications") ? "page" : undefined}
+            className={cn(
+              "flex min-h-11 items-center gap-3 rounded-pill px-4 text-dense no-underline transition-colors",
+              current("/clinical-notifications")
+                ? "bg-indigo font-semibold text-surface"
+                : "text-brand-foreground/90 hover:bg-indigo/70 hover:text-surface",
+            )}
+          >
+            <Bell aria-hidden className="size-5" />
+            {t(locale, "nav.notifications")}
+          </Link>
+        )}
         <p className="m-0 px-3 text-caption">
           {me.display_name}
           <span className="block opacity-80">{roleLabel(me, locale)}</span>
@@ -158,7 +170,7 @@ export function WorkspaceShell({ me, area, children }: { me: UserMe; area: Works
                 <Menu aria-hidden className="size-5" />
               </Button>
             </DialogTrigger>
-            <SheetContent side="right" title={t(locale, "shell.menu")} closeLabel={t(locale, "common.close")} className="p-0">
+            <SheetContent side="right" variant="brand" title={t(locale, "shell.menu")} closeLabel={t(locale, "common.close")} className="p-0">
               <SidebarContent me={me} locale={locale} area={area} onNavigate={() => setOpen(false)} />
             </SheetContent>
           </Dialog>
@@ -187,7 +199,7 @@ export function WorkspaceShell({ me, area, children }: { me: UserMe; area: Works
             />
           </div>
         </header>
-        <main id="main" className="min-w-0 flex-1 p-4 lg:p-6">
+        <main id="main" className={cn("min-w-0 flex-1 p-4 lg:p-6", area === "clinical" && "pb-28 lg:pb-24")}>
           {children}
         </main>
         {area === "clinical" && <MusaidAiWidget roleArea="clinical" locale={locale} />}

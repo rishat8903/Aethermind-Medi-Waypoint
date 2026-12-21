@@ -80,7 +80,7 @@ export default function DashboardPage() {
     <div className="flex flex-col gap-4">
       <PageHeader
         title={L("title")}
-        actions={<GuideTourButton steps={DOCTOR_DASHBOARD_TOUR} />}
+        actions={<GuideTourButton steps={DOCTOR_DASHBOARD_TOUR} label={locale === "bn" ? "গাইড ট্যুর" : "Guide Tour"} />}
       />
       {loading ? (
         <Skeleton label={L("loading")} />

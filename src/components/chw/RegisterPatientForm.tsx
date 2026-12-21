@@ -177,7 +177,7 @@ export function RegisterPatientForm({ store = unifiedOfflineStore }: RegisterPat
                 </span>
                 <span
                   data-testid="patient-system-id"
-                  className="font-mono text-2xl font-bold tracking-wider text-positive"
+                  className="font-mono text-code font-bold tracking-wider text-positive"
                 >
                   {pat.system_id}
                 </span>
@@ -276,7 +276,7 @@ export function RegisterPatientForm({ store = unifiedOfflineStore }: RegisterPat
         </Field>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid items-end gap-4 sm:grid-cols-3">
         <Field label={L("sex")} required locale={locale}>
           {(p) => (
             <select

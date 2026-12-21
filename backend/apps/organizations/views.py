@@ -118,9 +118,9 @@ class AdminCapacityReportsView(views.APIView):
     def get(self, request):
         scoped_facility = _require_admin_role(request.user)
         qs = (
-            CapacityReport.objects.filter(facility=scoped_facility)
+            CapacityReport.objects.select_related("facility", "service").filter(facility=scoped_facility)
             if scoped_facility
-            else CapacityReport.objects.all()
+            else CapacityReport.objects.select_related("facility", "service").all()
         )
         return Response({"results": CapacityReportSerializer(qs.order_by("-reported_at")[:50], many=True).data, "next_cursor": None})
 

@@ -16,7 +16,7 @@ export default function NotificationsPage() {
   const notifications = asList(data);
 
   return (
-    <main className="flex flex-col gap-6">
+    <div className="flex flex-col gap-6">
       <PageHeader
         serif
         title={t(locale, "patientNotifications.title")}
@@ -55,7 +55,7 @@ export default function NotificationsPage() {
                   <div className="flex items-center gap-2">
                     <span
                       className={cn(
-                        "size-2 rounded-full",
+                        "size-2 rounded-pill",
                         isRead ? "bg-line-strong" : "bg-indigo"
                       )}
                       aria-hidden="true"
@@ -85,7 +85,7 @@ export default function NotificationsPage() {
           })}
         </ul>
       )}
-    </main>
+    </div>
   );
 }
 

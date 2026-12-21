@@ -405,7 +405,16 @@ export default function PatientChartPage() {
               </TabsContent>
               <TabsContent value="reports" className="mt-4 flex flex-col gap-4">
                 <Field label={L("upload")} help={L("uploadHelp")} error={uploadError ?? undefined} locale={locale}>
-                  {(f) => <input {...f} type="file" accept="application/pdf,image/*" disabled={upload.isPending} onChange={(e) => onFile(e.target.files?.[0])} className="text-dense" />}
+                  {(f) => (
+                    <input
+                      {...f}
+                      type="file"
+                      accept="application/pdf,image/*"
+                      disabled={upload.isPending}
+                      onChange={(e) => onFile(e.target.files?.[0])}
+                      className="block w-full cursor-pointer text-dense text-ink-muted file:me-3 file:cursor-pointer file:rounded-pill file:border file:border-indigo/40 file:bg-indigo-wash file:px-4 file:py-2 file:text-dense file:font-semibold file:text-indigo hover:file:bg-indigo hover:file:text-surface"
+                    />
+                  )}
                 </Field>
                 <QueryBoundary query={chart} locale={locale} loadingLabel={L("loading")} errorMessage={L("error")}>
                   {(c) => {

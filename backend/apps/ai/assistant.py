@@ -1375,7 +1375,7 @@ def _handle_clinical_command(user, text: str, ui_locale: str, current_path: str,
         "navigate_referrals": (f"{base}/referrals", "রেফারেল তালিকা খুলছি।" if is_bn else "Opening Referrals.", "Referrals"),
         "create_emergency_referral": (f"{base}/emergency", "অফলাইন জরুরি রেফারেল স্লিপ খুলছি।" if is_bn else "Opening Offline Emergency Referral.", "Emergency Referral"),
         "navigate_profile": (f"{base}/doctor-profile", "আপনার চিকিৎসক প্রোফাইল ও বিশেষত্ব পাতা খুলছি।" if is_bn else "Opening Clinician Profile & Specialties.", "My Profile"),
-        "navigate_notifications": (f"{base}/notifications", "নোটিফিকেশন খুলছি।" if is_bn else "Opening Notifications.", "Notifications"),
+        "navigate_notifications": (f"{base}/clinical-notifications", "নোটিফিকেশন খুলছি।" if is_bn else "Opening Notifications.", "Notifications"),
     }
     if intent in simple_clinical_nav:
         href, msg, lbl = simple_clinical_nav[intent]

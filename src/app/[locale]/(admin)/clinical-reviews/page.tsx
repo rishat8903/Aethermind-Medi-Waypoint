@@ -175,9 +175,9 @@ export default function ClinicalReviewsAdminPage() {
   }
 
   return (
-    <main className="mx-auto max-w-5xl px-4 py-6 space-y-6">
+    <div className="mx-auto max-w-5xl space-y-6">
       <header className="space-y-1">
-        <h1 className="m-0 font-serif text-title text-ink">
+        <h1 className="m-0 font-sans text-title font-semibold text-ink">
           {isBn ? "ক্লিনিক্যাল জবাবদিহিতা ও রিভিউ" : "Clinical Accountability & Reviews"}
         </h1>
         <p className="m-0 text-dense text-ink-muted">
@@ -210,6 +210,7 @@ export default function ClinicalReviewsAdminPage() {
             onChange={(e) => setFlagDoctorId(e.target.value)}
             className="min-h-11 w-full min-w-0 truncate rounded-control border border-line-strong bg-paper px-3 py-2 text-dense text-ink"
           >
+            <option value="">{isBn ? "ডাক্তার নির্বাচন করুন..." : "Select doctor…"}</option>
             {scores.map((s) => (
               <option key={s.practitioner_id} value={s.practitioner_id}>
                 {isBn && s.practitioner_name_bn ? s.practitioner_name_bn : s.practitioner_name} ({s.registration_number})
@@ -407,6 +408,6 @@ export default function ClinicalReviewsAdminPage() {
           ))}
         </div>
       </section>
-    </main>
+    </div>
   );
 }

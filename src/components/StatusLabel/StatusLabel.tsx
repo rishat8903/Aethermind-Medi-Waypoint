@@ -31,10 +31,10 @@ export function StatusLabel({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-caption font-medium",
-        stopStatus === "completed" && "border-paddy bg-paddy-wash/30 text-paddy",
+        "inline-flex items-center gap-1.5 rounded-pill border px-2.5 py-0.5 text-caption font-medium",
+        stopStatus === "completed" && "border-positive bg-positive-wash text-positive",
         stopStatus === "current" && "border-indigo bg-indigo-wash text-indigo",
-        (stopStatus === "exception" || stopStatus === "emergency") && "border-signal bg-signal-wash/30 text-signal",
+        (stopStatus === "exception" || stopStatus === "emergency") && "border-signal bg-signal-wash text-signal",
         stopStatus === "upcoming" && "border-line bg-surface text-ink-muted"
       )}
     >

@@ -56,7 +56,7 @@ export function EmergencySlip({
                 : "Reference code"}
           </span>
         </div>
-        <div className="font-mono text-2xl font-bold tracking-wider tabular-nums text-ink">{referenceCode}</div>
+        <div className="font-mono text-code font-bold tracking-wider tabular-nums text-ink">{referenceCode}</div>
       </header>
 
       <dl className="m-0 mt-4 flex flex-col gap-3">
