@@ -16,7 +16,7 @@ from apps.directory.views import (AreaListView, FacilityDiscoveryView, Practitio
 
 extend_schema_view(
     get=extend_schema(
-        summary='AreaListView',
+        summary='Area list',
         description='**Account to use:** any signed-in account (patient, doctor, staff or admin). Results are scoped to the caller.',
         responses={200: AreaSerializer(many=True), **errors(400)},
         parameters=[OpenApiParameter('level', str, OpenApiParameter.QUERY, required=False), OpenApiParameter('parent', str, OpenApiParameter.QUERY, required=False)],
@@ -33,7 +33,7 @@ extend_schema_view(
 
 extend_schema_view(
     get=extend_schema(
-        summary='SpecialtyListView',
+        summary='Specialty list',
         description='**Account to use:** any signed-in account (patient, doctor, staff or admin). Results are scoped to the caller.',
         responses={200: SpecialtySerializer(many=True), **errors()},
         examples=[
@@ -47,7 +47,7 @@ extend_schema_view(
 
 extend_schema_view(
     get=extend_schema(
-        summary='FacilityDiscoveryView',
+        summary='Facility discovery',
         description='**Account to use:** any signed-in account (patient, doctor, staff or admin). Results are scoped to the caller.',
         responses={200: inline_serializer(name='FacilityDiscoveryGetPage', fields={
         'results': FacilityDirectorySerializer(many=True),
@@ -86,7 +86,7 @@ extend_schema_view(
 
 extend_schema_view(
     get=extend_schema(
-        summary='PractitionerDiscoveryView',
+        summary='Practitioner discovery',
         description='**Account to use:** any signed-in account (patient, doctor, staff or admin). Results are scoped to the caller.',
         responses={200: inline_serializer(name='PractitionerDiscoveryGetPage', fields={
         'results': PractitionerDirectorySerializer(many=True),

@@ -18,7 +18,7 @@ from apps.referrals.views import (EmergencyReferralView, PartialReferralIntakeVi
 
 extend_schema_view(
     post=extend_schema(
-        summary='EmergencyReferralView',
+        summary='Emergency referral',
         description='**Account to use:** any signed-in account; the view checks access for each record.',
         request=EmergencyReferralCreateSerializer,
         responses={201: ReferralSerializer, **errors(400, 401, 403)},
@@ -150,7 +150,7 @@ extend_schema_view(
 
 extend_schema_view(
     get=extend_schema(
-        summary='ReferralByReferenceView',
+        summary='Referral by reference',
         description='**Account to use:** any signed-in account; the view checks access for each record.',
         responses={200: ReferralSerializer, **errors(401, 403, 404)},
         examples=[
@@ -255,7 +255,7 @@ extend_schema_view(
 
 extend_schema_view(
     get=extend_schema(
-        summary='ReferralListCreateView',
+        summary='Get: referral list create',
         description='**Account to use:** any signed-in account (patient, doctor, staff or admin). Results are scoped to the caller.',
         responses={200: inline_serializer(name='ReferralListCreateGetPage', fields={
         'results': ReferralSerializer(many=True),
@@ -267,7 +267,7 @@ extend_schema_view(
         ],
     ),
     post=extend_schema(
-        summary='ReferralListCreateView',
+        summary='Create: referral list create',
         description='**Account to use:** any signed-in account (patient, doctor, staff or admin). Results are scoped to the caller.',
         request=ReferralCreateSerializer,
         responses={200: ReferralSerializer, **errors(400, 401, 403)},
@@ -329,7 +329,7 @@ extend_schema_view(
 
 extend_schema_view(
     get=extend_schema(
-        summary='ReferralDetailView',
+        summary='Get: referral detail',
         description='**Account to use:** any signed-in account; the view checks access for each record.',
         responses={200: ReferralSerializer, **errors(401, 403, 404)},
         examples=[
@@ -376,7 +376,7 @@ extend_schema_view(
         ],
     ),
     patch=extend_schema(
-        summary='ReferralDetailView',
+        summary='Update: referral detail',
         description='**Account to use:** any signed-in account; the view checks access for each record.',
         request=ReferralUpdateSerializer,
         responses={200: ReferralSerializer, **errors(400, 401, 403, 404)},
@@ -428,7 +428,7 @@ extend_schema_view(
 
 extend_schema_view(
     post=extend_schema(
-        summary='ReferralActionView',
+        summary='Referral action',
         description='**Account to use:** any signed-in account; the view checks access for each record.',
         request=ReferralActionSerializer,
         responses={200: ReferralSerializer, **errors(400, 401, 403, 404)},

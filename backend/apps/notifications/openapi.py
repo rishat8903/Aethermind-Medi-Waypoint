@@ -13,7 +13,7 @@ from apps.notifications.views import (NotificationListView, NotificationReadView
 
 extend_schema_view(
     get=extend_schema(
-        summary='NotificationListView',
+        summary='Notification list',
         description='**Account to use:** any signed-in account (patient, doctor, staff or admin). Results are scoped to the caller.',
         responses={200: inline_serializer(name='NotificationListGetPage', fields={
         'results': NotificationSerializer(many=True),
@@ -28,7 +28,7 @@ extend_schema_view(
 
 extend_schema_view(
     post=extend_schema(
-        summary='NotificationReadView',
+        summary='Notification read',
         description='**Account to use:** any signed-in account; the view checks access for each record.',
         request=None,
         responses={200: NotificationSerializer, **errors(401, 403, 404)},

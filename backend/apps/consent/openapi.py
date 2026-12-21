@@ -15,7 +15,7 @@ from apps.consent.views import (ConsentRequestDetailView, GrantConsentRequestVie
 
 extend_schema_view(
     get=extend_schema(
-        summary='PatientConsentsView',
+        summary='Patient consents',
         description='**Account to use:** any signed-in account (patient, doctor, staff or admin). Results are scoped to the caller.',
         responses={200: inline_serializer(name='PatientConsentsGetResponse', fields={
         'consents': ConsentSerializer(many=True),
@@ -29,7 +29,7 @@ extend_schema_view(
 
 extend_schema_view(
     get=extend_schema(
-        summary='ConsentRequestDetailView',
+        summary='Consent request detail',
         description='**Account to use:** patient.',
         responses={200: ConsentRequestSerializer, **errors(401, 403, 404)},
         examples=[
@@ -40,7 +40,7 @@ extend_schema_view(
 
 extend_schema_view(
     post=extend_schema(
-        summary='GrantConsentRequestView',
+        summary='Grant consent request',
         description='**Account to use:** any signed-in account; the view checks access for each record.',
         request=None,
         responses={200: ConsentSerializer, **errors(401, 403, 404)},
@@ -69,7 +69,7 @@ extend_schema_view(
 
 extend_schema_view(
     post=extend_schema(
-        summary='RefuseConsentRequestView',
+        summary='Refuse consent request',
         description='**Account to use:** any signed-in account; the view checks access for each record.',
         request=None,
         responses={200: ConsentRequestSerializer, **errors(401, 403, 404)},
@@ -81,7 +81,7 @@ extend_schema_view(
 
 extend_schema_view(
     post=extend_schema(
-        summary='RevokeConsentView',
+        summary='Revoke consent',
         description='**Account to use:** any signed-in account; the view checks access for each record.',
         request=None,
         responses={200: ConsentSerializer, **errors(401, 403, 404)},

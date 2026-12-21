@@ -12,8 +12,8 @@ from apps.billing.views import (BillingWebhookView, PatientSubscriptionCancelVie
 
 extend_schema_view(
     post=extend_schema(
-        summary='PatientSubscriptionCancelView',
-        description='**Account to use:** any signed-in account; the view checks access for each record.\n\nHand-written example (not captured from a live call).',
+        summary='Patient subscription cancel',
+        description='**Account to use:** patient.\n\nHand-written example (not captured from a live call).',
         request=None,
         responses={200: inline_serializer(name='PatientSubscriptionCancelPostResponse', fields={
         'id': serializers.UUIDField(),
@@ -22,9 +22,9 @@ extend_schema_view(
         'currency': serializers.CharField(),
         'status': serializers.CharField(),
         'cancel_at_period_end': serializers.BooleanField(),
-        'starts_at': serializers.JSONField(allow_null=True),
-        'ends_at': serializers.JSONField(allow_null=True),
-        'cancelled_at': serializers.JSONField(allow_null=True),
+        'starts_at': serializers.DateTimeField(allow_null=True),
+        'ends_at': serializers.DateTimeField(allow_null=True),
+        'cancelled_at': serializers.DateTimeField(allow_null=True),
     }), **errors(401, 403, 404)},
         examples=[
             OpenApiExample('Response 200', value={'id': '3fa85f64-5717-4562-b3fc-2c963f66afa6',
@@ -42,7 +42,7 @@ extend_schema_view(
 
 extend_schema_view(
     post=extend_schema(
-        summary='BillingWebhookView',
+        summary='Billing webhook',
         description='**Account to use:** none, this endpoint is public.\n\nHand-written example (not captured from a live call). Called by the payment provider, not by people. Repeated events return {"status": "duplicate_ignored"}.',
         request=inline_serializer(name='BillingWebhookPostRequest', fields={
         'event_id': serializers.CharField(),
@@ -70,7 +70,7 @@ extend_schema_view(
 
 extend_schema_view(
     get=extend_schema(
-        summary='PlanListView',
+        summary='Plan list',
         description='**Account to use:** any signed-in account (patient, doctor, staff or admin). Results are scoped to the caller.',
         responses={200: inline_serializer(name='PlanListGetResponse', fields={
         'results': serializers.ListField(child=serializers.JSONField()),
@@ -83,7 +83,7 @@ extend_schema_view(
 
 extend_schema_view(
     get=extend_schema(
-        summary='PatientSubscriptionListCreateView',
+        summary='Get: patient subscription list create',
         description='**Account to use:** patient (checked against the seed accounts).',
         responses={200: inline_serializer(name='PatientSubscriptionListCreateGetResponse', fields={
         'has_active_plus': serializers.BooleanField(),
@@ -94,7 +94,7 @@ extend_schema_view(
         ],
     ),
     post=extend_schema(
-        summary='PatientSubscriptionListCreateView',
+        summary='Create: patient subscription list create',
         description='**Account to use:** patient (checked against the seed accounts).\n\nHand-written example (not captured from a live call). Starts a payment order; send an Idempotency-Key header.',
         request=inline_serializer(name='PatientSubscriptionListCreatePostRequest', fields={
         'plan_code': serializers.CharField(),
@@ -107,9 +107,9 @@ extend_schema_view(
         'currency': serializers.CharField(),
         'status': serializers.CharField(),
         'cancel_at_period_end': serializers.BooleanField(),
-        'starts_at': serializers.JSONField(allow_null=True),
-        'ends_at': serializers.JSONField(allow_null=True),
-        'cancelled_at': serializers.JSONField(allow_null=True),
+        'starts_at': serializers.DateTimeField(allow_null=True),
+        'ends_at': serializers.DateTimeField(allow_null=True),
+        'cancelled_at': serializers.DateTimeField(allow_null=True),
     }),
         'order_id': serializers.UUIDField(),
         'amount_bdt': serializers.IntegerField(),

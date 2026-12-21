@@ -15,7 +15,7 @@ from apps.emergency_dept.views import (EDVisitActionView, EDVisitDetailView, EDV
 
 extend_schema_view(
     get=extend_schema(
-        summary='EDVisitListCreateView',
+        summary='Get: e d visit list create',
         description='**Account to use:** any signed-in account (patient, doctor, staff or admin). Results are scoped to the caller.',
         responses={200: inline_serializer(name='EDVisitListCreateGetResponse', fields={
         'results': EDVisitSerializer(many=True),
@@ -27,7 +27,7 @@ extend_schema_view(
         ],
     ),
     post=extend_schema(
-        summary='EDVisitListCreateView',
+        summary='Create: e d visit list create',
         description='**Account to use:** any signed-in account (patient, doctor, staff or admin). Results are scoped to the caller.',
         request=EDVisitCreateSerializer,
         responses={201: EDVisitSerializer, **errors(400, 401, 403)},
@@ -49,7 +49,7 @@ extend_schema_view(
 
 extend_schema_view(
     get=extend_schema(
-        summary='EDVisitDetailView',
+        summary='E d visit detail',
         description='**Account to use:** any signed-in account (patient, doctor, staff or admin). Results are scoped to the caller.',
         responses={200: EDVisitSerializer, **errors(401, 403, 404)},
         examples=[
@@ -85,7 +85,7 @@ extend_schema_view(
 
 extend_schema_view(
     post=extend_schema(
-        summary='EDVisitActionView',
+        summary='E d visit action',
         description='**Account to use:** any signed-in account; the view checks access for each record.',
         request=EDVisitActionSerializer,
         responses={200: EDVisitSerializer, **errors(400, 401, 403, 404)},

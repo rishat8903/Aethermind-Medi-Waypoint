@@ -35,7 +35,7 @@ extend_schema_view(
 
 extend_schema_view(
     patch=extend_schema(
-        summary='Authenticated patient edits their own review. Doctors and other users cannot edit or delete.',
+        summary='Update: patient review detail',
         description='**Account to use:** any signed-in account; the view checks access for each record.',
         request=UpdatePatientReviewSerializer,
         responses={200: MyPatientReviewSerializer, **errors(400, 401, 403, 404)},
@@ -45,7 +45,7 @@ extend_schema_view(
         ],
     ),
     delete=extend_schema(
-        summary='Authenticated patient edits their own review. Doctors and other users cannot edit or delete.',
+        summary='Delete: patient review detail',
         description='**Account to use:** any signed-in account; the view checks access for each record.\n\nAlways refused: patient reviews cannot be deleted. Returns 403.',
         responses={**errors(401, 403, 404)},
     ),
@@ -69,7 +69,7 @@ extend_schema_view(
 
 extend_schema_view(
     get=extend_schema(
-        summary='Authorized clinical reviewers list and flag suspected referral misconduct cases.',
+        summary='Get: admin clinical review list create',
         description='**Account to use:** admin (checked against the seed accounts).',
         responses={200: inline_serializer(name='AdminClinicalReviewListCreateGetResponse', fields={
         'results': ClinicalReviewCaseSerializer(many=True),
@@ -80,7 +80,7 @@ extend_schema_view(
         ],
     ),
     post=extend_schema(
-        summary='Authorized clinical reviewers list and flag suspected referral misconduct cases.',
+        summary='Create: admin clinical review list create',
         description='**Account to use:** admin (checked against the seed accounts).',
         request=FlagClinicalReviewSerializer,
         responses={201: ClinicalReviewCaseSerializer, **errors(400, 401, 403)},

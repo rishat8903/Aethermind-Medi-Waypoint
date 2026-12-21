@@ -14,7 +14,7 @@ from apps.triage.admin_views import (AdminAgentSettingsView, AdminCallActionView
 
 extend_schema_view(
     get=extend_schema(
-        summary='AdminOverviewView',
+        summary='Admin overview',
         description='**Account to use:** admin (checked against the seed accounts).',
         responses={200: inline_serializer(name='AdminOverviewGetResponse', fields={
         'live': serializers.IntegerField(),
@@ -37,7 +37,7 @@ extend_schema_view(
         'needs_human': serializers.BooleanField(),
         'handoff_reason': serializers.CharField(),
         'claimed_by': serializers.JSONField(allow_null=True),
-        'resolved_at': serializers.JSONField(allow_null=True),
+        'resolved_at': serializers.DateTimeField(allow_null=True),
         'restricted': serializers.BooleanField(),
     })),
     }), **errors(401, 403)},
@@ -65,7 +65,7 @@ extend_schema_view(
 
 extend_schema_view(
     get=extend_schema(
-        summary='AdminCallsListView',
+        summary='Admin calls list',
         description='**Account to use:** admin (checked against the seed accounts).',
         responses={200: inline_serializer(name='AdminCallsListGetResponse', fields={
         'results': serializers.ListField(child=inline_serializer(name='AdminCallsListGetResultsItem', fields={
@@ -79,7 +79,7 @@ extend_schema_view(
         'needs_human': serializers.BooleanField(),
         'handoff_reason': serializers.CharField(),
         'claimed_by': serializers.JSONField(allow_null=True),
-        'resolved_at': serializers.JSONField(allow_null=True),
+        'resolved_at': serializers.DateTimeField(allow_null=True),
         'restricted': serializers.BooleanField(),
     })),
     }), **errors(400, 401, 403)},
@@ -103,7 +103,7 @@ extend_schema_view(
 
 extend_schema_view(
     get=extend_schema(
-        summary='AdminCallDetailView',
+        summary='Admin call detail',
         description='**Account to use:** admin (checked against the seed accounts).',
         responses={200: inline_serializer(name='AdminCallDetailGetResponse', fields={
         'id': serializers.UUIDField(),
@@ -116,7 +116,7 @@ extend_schema_view(
         'needs_human': serializers.BooleanField(),
         'handoff_reason': serializers.CharField(),
         'claimed_by': serializers.JSONField(allow_null=True),
-        'resolved_at': serializers.JSONField(allow_null=True),
+        'resolved_at': serializers.DateTimeField(allow_null=True),
         'restricted': serializers.BooleanField(),
         'staff_summary': serializers.CharField(),
         'voice_stack': serializers.DictField(),
@@ -166,7 +166,7 @@ extend_schema_view(
 
 extend_schema_view(
     post=extend_schema(
-        summary='AdminCallActionView',
+        summary='Admin call action',
         description='**Account to use:** any signed-in account; the view checks access for each record.\n\nReturns the call row, same shape as the items of GET /api/v1/triage/admin/calls.',
         request=None,
         responses={200: inline_serializer(name='AdminCallActionPostResponse', fields={
@@ -180,7 +180,7 @@ extend_schema_view(
         'needs_human': serializers.BooleanField(),
         'handoff_reason': serializers.CharField(),
         'claimed_by': serializers.JSONField(allow_null=True),
-        'resolved_at': serializers.JSONField(allow_null=True),
+        'resolved_at': serializers.DateTimeField(allow_null=True),
         'restricted': serializers.BooleanField(),
     }), **errors(401, 403, 404)},
         examples=[
@@ -202,7 +202,7 @@ extend_schema_view(
 
 extend_schema_view(
     get=extend_schema(
-        summary='AdminCallRecordingView',
+        summary='Admin call recording',
         description='**Account to use:** any signed-in account; the view checks access for each record.\n\nAudio file (wav, mp3 or ogg). Supports Range requests (206). The seed calls have no recordings, so this returns 404 locally.',
         responses={(200, 'audio/mpeg'): OpenApiTypes.BINARY, (206, 'audio/mpeg'): OpenApiTypes.BINARY, **errors(401, 403, 404)},
     ),
@@ -210,7 +210,7 @@ extend_schema_view(
 
 extend_schema_view(
     get=extend_schema(
-        summary='PublicAgentSettingsView',
+        summary='Public agent settings',
         description='**Account to use:** any signed-in account (patient, doctor, staff or admin). Results are scoped to the caller.',
         responses={200: inline_serializer(name='PublicAgentSettingsGetResponse', fields={
         'service_name': serializers.CharField(),
@@ -235,7 +235,7 @@ extend_schema_view(
 
 extend_schema_view(
     get=extend_schema(
-        summary='AdminAgentSettingsView',
+        summary='Get: admin agent settings',
         description='**Account to use:** admin (checked against the seed accounts).',
         responses={200: AgentSettingsUpdateSerializer, **errors(401, 403)},
         examples=[
@@ -251,7 +251,7 @@ extend_schema_view(
         ],
     ),
     patch=extend_schema(
-        summary='AdminAgentSettingsView',
+        summary='Update: admin agent settings',
         description='**Account to use:** admin (checked against the seed accounts).',
         request=AgentSettingsUpdateSerializer,
         responses={200: AgentSettingsUpdateSerializer, **errors(400, 401, 403)},

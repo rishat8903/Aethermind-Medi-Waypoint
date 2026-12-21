@@ -19,7 +19,7 @@ from apps.wellness.views import (MealEntryDetailView, MealEntryListCreateView, P
 
 extend_schema_view(
     get=extend_schema(
-        summary='WellnessProfileView',
+        summary='Get: wellness profile',
         description='**Account to use:** patient (checked against the seed accounts).',
         responses={200: WellnessProfileSerializer, **errors(401, 403)},
         examples=[
@@ -36,7 +36,7 @@ extend_schema_view(
         ],
     ),
     put=extend_schema(
-        summary='WellnessProfileView',
+        summary='Replace: wellness profile',
         description='**Account to use:** patient (checked against the seed accounts).',
         request=WellnessProfileWriteSerializer,
         responses={200: WellnessProfileSerializer, **errors(400, 401, 403)},
@@ -55,7 +55,7 @@ extend_schema_view(
         ],
     ),
     delete=extend_schema(
-        summary='WellnessProfileView',
+        summary='Delete: wellness profile',
         description='**Account to use:** patient (checked against the seed accounts).',
         responses={200: inline_serializer(name='WellnessProfileDeleteResponse', fields={
         'status': serializers.CharField(),
@@ -68,7 +68,7 @@ extend_schema_view(
 
 extend_schema_view(
     get=extend_schema(
-        summary='WellnessCheckInListCreateView',
+        summary='Get: wellness check in list create',
         description='**Account to use:** patient (checked against the seed accounts).',
         responses={200: inline_serializer(name='WellnessCheckInListCreateGetResponse', fields={
         'profile': WellnessProfileSerializer,
@@ -89,7 +89,7 @@ extend_schema_view(
         ],
     ),
     post=extend_schema(
-        summary='WellnessCheckInListCreateView',
+        summary='Create: wellness check in list create',
         description='**Account to use:** patient (checked against the seed accounts).',
         request=WellnessCheckInWriteSerializer,
         responses={200: WellnessCheckInSerializer, **errors(400, 401, 403)},
@@ -107,16 +107,16 @@ extend_schema_view(
 
 extend_schema_view(
     get=extend_schema(
-        summary='WellnessCheckInDetailView',
-        description='**Account to use:** any signed-in account; the view checks access for each record.',
+        summary='Get: wellness check in detail',
+        description='**Account to use:** patient.',
         responses={200: WellnessCheckInSerializer, **errors(401, 403, 404)},
         examples=[
             OpenApiExample('Response 200', value=[], response_only=True, status_codes=['200']),
         ],
     ),
     patch=extend_schema(
-        summary='WellnessCheckInDetailView',
-        description='**Account to use:** any signed-in account; the view checks access for each record.',
+        summary='Update: wellness check in detail',
+        description='**Account to use:** patient.',
         request=WellnessCheckInWriteSerializer,
         responses={200: WellnessCheckInSerializer, **errors(400, 401, 403, 404)},
         examples=[
@@ -130,15 +130,15 @@ extend_schema_view(
         ],
     ),
     delete=extend_schema(
-        summary='WellnessCheckInDetailView',
-        description='**Account to use:** any signed-in account; the view checks access for each record.',
+        summary='Delete: wellness check in detail',
+        description='**Account to use:** patient.',
         responses={204: None, **errors(401, 403, 404)},
     ),
 )(WellnessCheckInDetailView)
 
 extend_schema_view(
     get=extend_schema(
-        summary='WellnessWeeklySummaryView',
+        summary='Wellness weekly summary',
         description='**Account to use:** patient (checked against the seed accounts).',
         responses={200: inline_serializer(name='WellnessWeeklySummaryGetResponse', fields={
         'start_date': serializers.DateField(),
@@ -173,7 +173,7 @@ extend_schema_view(
 
 extend_schema_view(
     get=extend_schema(
-        summary='MealEntryListCreateView',
+        summary='Get: meal entry list create',
         description='**Account to use:** patient (checked against the seed accounts).',
         responses={200: inline_serializer(name='MealEntryListCreateGetResponse', fields={
         'results': MealEntrySerializer(many=True),
@@ -183,7 +183,7 @@ extend_schema_view(
         ],
     ),
     post=extend_schema(
-        summary='MealEntryListCreateView',
+        summary='Create: meal entry list create',
         description='**Account to use:** patient (checked against the seed accounts).',
         request=MealEntryWriteSerializer,
         responses={201: MealEntrySerializer, **errors(400, 401, 403)},
@@ -201,8 +201,8 @@ extend_schema_view(
 
 extend_schema_view(
     patch=extend_schema(
-        summary='MealEntryDetailView',
-        description='**Account to use:** any signed-in account; the view checks access for each record.',
+        summary='Update: meal entry detail',
+        description='**Account to use:** patient.',
         request=MealEntryWriteSerializer,
         responses={200: MealEntrySerializer, **errors(400, 401, 403, 404)},
         examples=[
@@ -216,15 +216,15 @@ extend_schema_view(
         ],
     ),
     delete=extend_schema(
-        summary='MealEntryDetailView',
-        description='**Account to use:** any signed-in account; the view checks access for each record.',
+        summary='Delete: meal entry detail',
+        description='**Account to use:** patient.',
         responses={204: None, **errors(401, 403, 404)},
     ),
 )(MealEntryDetailView)
 
 extend_schema_view(
     get=extend_schema(
-        summary='WellnessShareListCreateView',
+        summary='Get: wellness share list create',
         description='**Account to use:** patient (checked against the seed accounts).',
         responses={200: inline_serializer(name='WellnessShareListCreateGetResponse', fields={
         'results': serializers.ListField(child=serializers.JSONField()),
@@ -234,7 +234,7 @@ extend_schema_view(
         ],
     ),
     post=extend_schema(
-        summary='WellnessShareListCreateView',
+        summary='Create: wellness share list create',
         description='**Account to use:** patient (checked against the seed accounts).\n\nHand-written example (not captured from a live call).',
         request=inline_serializer(name='WellnessShareListCreatePostRequest', fields={
         'practitioner_id': serializers.UUIDField(),
@@ -248,7 +248,7 @@ extend_schema_view(
         'include_summary': serializers.BooleanField(),
         'include_meals': serializers.BooleanField(),
         'expires_at': serializers.DateTimeField(),
-        'revoked_at': serializers.JSONField(allow_null=True),
+        'revoked_at': serializers.DateTimeField(allow_null=True),
         'created_at': serializers.DateTimeField(),
     }), **errors(400, 401, 403)},
         examples=[
@@ -269,8 +269,8 @@ extend_schema_view(
 
 extend_schema_view(
     post=extend_schema(
-        summary='WellnessShareRevokeView',
-        description='**Account to use:** any signed-in account; the view checks access for each record.\n\nHand-written example (not captured from a live call).',
+        summary='Wellness share revoke',
+        description='**Account to use:** patient.\n\nHand-written example (not captured from a live call).',
         request=None,
         responses={200: inline_serializer(name='WellnessShareRevokePostResponse', fields={
         'id': serializers.UUIDField(),
@@ -297,7 +297,7 @@ extend_schema_view(
 
 extend_schema_view(
     get=extend_schema(
-        summary='WellnessSharePreviewView',
+        summary='Wellness share preview',
         description='**Account to use:** doctor (clinician).',
         responses={200: inline_serializer(name='WellnessSharePreviewGetResponse', fields={
         'share_id': serializers.UUIDField(),
@@ -316,7 +316,7 @@ extend_schema_view(
 
 extend_schema_view(
     get=extend_schema(
-        summary='ProfessionalWellnessPlanListCreateView',
+        summary='Get: professional wellness plan list create',
         description='**Account to use:** patient (checked against the seed accounts).',
         responses={200: inline_serializer(name='ProfessionalWellnessPlanListCreateGetResponse', fields={
         'results': serializers.ListField(child=serializers.JSONField()),
@@ -326,7 +326,7 @@ extend_schema_view(
         ],
     ),
     post=extend_schema(
-        summary='ProfessionalWellnessPlanListCreateView',
+        summary='Create: professional wellness plan list create',
         description='**Account to use:** patient (checked against the seed accounts).\n\nHand-written example (not captured from a live call).',
         request=inline_serializer(name='ProfessionalWellnessPlanListCreatePostRequest', fields={
         'patient_id': serializers.UUIDField(),
@@ -340,7 +340,7 @@ extend_schema_view(
         'title': serializers.CharField(),
         'guidance': serializers.CharField(),
         'review_status': serializers.CharField(),
-        'published_at': serializers.JSONField(allow_null=True),
+        'published_at': serializers.DateTimeField(allow_null=True),
     }), **errors(400, 401, 403)},
         examples=[
             OpenApiExample('Response 201', value={'id': '3fa85f64-5717-4562-b3fc-2c963f66afa6',
@@ -360,7 +360,7 @@ extend_schema_view(
 extend_schema_view(
     post=extend_schema(
         summary='Re-evaluate the short conversation without storing transcripts or creating clinical sessions.',
-        description='**Account to use:** any signed-in account; the view checks access for each record.',
+        description='**Account to use:** patient.',
         request=AuditAnswers,
         responses={200: inline_serializer(name='WellnessAuditPostResponse', fields={
         'reply': serializers.JSONField(),

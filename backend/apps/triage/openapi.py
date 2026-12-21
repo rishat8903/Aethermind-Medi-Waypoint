@@ -416,7 +416,7 @@ extend_schema_view(
 
 extend_schema_view(
     post=extend_schema(
-        summary='TriageSummaryConfirmView',
+        summary='Triage summary confirm',
         description='**Account to use:** none, this endpoint is public.',
         request=SummaryConfirmSerializer,
         responses={200: TriageSessionSerializer, **errors(400, 404)},
@@ -787,7 +787,7 @@ extend_schema_view(
 
 extend_schema_view(
     post=extend_schema(
-        summary='TriageEndView',
+        summary='Triage end',
         description='**Account to use:** none, this endpoint is public.',
         request=None,
         responses={200: TriageSessionSerializer, **errors(404)},
@@ -972,7 +972,7 @@ extend_schema_view(
 
 extend_schema_view(
     post=extend_schema(
-        summary='Issue short-lived single-session provider credentials with random session_ref only (MASTERPLAN §6.3, SECURITY §8.1, Q-05).',
+        summary='Issue short-lived single-session provider credentials with random session_ref only (MASTERPLAN §6.3, SECURITY §8.1, Q-05',
         description='**Account to use:** none, this endpoint is public.\n\nHand-written example (not captured from a live call). Provider-specific extra keys may be added.',
         request=None,
         responses={200: inline_serializer(name='TriageVoiceCredentialsPostResponse', fields={
@@ -1029,7 +1029,7 @@ extend_schema_view(
 
 extend_schema_view(
     get=extend_schema(
-        summary="GET /triage/sessions: authenticated patient's own sessions (resolves G-6).",
+        summary='Get: triage session create',
         description='**Account to use:** any signed-in account (patient, doctor, staff or admin). Results are scoped to the caller.',
         responses={200: inline_serializer(name='TriageSessionCreateGetPage', fields={
         'results': TriageSessionSerializer(many=True),
@@ -1261,7 +1261,7 @@ extend_schema_view(
         ],
     ),
     post=extend_schema(
-        summary="GET /triage/sessions: authenticated patient's own sessions (resolves G-6).",
+        summary='Create: triage session create',
         description='**Account to use:** any signed-in account (patient, doctor, staff or admin). Results are scoped to the caller.',
         request=TriageSessionCreateSerializer,
         responses={201: TriageSessionSerializer, **errors(400)},
@@ -1447,7 +1447,7 @@ extend_schema_view(
 
 extend_schema_view(
     get=extend_schema(
-        summary='TriageSessionDetailView',
+        summary='Triage session detail',
         description='**Account to use:** patient, doctor, staff (checked against the seed accounts).',
         responses={200: TriageSessionSerializer, **errors(404)},
         examples=[
@@ -1631,7 +1631,7 @@ extend_schema_view(
 
 extend_schema_view(
     post=extend_schema(
-        summary='TriageTurnCreateView',
+        summary='Triage turn create',
         description='**Account to use:** none, this endpoint is public.\n\nHand-written example (not captured from a live call). The reply comes from the triage engine (may call the LLM).',
         request=TurnCreateSerializer,
         responses={200: inline_serializer(name='TriageTurnCreatePostResponse', fields={

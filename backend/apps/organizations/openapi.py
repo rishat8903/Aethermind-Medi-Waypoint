@@ -20,7 +20,7 @@ from apps.organizations.views import (AccessRequestCreateView, AdminAccessReques
 
 extend_schema_view(
     get=extend_schema(
-        summary='AdminCapacityReportsView',
+        summary='Admin capacity reports',
         description='**Account to use:** admin (checked against the seed accounts).',
         responses={200: inline_serializer(name='AdminCapacityReportsGetResponse', fields={
         'results': CapacityReportSerializer(many=True),
@@ -65,7 +65,7 @@ extend_schema_view(
 
 extend_schema_view(
     get=extend_schema(
-        summary='AdminStaffView',
+        summary='Get: admin staff',
         description='**Account to use:** admin (checked against the seed accounts).',
         responses={200: inline_serializer(name='AdminStaffGetResponse', fields={
         'results': serializers.ListField(child=inline_serializer(name='AdminStaffGetResultsItem', fields={
@@ -105,7 +105,7 @@ extend_schema_view(
         ],
     ),
     post=extend_schema(
-        summary='AdminStaffView',
+        summary='Create: admin staff',
         description='**Account to use:** admin (checked against the seed accounts).\n\nHand-written example (not captured from a live call). One-time secrets (temporary_password, totp_uri) are returned here only.',
         request=StaffCreateSerializer,
         responses={201: inline_serializer(name='AdminStaffPostResponse', fields={
@@ -156,7 +156,7 @@ extend_schema_view(
 
 extend_schema_view(
     patch=extend_schema(
-        summary='AdminStaffDetailView',
+        summary='Admin staff detail',
         description='**Account to use:** any signed-in account; the view checks access for each record.\n\nHand-written example (not captured from a live call).',
         request=StaffUpdateSerializer,
         responses={200: inline_serializer(name='AdminStaffDetailPatchResponse', fields={
@@ -362,7 +362,7 @@ extend_schema_view(
 
 extend_schema_view(
     get=extend_schema(
-        summary='AdminFacilitiesView',
+        summary='Admin facilities',
         description='**Account to use:** admin (checked against the seed accounts).',
         responses={200: inline_serializer(name='AdminFacilitiesGetResponse', fields={
         'results': FacilityDirectorySerializer(many=True),
@@ -400,7 +400,7 @@ extend_schema_view(
 
 extend_schema_view(
     get=extend_schema(
-        summary='AdminPractitionersView',
+        summary='Admin practitioners',
         description='**Account to use:** admin (checked against the seed accounts).',
         responses={200: inline_serializer(name='AdminPractitionersGetResponse', fields={
         'results': PractitionerDirectorySerializer(many=True),
@@ -432,7 +432,7 @@ extend_schema_view(
 
 extend_schema_view(
     get=extend_schema(
-        summary='AdminSchedulesView',
+        summary='Admin schedules',
         description='**Account to use:** admin (checked against the seed accounts).',
         responses={200: inline_serializer(name='AdminSchedulesGetResponse', fields={
         'results': serializers.ListField(child=inline_serializer(name='AdminSchedulesGetResultsItem', fields={

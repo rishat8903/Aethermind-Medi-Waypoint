@@ -16,7 +16,7 @@ from apps.scheduling.views import (AppointmentActionView, AppointmentDetailView,
 
 extend_schema_view(
     get=extend_schema(
-        summary='PractitionerSlotsView',
+        summary='Practitioner slots',
         description='**Account to use:** any signed-in account (patient, doctor, staff or admin). Results are scoped to the caller.',
         responses={200: SlotSerializer(many=True), **errors(400, 404)},
         parameters=[OpenApiParameter('facility', str, OpenApiParameter.QUERY, required=False), OpenApiParameter('from', str, OpenApiParameter.QUERY, required=False), OpenApiParameter('to', str, OpenApiParameter.QUERY, required=False)],
@@ -31,7 +31,7 @@ extend_schema_view(
 
 extend_schema_view(
     get=extend_schema(
-        summary='AppointmentListCreateView',
+        summary='Get: appointment list create',
         description='**Account to use:** any signed-in account (patient, doctor, staff or admin). Results are scoped to the caller.',
         responses={200: inline_serializer(name='AppointmentListCreateGetPage', fields={
         'results': AppointmentSerializer(many=True),
@@ -43,7 +43,7 @@ extend_schema_view(
         ],
     ),
     post=extend_schema(
-        summary='AppointmentListCreateView',
+        summary='Create: appointment list create',
         description='**Account to use:** any signed-in account (patient, doctor, staff or admin). Results are scoped to the caller.',
         request=AppointmentCreateSerializer,
         responses={201: AppointmentSerializer, **errors(400, 401, 403)},
@@ -83,7 +83,7 @@ extend_schema_view(
 
 extend_schema_view(
     get=extend_schema(
-        summary='AppointmentDetailView',
+        summary='Appointment detail',
         description='**Account to use:** any signed-in account; the view checks access for each record.',
         responses={200: AppointmentSerializer, **errors(401, 403, 404)},
         examples=[
@@ -119,7 +119,7 @@ extend_schema_view(
 
 extend_schema_view(
     post=extend_schema(
-        summary='AppointmentActionView',
+        summary='Appointment action',
         description='**Account to use:** any signed-in account; the view checks access for each record.',
         request=AppointmentActionSerializer,
         responses={200: AppointmentSerializer, **errors(400, 401, 403, 404)},

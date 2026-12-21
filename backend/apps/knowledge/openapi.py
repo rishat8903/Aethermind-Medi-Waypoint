@@ -15,7 +15,7 @@ from apps.knowledge.views import (KnowledgeDocumentApproveView, KnowledgeDocumen
 
 extend_schema_view(
     post=extend_schema(
-        summary='KnowledgeDocumentApproveView',
+        summary='Knowledge document approve',
         description='**Account to use:** admin (platform or facility admin).',
         request=ApproveSerializer,
         responses={200: KnowledgeDocumentSerializer, **errors(400, 401, 403, 404)},
@@ -46,7 +46,7 @@ extend_schema_view(
 
 extend_schema_view(
     post=extend_schema(
-        summary='KnowledgeDocumentRetireView',
+        summary='Knowledge document retire',
         description='**Account to use:** admin (platform or facility admin).',
         request=None,
         responses={200: KnowledgeDocumentSerializer, **errors(401, 403, 404)},
@@ -76,7 +76,7 @@ extend_schema_view(
 
 extend_schema_view(
     post=extend_schema(
-        summary='KnowledgeDocumentRetryView',
+        summary='Knowledge document retry',
         description='**Account to use:** admin (platform or facility admin).',
         request=None,
         responses={202: KnowledgeDocumentSerializer, **errors(401, 403, 404)},
@@ -120,7 +120,7 @@ extend_schema_view(
 
 extend_schema_view(
     get=extend_schema(
-        summary='KnowledgeDocumentListView',
+        summary='Get: knowledge document list',
         description='**Account to use:** admin (platform or facility admin).',
         responses={200: inline_serializer(name='KnowledgeDocumentListGetResponse', fields={
         'results': KnowledgeDocumentSerializer(many=True),
@@ -150,7 +150,7 @@ extend_schema_view(
         ],
     ),
     post=extend_schema(
-        summary='KnowledgeDocumentListView',
+        summary='Create: knowledge document list',
         description='**Account to use:** admin (platform or facility admin).',
         request=DocumentCreateSerializer,
         responses={201: KnowledgeDocumentSerializer, **errors(400, 401, 403)},
@@ -186,7 +186,7 @@ extend_schema_view(
 
 extend_schema_view(
     get=extend_schema(
-        summary='KnowledgeDocumentDetailView',
+        summary='Get: knowledge document detail',
         description='**Account to use:** admin (platform or facility admin).',
         responses={200: KnowledgeDocumentSerializer, **errors(401, 403, 404)},
         examples=[
@@ -212,7 +212,7 @@ extend_schema_view(
         ],
     ),
     delete=extend_schema(
-        summary='KnowledgeDocumentDetailView',
+        summary='Delete: knowledge document detail',
         description='**Account to use:** admin (platform or facility admin).',
         responses={204: None, **errors(401, 403, 404)},
     ),

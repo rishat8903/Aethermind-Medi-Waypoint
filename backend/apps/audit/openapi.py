@@ -13,7 +13,7 @@ from apps.audit.views import (AuditEventListView,)
 
 extend_schema_view(
     get=extend_schema(
-        summary='AuditEventListView',
+        summary='Audit event list',
         description='**Account to use:** admin (platform or facility admin).',
         responses={200: inline_serializer(name='AuditEventListGetPage', fields={
         'results': AuditEventSerializer(many=True),

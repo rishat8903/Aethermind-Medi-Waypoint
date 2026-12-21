@@ -19,7 +19,7 @@ from apps.records.views import (EncounterDetailView, EncounterObservationCreateV
 
 extend_schema_view(
     get=extend_schema(
-        summary='EncounterDetailView',
+        summary='Get: encounter detail',
         description='**Account to use:** any signed-in account; the view checks access for each record.',
         responses={200: EncounterSerializer, **errors(401, 403, 404)},
         examples=[
@@ -46,7 +46,7 @@ extend_schema_view(
         ],
     ),
     patch=extend_schema(
-        summary='EncounterDetailView',
+        summary='Update: encounter detail',
         description='**Account to use:** any signed-in account; the view checks access for each record.',
         request=inline_serializer(name='EncounterDetailPatchRequest', fields={
         'reason': serializers.CharField(),
@@ -81,7 +81,7 @@ extend_schema_view(
 
 extend_schema_view(
     post=extend_schema(
-        summary='EncounterObservationCreateView',
+        summary='Encounter observation create',
         description='**Account to use:** any signed-in account; the view checks access for each record.',
         request=ObservationCreateSerializer,
         responses={201: ClinicalObservationSerializer, **errors(400, 401, 403, 404)},
@@ -106,7 +106,7 @@ extend_schema_view(
 
 extend_schema_view(
     get=extend_schema(
-        summary='PatientChartView',
+        summary='Patient chart',
         description='**Account to use:** patient, doctor, staff (checked against the seed accounts).',
         responses={200: inline_serializer(name='PatientChartGetResponse', fields={
         'patient_id': serializers.UUIDField(),
@@ -455,7 +455,7 @@ extend_schema_view(
 
 extend_schema_view(
     get=extend_schema(
-        summary='Diagnostic investigation orders (MASTERPLAN §6.3, INV-15).',
+        summary='Get: encounter order list create',
         description='**Account to use:** any signed-in account; the view checks access for each record.',
         responses={200: inline_serializer(name='EncounterOrderListCreateGetResponse', fields={
         'orders': ClinicalOrderSerializer(many=True),
@@ -474,7 +474,7 @@ extend_schema_view(
         ],
     ),
     post=extend_schema(
-        summary='Diagnostic investigation orders (MASTERPLAN §6.3, INV-15).',
+        summary='Create: encounter order list create',
         description='**Account to use:** any signed-in account; the view checks access for each record.',
         request=ClinicalOrderCreateSerializer,
         responses={201: inline_serializer(name='EncounterOrderListCreatePostResponse', fields={
@@ -502,7 +502,7 @@ extend_schema_view(
 
 extend_schema_view(
     get=extend_schema(
-        summary='PatientEncounterListCreateView',
+        summary='Get: patient encounter list create',
         description='**Account to use:** patient, doctor, staff (checked against the seed accounts).',
         responses={200: inline_serializer(name='PatientEncounterListCreateGetPage', fields={
         'results': EncounterSerializer(many=True),
@@ -534,7 +534,7 @@ extend_schema_view(
         ],
     ),
     post=extend_schema(
-        summary='PatientEncounterListCreateView',
+        summary='Create: patient encounter list create',
         description='**Account to use:** patient, doctor, staff (checked against the seed accounts).',
         request=EncounterCreateSerializer,
         responses={201: EncounterSerializer, **errors(400, 401, 403, 404)},

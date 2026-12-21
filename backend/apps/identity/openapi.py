@@ -16,7 +16,7 @@ from apps.identity.views import (PatientDetailView, PatientDuplicateCandidatesVi
 
 extend_schema_view(
     get=extend_schema(
-        summary='PatientListCreateView',
+        summary='Get: patient list create',
         description='**Account to use:** any signed-in account (patient, doctor, staff or admin). Results are scoped to the caller.',
         responses={200: inline_serializer(name='PatientListCreateGetPage', fields={
         'results': PatientSerializer(many=True),
@@ -48,7 +48,7 @@ extend_schema_view(
         ],
     ),
     post=extend_schema(
-        summary='PatientListCreateView',
+        summary='Create: patient list create',
         description='**Account to use:** any signed-in account (patient, doctor, staff or admin). Results are scoped to the caller.',
         request=PatientCreateSerializer,
         responses={201: PatientSerializer, **errors(400, 401, 403)},
@@ -88,7 +88,7 @@ extend_schema_view(
 
 extend_schema_view(
     get=extend_schema(
-        summary='PatientDetailView',
+        summary='Patient detail',
         description='**Account to use:** patient, doctor, staff (checked against the seed accounts).',
         responses={200: PatientSerializer, **errors(401, 403, 404)},
         examples=[
@@ -118,7 +118,7 @@ extend_schema_view(
 
 extend_schema_view(
     get=extend_schema(
-        summary='PatientDuplicateCandidatesView',
+        summary='Patient duplicate candidates',
         description='**Account to use:** patient, doctor, staff (checked against the seed accounts).',
         responses={200: DuplicateCandidateSerializer(many=True), **errors(401, 403, 404)},
         examples=[
@@ -129,7 +129,7 @@ extend_schema_view(
 
 extend_schema_view(
     post=extend_schema(
-        summary='ResolveDuplicateCandidateView',
+        summary='Resolve duplicate candidate',
         description='**Account to use:** any signed-in account; the view checks access for each record.',
         request=ResolveDuplicateSerializer,
         responses={200: DuplicateCandidateSerializer, **errors(400, 401, 403, 404)},

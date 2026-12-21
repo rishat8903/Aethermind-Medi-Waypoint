@@ -14,7 +14,7 @@ from apps.knowledge.article_views import (KnowledgeArticleDetailView, KnowledgeA
 
 extend_schema_view(
     get=extend_schema(
-        summary='KnowledgeArticleTestSearchView',
+        summary='Knowledge article test search',
         description='**Account to use:** any signed-in account; the view checks access for each record.',
         responses={200: inline_serializer(name='KnowledgeArticleTestSearchGetResponse', fields={
         'results': serializers.JSONField(),
@@ -28,7 +28,7 @@ extend_schema_view(
 
 extend_schema_view(
     get=extend_schema(
-        summary='KnowledgeArticleListCreateView',
+        summary='Get: knowledge article list create',
         description='**Account to use:** admin (checked against the seed accounts).',
         responses={200: inline_serializer(name='KnowledgeArticleListCreateGetResponse', fields={
         'results': KnowledgeArticleSerializer(many=True),
@@ -39,7 +39,7 @@ extend_schema_view(
         ],
     ),
     post=extend_schema(
-        summary='KnowledgeArticleListCreateView',
+        summary='Create: knowledge article list create',
         description='**Account to use:** admin (checked against the seed accounts).',
         request=KnowledgeArticleInputSerializer,
         responses={201: KnowledgeArticleSerializer, **errors(400, 401, 403)},
@@ -57,7 +57,7 @@ extend_schema_view(
 
 extend_schema_view(
     patch=extend_schema(
-        summary='KnowledgeArticleDetailView',
+        summary='Update: knowledge article detail',
         description='**Account to use:** any signed-in account; the view checks access for each record.\n\nAll fields are optional.',
         request=inline_serializer(name='KnowledgeArticleDetailPatchRequest', fields={
         'title': serializers.CharField(),
@@ -77,7 +77,7 @@ extend_schema_view(
         ],
     ),
     delete=extend_schema(
-        summary='KnowledgeArticleDetailView',
+        summary='Delete: knowledge article detail',
         description='**Account to use:** any signed-in account; the view checks access for each record.',
         responses={204: None, **errors(401, 403, 404)},
     ),

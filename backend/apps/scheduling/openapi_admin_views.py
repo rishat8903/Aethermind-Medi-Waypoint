@@ -17,7 +17,7 @@ from apps.scheduling.admin_views import (AdminDoctorDetailView, AdminDoctorsView
 
 extend_schema_view(
     patch=extend_schema(
-        summary='AdminDoctorDetailView',
+        summary='Admin doctor detail',
         description='**Account to use:** doctor (clinician).',
         request=AdminDoctorUpdateSerializer,
         responses={200: AdminDoctorRoleSerializer, **errors(400, 401, 403, 404)},
@@ -56,7 +56,7 @@ extend_schema_view(
 
 extend_schema_view(
     get=extend_schema(
-        summary='AdminSerialsView',
+        summary='Get: admin serials',
         description='**Account to use:** admin (checked against the seed accounts).',
         responses={200: inline_serializer(name='AdminSerialsGetResponse', fields={
         'results': SerialRowSerializer(many=True),
@@ -67,7 +67,7 @@ extend_schema_view(
         ],
     ),
     post=extend_schema(
-        summary='AdminSerialsView',
+        summary='Create: admin serials',
         description='**Account to use:** admin (checked against the seed accounts).',
         request=DeskBookSerialSerializer,
         responses={201: SerialRowSerializer, **errors(400, 401, 403)},
@@ -83,7 +83,7 @@ extend_schema_view(
 
 extend_schema_view(
     post=extend_schema(
-        summary='AdminSerialActionView',
+        summary='Admin serial action',
         description='**Account to use:** doctor (clinician).',
         request=None,
         responses={200: SerialRowSerializer, **errors(401, 403, 404)},
@@ -95,7 +95,7 @@ extend_schema_view(
 
 extend_schema_view(
     get=extend_schema(
-        summary='ClinicianSerialsView',
+        summary='Clinician serials',
         description='**Account to use:** any signed-in account (patient, doctor, staff or admin). Results are scoped to the caller.',
         responses={200: inline_serializer(name='ClinicianSerialsGetResponse', fields={
         'results': SerialRowSerializer(many=True),
@@ -109,7 +109,7 @@ extend_schema_view(
 
 extend_schema_view(
     get=extend_schema(
-        summary='AdminDoctorsView',
+        summary='Get: admin doctors',
         description='**Account to use:** admin (checked against the seed accounts).',
         responses={200: inline_serializer(name='AdminDoctorsGetResponse', fields={
         'results': AdminDoctorRoleSerializer(many=True),
@@ -136,7 +136,7 @@ extend_schema_view(
         ],
     ),
     post=extend_schema(
-        summary='AdminDoctorsView',
+        summary='Create: admin doctors',
         description='**Account to use:** admin (checked against the seed accounts).',
         request=AdminDoctorCreateSerializer,
         responses={201: AdminDoctorRoleSerializer, **errors(400, 401, 403)},

@@ -18,7 +18,7 @@ from apps.accounts.views import (ActiveFacilityView, AdminLoginView, LoginView, 
 
 extend_schema_view(
     get=extend_schema(
-        summary='MeView',
+        summary='Me',
         description='**Account to use:** any signed-in account (patient, doctor, staff or admin). Results are scoped to the caller.',
         responses={200: UserMeSerializer, **errors(401, 403)},
         examples=[
@@ -49,7 +49,7 @@ extend_schema_view(
 
 extend_schema_view(
     get=extend_schema(
-        summary='Self-service profile view/update for patients (demographics & location) and clinicians (bio & specialties).',
+        summary='Get: profile',
         description='**Account to use:** any signed-in account (patient, doctor, staff or admin). Results are scoped to the caller.',
         responses={200: inline_serializer(name='ProfileGetResponse', fields={
         'user': inline_serializer(name='ProfileGetResponseUser', fields={
@@ -77,7 +77,7 @@ extend_schema_view(
         'name_bn': serializers.CharField(),
         'division_id': serializers.UUIDField(),
         'district_id': serializers.UUIDField(),
-        'upazila_id': serializers.JSONField(allow_null=True),
+        'upazila_id': serializers.UUIDField(allow_null=True),
         'label_en': serializers.CharField(),
         'label_bn': serializers.CharField(),
     }),
@@ -113,7 +113,7 @@ extend_schema_view(
         ],
     ),
     patch=extend_schema(
-        summary='Self-service profile view/update for patients (demographics & location) and clinicians (bio & specialties).',
+        summary='Update: profile',
         description='**Account to use:** any signed-in account (patient, doctor, staff or admin). Results are scoped to the caller.\n\nReturns the same profile shape as GET /api/v1/auth/profile.',
         request=ProfileUpdateSerializer,
         responses={200: inline_serializer(name='ProfilePatchResponse', fields={
@@ -142,7 +142,7 @@ extend_schema_view(
         'name_bn': serializers.CharField(),
         'division_id': serializers.UUIDField(),
         'district_id': serializers.UUIDField(),
-        'upazila_id': serializers.JSONField(allow_null=True),
+        'upazila_id': serializers.UUIDField(allow_null=True),
         'label_en': serializers.CharField(),
         'label_bn': serializers.CharField(),
     }),
@@ -196,7 +196,7 @@ extend_schema_view(
 
 extend_schema_view(
     post=extend_schema(
-        summary='LoginView',
+        summary='Login',
         description='**Account to use:** none, this endpoint is public.',
         request=LoginSerializer,
         responses={200: inline_serializer(name='LoginPostResponse', fields={
@@ -215,7 +215,7 @@ extend_schema_view(
 
 extend_schema_view(
     post=extend_schema(
-        summary='ActiveFacilityView',
+        summary='Active facility',
         description='**Account to use:** any signed-in account; the view checks access for each record.',
         request=ActiveFacilitySerializer,
         responses={200: inline_serializer(name='ActiveFacilityPostResponse', fields={
@@ -250,7 +250,7 @@ extend_schema_view(
 
 extend_schema_view(
     post=extend_schema(
-        summary='MfaVerifyView',
+        summary='Mfa verify',
         description='**Account to use:** none, this endpoint is public.',
         request=MfaVerifySerializer,
         responses={200: inline_serializer(name='MfaVerifyPostResponse', fields={
@@ -285,7 +285,7 @@ extend_schema_view(
 
 extend_schema_view(
     post=extend_schema(
-        summary='LogoutView',
+        summary='Logout',
         description='**Account to use:** none, this endpoint is public.',
         request=None,
         responses={200: inline_serializer(name='LogoutPostResponse', fields={

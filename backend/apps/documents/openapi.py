@@ -16,7 +16,7 @@ from apps.documents.views import (DocumentContentView, DocumentDetailView, Docum
 
 extend_schema_view(
     get=extend_schema(
-        summary='DocumentDetailView',
+        summary='Document detail',
         description='**Account to use:** any signed-in account; the view checks access for each record.',
         responses={200: DocumentSerializer, **errors(401, 403, 404)},
         examples=[
@@ -27,7 +27,7 @@ extend_schema_view(
 
 extend_schema_view(
     get=extend_schema(
-        summary='DocumentExtractionView',
+        summary='Document extraction',
         description='**Account to use:** any signed-in account; the view checks access for each record.',
         responses={200: inline_serializer(name='DocumentExtractionGetResponse', fields={
         'document_id': serializers.UUIDField(),
@@ -59,7 +59,7 @@ extend_schema_view(
 
 extend_schema_view(
     post=extend_schema(
-        summary='DocumentVerifyView',
+        summary='Document verify',
         description='**Account to use:** doctor (clinician).',
         request=ExtractionVerificationSerializer,
         responses={200: DocumentSerializer, **errors(400, 401, 403, 404)},
@@ -72,7 +72,7 @@ extend_schema_view(
 
 extend_schema_view(
     post=extend_schema(
-        summary='DocumentUploadView',
+        summary='Document upload',
         description='**Account to use:** any signed-in account; the view checks access for each record.\n\nSend as multipart/form-data.',
         request={'multipart/form-data': inline_serializer(name='DocumentUploadRequest', fields={'patient_id': serializers.UUIDField(), 'encounter_id': serializers.UUIDField(required=False), 'file': serializers.FileField(help_text='PDF, PNG, JPG or WEBP, at most 20 MB.')})},
         responses={201: DocumentSerializer, **errors(400, 401, 403)},
@@ -84,7 +84,7 @@ extend_schema_view(
 
 extend_schema_view(
     post=extend_schema(
-        summary='DocumentRejectView',
+        summary='Document reject',
         description='**Account to use:** doctor (clinician).',
         request=None,
         responses={200: DocumentSerializer, **errors(401, 403, 404)},
