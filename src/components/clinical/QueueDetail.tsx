@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import { Car } from "lucide-react";
 import type { Locale } from "../../i18n/config";
 import { formatDhakaDateTime, formatDisplayNumber, t } from "../../i18n/format";
 import { useChart, useTriageSession } from "../../api/queries/hooks";
@@ -52,6 +53,19 @@ export function QueueDetail({ entry, patient, locale, onActed }: { entry: QueueE
       {isAppt ? (
         <>
           <p className="m-0 text-dense text-ink-muted">{formatDhakaDateTime(entry.appointment!.slot.start, locale)}, {entry.appointment!.facility_name}</p>
+          {entry.appointment!.active_ride && (
+            <div className="flex flex-wrap items-center gap-2 rounded-panel border border-indigo/25 bg-indigo-wash/50 px-3 py-2 text-caption text-ink">
+              <Car aria-hidden className="size-4 shrink-0 text-indigo" />
+              <span className="font-semibold text-indigo">{t(locale, "rides.clinicBadgeLabel")}:</span>
+              <span className="font-medium">{t(locale, `rides.states.${entry.appointment!.active_ride.state}`)}</span>
+              <span className="text-ink-muted">
+                · {formatDhakaDateTime(entry.appointment!.active_ride.scheduled_pickup_at, locale)}
+              </span>
+              {entry.appointment!.active_ride.vehicle_plate && (
+                <span className="text-ink-muted">· {entry.appointment!.active_ride.vehicle_plate}</span>
+              )}
+            </div>
+          )}
           {entry.appointment!.triage_session_id && (
             <section aria-label={t(locale, "queue.triage")} className="flex flex-col gap-1">
               <h3 className="m-0 text-subheading font-semibold">{t(locale, "queue.triage")}</h3>

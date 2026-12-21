@@ -4,18 +4,22 @@ import React, { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useParams } from "next/navigation";
+import { Car, Navigation } from "lucide-react";
 import { usePageLocale } from "../../../../usePageLocale";
 import { ApiError } from "../../../../../api/client";
 import { useApi } from "../../../../../api/queries/provider";
 import { t, formatDhakaDateTime } from "../../../../../i18n/format";
-import { useAppointment, useTransition } from "../../../../../api/queries/hooks";
-import { fill } from "../../../../../features/patient/display";
+import { useAppointment, useRides, useTransition } from "../../../../../api/queries/hooks";
+import { APPOINTMENT_IN_PROGRESS, fill } from "../../../../../features/patient/display";
 import { ActionBar, type ActionPayload } from "../../../../../components/ActionBar/ActionBar";
 import { HandoverTracker } from "../../../../../components/HandoverTracker/HandoverTracker";
 import { Column, QueryBoundary } from "../../../../../components/QueryBoundary";
 import { DoctorReviewForm } from "../../../../../components/reputation/DoctorReviewForm";
+import { RideTrackerCard } from "../../../../../components/rides/RideTrackerCard";
+import { ScheduleRideModal } from "../../../../../components/rides/ScheduleRideModal";
 import { SyncBadge } from "../../../../../components/SyncBadge/SyncBadge";
 import { useToast } from "../../../../../components/Toast/Toast";
+import { Button } from "../../../../../components/ui/button";
 import { Alert } from "../../../../../components/ui/states";
 import { DescriptionList } from "../../../../../components/ui/surfaces";
 
@@ -26,12 +30,17 @@ export default function AppointmentDetailPage() {
   const id = String(useParams<{ id: string }>()?.id ?? "");
   const api = useApi();
   const query = useAppointment(id);
+  const ridesQuery = useRides({ appointment: id }, Boolean(id));
   const transition = useTransition("appointments");
   const toast = useToast();
   const [confirmCancel, setConfirmCancel] = useState<ActionPayload | null>(null);
+  const [rideModalOpen, setRideModalOpen] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const [existingReview, setExistingReview] = useState<{ id: string; rating: number; comment: string } | null>(null);
   const L = (k: string) => t(locale, `appointments.${k}`);
+  const linkedRides = ridesQuery.data ?? [];
+  const activeRide = linkedRides.find((r) => !["COMPLETED", "CANCELLED"].includes(r.state)) ?? null;
+  const completedRide = !activeRide ? linkedRides.find((r) => r.state === "COMPLETED") ?? null : null;
 
   useEffect(() => {
     if (query.data?.state !== "COMPLETED") return;
@@ -97,6 +106,45 @@ export default function AppointmentDetailPage() {
               isPending={transition.isPending}
               locale={locale}
               onAction={(action, payload) => (action === "cancel" ? setConfirmCancel(payload) : run(action, payload))}
+            />
+            {activeRide ? (
+              <section aria-label={t(locale, "rides.title")} className="flex flex-col gap-2">
+                <div className="flex items-center justify-between gap-2">
+                  <h2 className="m-0 flex items-center gap-2 text-subheading font-semibold text-ink">
+                    <Navigation aria-hidden className="size-4 text-indigo" />
+                    {t(locale, "rides.title")}
+                  </h2>
+                  <Link href={`/${locale}/rides`} className="text-caption font-semibold text-indigo underline underline-offset-2">
+                    {t(locale, "nav.rides")}
+                  </Link>
+                </div>
+                <RideTrackerCard ride={activeRide} locale={locale} />
+              </section>
+            ) : (APPOINTMENT_IN_PROGRESS as readonly string[]).includes(a.state) ? (
+              <section
+                aria-label={t(locale, "rides.scheduleForVisit")}
+                className="flex flex-wrap items-center justify-between gap-4 rounded-tile border border-indigo/30 bg-indigo-wash/50 p-5"
+              >
+                <div className="min-w-0 flex-1">
+                  <h2 className="m-0 flex items-center gap-2 text-subheading font-semibold text-ink">
+                    <Car aria-hidden className="size-5 text-indigo" />
+                    {t(locale, "rides.scheduleForVisit")}
+                  </h2>
+                  <p className="m-0 mt-1 text-dense text-ink-muted">{t(locale, "rides.scheduleForVisitDesc")}</p>
+                </div>
+                <Button type="button" variant="primary" onClick={() => setRideModalOpen(true)} className="gap-2 shrink-0">
+                  <Car aria-hidden className="size-4" />
+                  {t(locale, "rides.scheduleCta")}
+                </Button>
+              </section>
+            ) : completedRide ? (
+              <RideTrackerCard ride={completedRide} locale={locale} />
+            ) : null}
+            <ScheduleRideModal
+              open={rideModalOpen}
+              onOpenChange={setRideModalOpen}
+              locale={locale}
+              appointment={a}
             />
             {a.state === "COMPLETED" && (
               <DoctorReviewForm

@@ -33,11 +33,11 @@ import type {
 import { speakText, stopSpeaking, useVoiceCommand } from "./useVoiceCommand";
 
 const PATIENT_CHIPS: Array<{ en: string; bn: string }> = [
-  { en: "Go to Reports", bn: "রিপোর্ট ট্যাবে যাও" },
+  { en: "Schedule ride for my visit", bn: "ডাক্তারের কাছে রাইড বুক করো" },
+  { en: "Where is my ride?", bn: "আমার গাড়ি কোথায়?" },
   { en: "Find nearest Cardiologist", bn: "সবচেয়ে কাছের হৃদরোগের ডাক্তার" },
   { en: "When is my next appointment?", bn: "আমার পরের সাক্ষাৎ কবে?" },
-  { en: "Set my location to Savar", bn: "আমার এলাকা সাভার করো" },
-  { en: "Start symptom check", bn: "সমস্যা জানাতে চাই" },
+  { en: "Go to Reports", bn: "রিপোর্ট ট্যাবে যাও" },
   { en: "Start guide tour", bn: "গাইড ট্যুর চালু করো" },
 ];
 

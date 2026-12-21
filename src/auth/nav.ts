@@ -2,7 +2,7 @@ import { PERMISSIONS, can, canEnter, hasRole, type Area } from "./access";
 import type { UserMe } from "./types";
 
 export type NavIcon =
-  | "home" | "stethoscope" | "calendar" | "file" | "inbox" | "users" | "arrows" | "siren"
+  | "home" | "stethoscope" | "calendar" | "car" | "file" | "inbox" | "users" | "arrows" | "siren"
   | "building" | "clock" | "gauge" | "badge" | "book";
 
 export interface NavItem {
@@ -14,6 +14,8 @@ export interface NavItem {
   icon: NavIcon;
   /** Set apart below a divider in the sidebar (the emergency entry). */
   set_apart?: boolean;
+  /** Keep mobile 4-tab bottom bar unclipped; item stays in desktop nav, Home tile & Account menu. */
+  desktopOnly?: boolean;
   visible?: (me: UserMe) => boolean;
 }
 
@@ -24,6 +26,7 @@ const NAV: Record<Area, NavItem[]> = {
     { id: "home", labelKey: "nav.home", href: "/home", icon: "home" },
     { id: "doctors", labelKey: "nav.doctors", href: "/doctors", icon: "stethoscope" },
     { id: "appointments", labelKey: "nav.appointments", href: "/appointments", icon: "calendar" },
+    { id: "rides", labelKey: "nav.rides", href: "/rides", icon: "car", desktopOnly: true },
     { id: "reports", labelKey: "nav.reports", href: "/reports", icon: "file" },
   ],
   clinical: [
@@ -65,6 +68,7 @@ const NAV: Record<Area, NavItem[]> = {
     { id: "overview", labelKey: "nav.overview", href: "/overview", icon: "gauge" },
     { id: "calls", labelKey: "nav.calls", href: "/calls", icon: "inbox" },
     { id: "serials", labelKey: "nav.serials", href: "/serials", icon: "calendar" },
+    { id: "rides-admin", labelKey: "nav.rides_admin", href: "/rides-admin", icon: "car" },
     { id: "doctors-admin", labelKey: "nav.doctors", href: "/doctors-admin", icon: "stethoscope" },
     { id: "facility", labelKey: "nav.facility", href: "/facility", icon: "building" },
     { id: "schedules", labelKey: "nav.schedules", href: "/schedules", icon: "clock" },
