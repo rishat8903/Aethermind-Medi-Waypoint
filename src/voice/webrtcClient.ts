@@ -33,7 +33,7 @@ interface BrowserSpeechRecognitionInstance {
 
 type SpeechRecognitionCtor = new () => BrowserSpeechRecognitionInstance;
 
-function getSpeechRecognitionCtor(): SpeechRecognitionCtor | null {
+export function getSpeechRecognitionCtor(): SpeechRecognitionCtor | null {
   if (typeof window === "undefined") return null;
   const win = window as unknown as {
     SpeechRecognition?: SpeechRecognitionCtor;

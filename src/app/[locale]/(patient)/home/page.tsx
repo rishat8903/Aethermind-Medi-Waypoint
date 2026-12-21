@@ -15,6 +15,7 @@ import { PATIENT_DASHBOARD_TOUR } from "../../../../components/GuideTour/tours";
 import { buttonVariants } from "../../../../components/ui/button";
 import { ErrorState, Skeleton } from "../../../../components/ui/states";
 import { Tile } from "../../../../components/ui/surfaces";
+import { WellnessCheckInCard } from "../../../../features/patient/WellnessCheckInCard";
 
 export default function PatientHomePage() {
   const locale = usePageLocale(undefined, "bn");
@@ -158,6 +159,7 @@ export default function PatientHomePage() {
             {waiting > 0 ? fill(L("consentsWaiting"), { n: formatDisplayNumber(waiting, locale) }) : active > 0 ? fill(L("consentsActive"), { n: formatDisplayNumber(active, locale) }) : L("consentsEmpty")}
           </p>
         </Tile>
+        <WellnessCheckInCard locale={locale} />
       </div>
       <p className="m-0 text-dense text-ink-muted">{t(locale, "patient.automatedGuideNotice")}</p>
     </div>
