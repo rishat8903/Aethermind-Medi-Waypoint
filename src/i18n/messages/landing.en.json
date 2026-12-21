@@ -16,15 +16,14 @@
     "headline": "Not sure which doctor to see?",
     "text": "Describe how you feel in Bangla or English. We guide you to a suitable doctor, and you can see who has your request at every step.",
     "secondary": "See how it works",
-    "sample": "Example preview",
+    "sample": "The real app, recorded with demo data",
     "routeStart": "Describe symptoms",
     "routeCurrent": "With Dr. Rahima Khatun",
     "routeEnd": "Confirmed",
     "sampleDoctor": "Dr. Rahima Khatun",
-    "sampleFacility": "Tangail District Hospital",
-    "samplePurpose": "Referral to a specialist",
-    "sampleCategoryVisit": "Visit summary",
-    "sampleCategoryLabs": "Lab reports"
+    "videoDescription": "Screen recording of the Medi Waypoint app: a patient types fever and headache symptoms, answers the care guide's questions, reviews the summary for their doctor, and sees the nearest recommended doctors.",
+    "pauseVideo": "Pause the app recording",
+    "playVideo": "Play the app recording"
   },
   "problem": {
     "title": "Where care gets lost",

@@ -106,15 +106,11 @@ export function Hero({ locale, claims }: { locale: Locale; claims: LandingClaims
         <div className="relative rounded-[2rem] bg-sunken px-4 py-7 ring-1 ring-line/70 sm:px-8 sm:py-9">
           <PhoneMockup
             locale={locale}
-            doctor={L("hero.sampleDoctor")}
-            facility={L("hero.sampleFacility")}
-            purpose={L("hero.samplePurpose")}
-            categories={[L("hero.sampleCategoryVisit"), L("hero.sampleCategoryLabs")]}
-            sampleCaption={L("hero.sample")}
+            description={L("hero.videoDescription")}
+            caption={L("hero.sample")}
+            pauseLabel={L("hero.pauseVideo")}
+            playLabel={L("hero.playVideo")}
           />
-          <p className="m-0 mt-4 text-center text-caption font-medium text-ink-muted">
-            {L("hero.sample")}
-          </p>
         </div>
       </div>
     </section>
